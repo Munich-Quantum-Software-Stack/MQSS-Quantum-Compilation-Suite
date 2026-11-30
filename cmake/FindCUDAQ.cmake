@@ -80,6 +80,19 @@ elseif(CUDAQ_AUTO_FETCH AND NOT DEFINED ENV{CUDAQ_INSTALL_PREFIX})
       endif()
     endif()
 
+    # The dialect libraries built here don't use Armadillo, and the commit
+    # CUDA-Q pins for its tpls/armadillo submodule is no longer served by
+    # gitlab.com ("not our ref"), which makes the submodule update CUDA-Q runs
+    # at configure time fail. Skip just that submodule, the same way CUDA-Q
+    # itself skips tpls/llvm. Repo-local, and harmless if the clone already
+    # existed.
+    execute_process(
+      COMMAND git -C ${_cudaq_src} config submodule.tpls/armadillo.update none
+      RESULT_VARIABLE _cudaq_rc)
+    if(NOT _cudaq_rc EQUAL 0)
+      message(FATAL_ERROR "FindCUDAQ: git config failed (exit ${_cudaq_rc})")
+    endif()
+
     set(_cudaq_lib_cmakelists "${_cudaq_src}/cudaq/tools/CMakeLists.txt")
     file(READ "${_cudaq_lib_cmakelists}" _cudaq_lib_cmakelists_content)
     string(
