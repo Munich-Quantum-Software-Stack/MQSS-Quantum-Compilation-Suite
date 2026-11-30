@@ -96,7 +96,12 @@ RUN curl -LsSf https://github.com/munich-quantum-software/setup-mlir/releases/la
     | bash -s -- -v 22.1.0 -p /opt/deps/llvm
 
 # 2. CUDA-Q, same clone/patch/configure/build/install steps as FindCUDAQ.cmake
+# The dialect libraries built here don't use Armadillo, and the commit CUDA-Q 0.15.0 pins for
+# tpls/armadillo is no longer served by gitlab.com ("not our ref"), which would fail the
+# submodule update CUDA-Q runs at configure time. Skip just that submodule, the same way
+# CUDA-Q itself skips tpls/llvm.
 RUN git clone --depth 1 --branch 0.15.0 https://github.com/NVIDIA/cuda-quantum.git /src/cudaq && \
+    git -C /src/cudaq config submodule.tpls/armadillo.update none && \
     sed -i 's/add_subdirectory(nvqpp)/# patched out/' /src/cudaq/cudaq/tools/CMakeLists.txt && \
     cmake -G Ninja -S /src/cudaq -B /build/cudaq \
       -DCMAKE_INSTALL_PREFIX=/opt/deps/cudaq -DCMAKE_BUILD_TYPE=Release \
