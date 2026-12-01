@@ -1,16 +1,14 @@
+{%- if versions %}
 <div class="sidebar-versions">
-  <p class="caption">Documentation version: {{ current_version.name }}</p>
-  {%- if versions.tags %}
-  <ul>
-    {%- for item in versions.tags %}
-    <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    {%- for item in versions.tags %} {%- set sel = "selected" if current_version and item.name ==
+    current_version.name else "" %}
+    <option value="{{ item.url }}" {{ sel }}>{{ item.name }}</option>
+    {%- endfor %} {%- for item in versions.branches %} {%- set sel = "selected" if current_version
+    and item.name == current_version.name else "" %}
+    <option value="{{ item.url }}" {{ sel }}>{{ item.name }} (dev)</option>
     {%- endfor %}
-  </ul>
-  {%- endif %} {%- if versions.branches %}
-  <ul>
-    {%- for item in versions.branches %}
-    <li><a href="{{ item.url }}">{{ item.name }} (dev)</a></li>
-    {%- endfor %}
-  </ul>
-  {%- endif %}
+  </select>
 </div>
+{%- endif %}

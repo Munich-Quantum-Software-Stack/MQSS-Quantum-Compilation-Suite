@@ -3,6 +3,7 @@ project = "MQSS Quantum Compilation Suite"
 extensions = ["myst_parser", "sphinx_multiversion"]   # enables Markdown support + versioned docs
 html_theme = "furo"            # clean modern theme
 html_static_path = ["_static"]
+html_css_files = ["custom.css"]  # styles the sidebar version switcher
 templates_path = ["_templates"]
 
 # -- sphinx-multiversion ------------------------------------------------
