@@ -33,15 +33,18 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
   <a href="https://github.com/Munich-Quantum-Software-Stack/MQSS-Quantum-Compilation-Suite/actions/workflows/docs.yml">
   <img src="https://github.com/Munich-Quantum-Software-Stack/MQSS-Quantum-Compilation-Suite/actions/workflows/docs.yml/badge.svg?branch=develop" alt="Deploy Docs" />
   </a>
+  <a href="https://codecov.io/gh/Munich-Quantum-Software-Stack/MQSS-Quantum-Compilation-Suite">
+  <img src="https://codecov.io/gh/Munich-Quantum-Software-Stack/MQSS-Quantum-Compilation-Suite/branch/develop/graph/badge.svg" alt="Codecov" />
+  </a>
 
 This repository contains a collection of compiler passes integrated into the MQSS to optimize,
 transform, and lower quantum programs to instructions compliant with target Quantum devices. The
 passes in this suite operate on quantum circuits represented using the state-of-the-art
 [Multi-Level Intermediate Representation (MLIR)](https://mlir.llvm.org) framework.
 
-The passes operate on either the quake MLIR dialect by Nvidia
-[cudaq-quantum](https://github.com/NVIDIA/cuda-quantum) or catalyst-quantum dialect by
-[pennlylane-catalyst](https://github.com/PennyLaneAI/catalyst).
+The passes operate on either the `Quake` MLIR dialect by
+[Nvidia cudaq-quantum](https://github.com/NVIDIA/cuda-quantum) or `Catalyst-quantum` dialect by
+[Pennlylane-catalyst](https://github.com/PennyLaneAI/catalyst).
 
 <span style="color: red;">[NOTE] : This Suite is still under active development. You can expect
 bugs.</span>
@@ -56,7 +59,7 @@ bugs.</span>
 
 1. **Representation-Agnostic Optimizations**: Apply the same passes across multiple MLIR dialects.
 
-2. **Cross-framework support**: Works with ecosystems like cudaq-quantum and Catalyst.
+2. **Cross-framework support**: Works with ecosystems like Cudaq-quantum and Pennylane-Catalyst.
 
 3. **Write once, reuse everywhere**: Shared optimization logic across compiler representations.
 
@@ -68,8 +71,11 @@ bugs.</span>
    that uses [QDMI](https://github.com/Munich-Quantum-Software-Stack/QDMI) and
    [MQT-QMAP](https://github.com/munich-quantum-toolkit/qmap)
 
-7. **Transpilation**: A transpilation pass to decompose to the native-gate set of target quantum
-   devices (currently only for cudaq-quake).
+7. **Transpilation**: A representation-agnostic basis-conversion pass that decomposes circuits to
+   the native-gate set of a target quantum device, for both Cudaq-quake and Catalyst.
+
+8. **Multiple input and output formats**: OpenQASM 2 programs can be imported into cudaq-quake, and
+   compiled MLIR circuits can be lowered to QIR, OpenQASM2, OpenQASM3 or IQM JSON.
 
 Note: Please refer to the
 [FAQs](https://munich-quantum-software-stack.github.io/MQSS-Quantum-Compilation-Suite/faqs/index.html)
@@ -80,12 +86,12 @@ section for more details on the passes, MLIR, MQSS and other related questions.
 To learn more about how to work with the MQSS Quantum Compilation Suite, please take a look at the
 [Suite Documentation](https://munich-quantum-software-stack.github.io/MQSS-Quantum-Compilation-Suite/).
 The page also contains
-[installation instructions](https://munich-quantum-software-stack.github.io/MQSS-Quantum-Compilation-Suite/user_guide/build.html)
+[installation instructions](https://munich-quantum-software-stack.github.io/MQSS-Quantum-Compilation-Suite/stable/user_guide/build.html)
 for officially released packages.
 
 If you would like to write passes for the MQSS Quantum Compilation Suite or would like to integrate
 the suite into your project follow the instructions in the
-[Development Guide](https://munich-quantum-software-stack.github.io/MQSS-Quantum-Compilation-Suite/develop-guide/index.html).
+[Development Guide](https://munich-quantum-software-stack.github.io/MQSS-Quantum-Compilation-Suite/stable/develop-guide/develop-guide.html).
 
 ## Contributing
 
