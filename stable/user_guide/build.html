@@ -10,6 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="build.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="build.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="running.html">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>
@@ -313,9 +316,9 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 <li><p>C++ : 17…20</p></li>
 <li><p>Compiler : gcc and g++ 11.4</p></li>
 </ul>
-<p>A list of major packages/toolchains required is also mentioned in <a class="reference internal" href="#dependencies.md"><span class="xref myst">dependencies</span></a>.
-For a full list of dependencies, including those required for the development environment, refer to
-the <code class="docutils literal notranslate"><span class="pre">.devcontainer/Dockerfile</span></code>.</p>
+<p>A list of major packages/toolchains required is also mentioned in
+<a class="reference internal" href="../dependencies.html"><span class="std std-doc">dependencies</span></a>. For a full list of dependencies, including those required for
+the development environment, refer to the <code class="docutils literal notranslate"><span class="pre">.devcontainer/Dockerfile</span></code>.</p>
 </section>
 <section id="prerequisites">
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
@@ -381,8 +384,13 @@ just remove the <code class="docutils literal notranslate"><span class="pre">---
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>test-dialects
 </pre></div>
 </div>
-<p>This command will run all the available test cases in the <code class="docutils literal notranslate"><span class="pre">tests/dialects</span></code> directory. There are a
-total of about 30 test cases currently, with more added regularly.</p>
+<p>This command will run all the available test cases in the <code class="docutils literal notranslate"><span class="pre">tests/dialects</span></code> directory. There are more
+than 80 test cases currently, with more added regularly. Many of them pipe <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> into
+<code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>, so both executables have to be built and on the <code class="docutils literal notranslate"><span class="pre">$PATH</span></code>.</p>
+<p>To test the C++ interface (<code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code>), which also builds as part of <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">target</span></code>, RUN:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>test-interfaces
+</pre></div>
+</div>
 </section>
 <section id="source-level-compilation-optional">
 <h2>Source-level Compilation (Optional)<a class="headerlink" href="#source-level-compilation-optional" title="Link to this heading">¶</a></h2>
@@ -413,7 +421,8 @@ environment variable. After this, RUN the command:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>test-all
 </pre></div>
 </div>
-<p>This runs the test-cases within <code class="docutils literal notranslate"><span class="pre">tests/code</span></code>.</p>
+<p>This runs the test-cases within <code class="docutils literal notranslate"><span class="pre">tests/code</span></code>. They are end-to-end examples that need the front-end
+toolchains, and are kept as reference examples rather than as part of the regular test runs above.</p>
 </section>
 </section>
 </section>

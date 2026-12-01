@@ -10,6 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="develop-guide.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="develop-guide.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/build.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/running.html">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/library.html">Using MQSSCI as a Library</a></li>
@@ -294,11 +297,11 @@ started.</p>
 <li><p>The required <code class="docutils literal notranslate"><span class="pre">DockerFile</span></code> and <code class="docutils literal notranslate"><span class="pre">devcontainer.json</span></code> are provided in <code class="docutils literal notranslate"><span class="pre">.devcontainer</span></code> directory. Build
 and RUN the docker container using the following commands:</p></li>
 </ul>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>mqss-pass-dev<span class="w"> </span>-f<span class="w"> </span>.devcontainer/Dockerfile<span class="w"> </span>.
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>mqss-ci-dev<span class="w"> </span>-f<span class="w"> </span>.devcontainer/Dockerfile<span class="w"> </span>.
 docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>:/workspaces/MQSS-Quantum-Compilation-Suite<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-w<span class="w"> </span>/workspaces/MQSS-Quantum-Compilation-Suite<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>mqss-pass-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mqss-ci-dev<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>bash
 </pre></div>
 </div>
@@ -334,25 +337,29 @@ Ensure the sequence of commands is followed.</p></li>
 │   │   │   ├── CodeGenPasses.td
 │   │   │   ├── Patterns.h
 │   │   │   └── StaticAllocas.h
+│   │   ├── Pipelines/
+│   │   │   └── Pipelines.h     # O1/O2/O3 and the QASM/QIR output pipelines
 │   │   ├── Transforms/
 │   │   │   ├── CMakeLists.txt
-│   │   │   ├── Decomposition.h
 │   │   │   ├── Dialects.h
 │   │   │   ├── PassLogic.h
-│   │   │   ├── Pipelines.h
 │   │   │   ├── TransformPasses.h
 │   │   │   └── TransformPasses.td
 │   │   ├── Verification/
 │   │   │   └── Instrumentation.h
 │   │   └── CMakeLists.txt
+│   ├── Translation/
+│   │   ├── MLIRToTarget.h      # MLIR -&gt; OpenQASM / IQM JSON / QIR / LLVM IR translations
+│   │   └── QASM2ToQuake.h      # OpenQASM 2 -&gt; Quake translation
 │   ├── Utils/
+│   │   ├── BasisConversionUtils.h
 │   │   ├── CodegenUtils.h
 │   │   ├── DebugUtils.h
 │   │   ├── DialectUtils.h
 │   │   ├── Error.h
-│   │   ├── MQTCoreUtils.h
-│   │   ├── TransformUtils.h
-│   │   └── TranspilationPassUtils.h
+│   │   ├── MQTCoreUtils.h      # MLIR -&gt; qc::QuantumComputation (shared by QASM output and verification)
+│   │   ├── QDMI_Utils.h
+│   │   └── TransformUtils.h
 │   └── CMakeLists.txt
 ├── lib/
 │   ├── Dialects/
@@ -368,39 +375,54 @@ Ensure the sequence of commands is followed.</p></li>
 │   │   │   ├── ConversionPatterns.cpp
 │   │   │   ├── GlobalizeArrayValuesPass.cpp
 │   │   │   ├── LLVMDialectToLLVMIRPass.cpp
+│   │   │   ├── MLIRToQASMPass.cpp
 │   │   │   ├── QuakeToQASM2Pass.cpp
 │   │   │   ├── QuantumToLLVMDialectPass.cpp
-│   │   │   └── StaticAllocas.cpp
+│   │   │   ├── StaticAllocas.cpp
+│   │   │   └── TranslateToIQMJSON.cpp
+│   │   ├── Pipelines/
+│   │   │   ├── CMakeLists.txt
+│   │   │   └── Pipeline.cpp
 │   │   ├── Transforms/
 │   │   │   ├── CMakeLists.txt
 │   │   │   ├── CommonCNOTReversalPass.cpp
 │   │   │   ├── CommonCommuteAndSwitchPass.cpp
-│   │   │   ├── CommonDecompositionPass.cpp
 │   │   │   ├── CommonGateCancellationPass.cpp
 │   │   │   ├── CommonGateCommutationPass.cpp
 │   │   │   ├── CommonMappingPass.cpp
 │   │   │   ├── CommonNormalizeArgAnglePass.cpp
 │   │   │   ├── CommonPatternReductionPass.cpp
-│   │   │   └── Pipeline.cpp
+│   │   │   └── QuakeExpandMeasurements.cpp
 │   │   ├── Verification/
 │   │   │   ├── CMakeLists.txt
 │   │   │   └── EquivalenceVerification.cpp
 │   │   └── CMakeLists.txt
+│   ├── Translation/
+│   │   ├── CMakeLists.txt
+│   │   ├── MLIRToTarget.cpp
+│   │   └── QASM2ToQuake.cpp
 │   └── CMakeLists.txt
 ├── scripts/                    # build.sh, mqss-cc wrapper, front-end toolchain download scripts
-├── tests/                      # tests/dialects (lit + FileCheck) and tests/code (end-to-end)
+├── tests/                      # tests/dialects (lit + FileCheck), tests/unittests (GoogleTest), tests/code (reference)
 ├── CMakeLists.txt
-└── mqss-cc.cpp
+├── mqss-cc.cpp                 # the mqss-opt tool
+└── mqss-translate.cpp          # the mqss-translate tool
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>Dialect registration lives in <code class="docutils literal notranslate"><span class="pre">lib/Dialects</span></code>. Dialect-agnostic MLIR optimization passes (namespace
 <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code>) live in <code class="docutils literal notranslate"><span class="pre">lib/Passes/Transforms</span></code>. Code-generation/lowering passes (namespace
-<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::codegen</span></code>) live in <code class="docutils literal notranslate"><span class="pre">lib/Passes/CodeGen</span></code>. Circuit-equivalence verification (namespace
-<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::verify</span></code>) lives in <code class="docutils literal notranslate"><span class="pre">lib/Passes/Verification</span></code> — see
-<a class="reference internal" href="verification.html"><span class="std std-doc">Verification Infrastructure</span></a>. <code class="docutils literal notranslate"><span class="pre">lib/MQSSCIInterfaces</span></code> wraps the pass library
-behind a single-call <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> API for consumers who don’t need direct <code class="docutils literal notranslate"><span class="pre">mlir::OpPassManager</span></code>
-access — see <a class="reference internal" href="integrate.html"><span class="std std-doc">Integrating the MQSS Quantum Compilation Suite</span></a>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::codegen</span></code>) live in <code class="docutils literal notranslate"><span class="pre">lib/Passes/CodeGen</span></code>. The preset pipelines (<code class="docutils literal notranslate"><span class="pre">O1</span></code>/<code class="docutils literal notranslate"><span class="pre">O2</span></code>/<code class="docutils literal notranslate"><span class="pre">O3</span></code>) and
+the pipelines that build the output stage (<code class="docutils literal notranslate"><span class="pre">QASMLoweringPipeline</span></code>, <code class="docutils literal notranslate"><span class="pre">QIRConversionPipeline</span></code>) live
+in <code class="docutils literal notranslate"><span class="pre">lib/Passes/Pipelines</span></code>. Circuit-equivalence verification (namespace <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::verify</span></code>)
+lives in <code class="docutils literal notranslate"><span class="pre">lib/Passes/Verification</span></code> — see <a class="reference internal" href="verification.html"><span class="std std-doc">Verification Infrastructure</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lib/Translation</span></code> holds the <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> translations (namespace <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::translation</span></code>):
+the OpenQASM 2 importer (<code class="docutils literal notranslate"><span class="pre">QASM2ToQuake.cpp</span></code>) and the exporters (<code class="docutils literal notranslate"><span class="pre">MLIRToTarget.cpp</span></code>), which run a
+pipeline from <code class="docutils literal notranslate"><span class="pre">lib/Passes/Pipelines</span></code> and stream its text output. See
+<a class="reference internal" href="../user_guide/mqss-translate.html"><span class="std std-doc">Translating Circuits with mqss-translate</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lib/MQSSCIInterfaces</span></code> wraps the pass library behind a single-call <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> API for
+consumers who don’t need direct <code class="docutils literal notranslate"><span class="pre">mlir::OpPassManager</span></code> access — see
+<a class="reference internal" href="integrate.html"><span class="std std-doc">Integrating the MQSS Quantum Compilation Suite</span></a>.</p></li>
 <li><p>CUDAQ and Catalyst are included as external dependencies and are downloaded and installed as
 <code class="docutils literal notranslate"><span class="pre">cmake</span></code> modules. Following targets are built for each of these modules:</p>
 <ul>
@@ -408,7 +430,7 @@ access — see <a class="reference internal" href="integrate.html"><span class="
 <li><p>Catalyst : <code class="docutils literal notranslate"><span class="pre">MLIRMBQC</span> <span class="pre">MLIRQRef</span> <span class="pre">MLIRQuantum</span></code> These targets incorporate all dialect related headers
 and API implementations.</p></li>
 <li><p>MQT-Core, MQT-QMAP, and MQT-QCEC are fetched similarly and are what the verification
-infrastructure uses to represent circuits and run equivalence checks.</p></li>
+infrastructure and the OpenQASM output use to represent circuits and run equivalence checks.</p></li>
 </ul>
 </li>
 </ul>
@@ -421,89 +443,118 @@ MQT-QMAP, MQT-QCEC, MLIR conversion libraries, etc.) that its own sources actual
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">lib/Dialects/CMakeLists.txt</span></code> — builds <code class="docutils literal notranslate"><span class="pre">MQSSSupportedDialects</span></code> (dialect registration).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lib/Passes/CodeGen/CMakeLists.txt</span></code> — builds <code class="docutils literal notranslate"><span class="pre">MQSSCICodeGenPasses</span></code> (code-generation/lowering
-passes), linking <code class="docutils literal notranslate"><span class="pre">MQSSSupportedDialects</span></code> <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>.</p></li>
+passes), linking <code class="docutils literal notranslate"><span class="pre">MQSSSupportedDialects</span></code> <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>. This is the only <code class="docutils literal notranslate"><span class="pre">SHARED</span></code> library.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lib/Passes/Transforms/CMakeLists.txt</span></code> — builds <code class="docutils literal notranslate"><span class="pre">MQSSCITransformPasses</span></code> (dialect-agnostic
-optimization passes), linking <code class="docutils literal notranslate"><span class="pre">MQSSCICodeGenPasses</span></code> <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>.</p></li>
+optimization passes), linking <code class="docutils literal notranslate"><span class="pre">MQSSSupportedDialects</span></code>, QDMI and MQT <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>. It does not depend
+on the code-generation library.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lib/Passes/Verification/CMakeLists.txt</span></code> — builds <code class="docutils literal notranslate"><span class="pre">MQSSCIVerificationPasses</span></code> (equivalence-checking
 instrumentation, see <a class="reference internal" href="verification.html"><span class="std std-doc">Verification Infrastructure</span></a>), linking
 <code class="docutils literal notranslate"><span class="pre">MQSSSupportedDialects</span></code>, <code class="docutils literal notranslate"><span class="pre">MQT::CoreIR</span></code>, and <code class="docutils literal notranslate"><span class="pre">MQT::QCEC</span></code> <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lib/Passes/Pipelines/CMakeLists.txt</span></code> — builds <code class="docutils literal notranslate"><span class="pre">MQSSCIPipelines</span></code> (the preset and output
+pipelines), linking <code class="docutils literal notranslate"><span class="pre">MQSSCICodeGenPasses</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCITransformPasses</span></code> <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>, since a pipeline
+is built out of passes from both.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lib/Translation/CMakeLists.txt</span></code> — builds <code class="docutils literal notranslate"><span class="pre">MQSSCITranslation</span></code> (the <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> translations),
+linking <code class="docutils literal notranslate"><span class="pre">MQSSCIPipelines</span></code>, <code class="docutils literal notranslate"><span class="pre">MQSSCICodeGenPasses</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCITransformPasses</span></code> <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lib/MQSSCIInterfaces/CMakeLists.txt</span></code> — builds <code class="docutils literal notranslate"><span class="pre">MQSSCIInterfaces</span></code> (the <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> library
-API), linking <code class="docutils literal notranslate"><span class="pre">MQSSCITransformPasses</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCIVerificationPasses</span></code> <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>. Exposed to external
-consumers as the <code class="docutils literal notranslate"><span class="pre">mqss-ci::mqss-ci</span></code> alias (see <a class="reference internal" href="integrate.html"><span class="std std-doc">Integrate</span></a>).</p></li>
+API), linking the transform, verification, pipeline, translation and code-generation libraries
+<code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code>. Exposed to external consumers as the <code class="docutils literal notranslate"><span class="pre">mqss-ci::mqss-ci</span></code> alias (see
+<a class="reference internal" href="integrate.html"><span class="std std-doc">Integrate</span></a>).</p></li>
 </ul>
-<p>Note: <code class="docutils literal notranslate"><span class="pre">MQSSCITransformPasses</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCIVerificationPasses</span></code> are built as plain static libraries (no
+<p>Note: apart from <code class="docutils literal notranslate"><span class="pre">MQSSCICodeGenPasses</span></code>, the libraries are built as plain static libraries (no
 <code class="docutils literal notranslate"><span class="pre">SHARED</span></code> keyword). <code class="docutils literal notranslate"><span class="pre">add_mlir_library</span></code> builds a static library in two pieces — an <code class="docutils literal notranslate"><span class="pre">obj.&lt;name&gt;</span></code> object
 library that does the actual compiling, and a <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> static archive that just packages its
 already- compiled objects — so <code class="docutils literal notranslate"><span class="pre">target_compile_options</span></code>/<code class="docutils literal notranslate"><span class="pre">target_compile_definitions</span></code> calls must
 target <code class="docutils literal notranslate"><span class="pre">obj.&lt;name&gt;</span></code> (guarded by <code class="docutils literal notranslate"><span class="pre">if(TARGET</span> <span class="pre">obj.&lt;name&gt;)</span></code>) to actually affect compilation; targeting
 <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> alone silently does nothing. See
 <a class="reference internal" href="verification.html#a-cmake-pitfall-specific-to-this-library"><span class="std std-ref">Verification Infrastructure</span></a> for a worked
-example of this pitfall. Relatedly, these two libraries used to be built <code class="docutils literal notranslate"><span class="pre">SHARED</span></code>; they were
-switched to static because two <code class="docutils literal notranslate"><span class="pre">SHARED</span></code> libraries that both statically link overlapping LLVM
-component libraries (as these do, transitively through <code class="docutils literal notranslate"><span class="pre">MLIRPass</span></code>/<code class="docutils literal notranslate"><span class="pre">MLIRTransforms</span></code>) each end up with
-their own private copy of LLVM’s global command-line option registry, which crashes at runtime with
-an “option registered more than once” error the moment both are loaded into the same process.</p>
+example of this pitfall. Relatedly, the pass libraries used to be built <code class="docutils literal notranslate"><span class="pre">SHARED</span></code>; they were switched
+to static because two <code class="docutils literal notranslate"><span class="pre">SHARED</span></code> libraries that both statically link overlapping LLVM component
+libraries (as these do, transitively through <code class="docutils literal notranslate"><span class="pre">MLIRPass</span></code>/<code class="docutils literal notranslate"><span class="pre">MLIRTransforms</span></code>) each end up with their own
+private copy of LLVM’s global command-line option registry, which crashes at runtime with an “option
+registered more than once” error the moment both are loaded into the same process.</p>
 <p>Because each dependency is declared <code class="docutils literal notranslate"><span class="pre">PUBLIC</span></code> at the target that actually needs it, everything
-propagates transitively up the chain. <code class="docutils literal notranslate"><span class="pre">root/CMakeLists.txt</span></code> only has to link the final executable
-against the top of that chain plus MLIR’s own driver library:</p>
-<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">mqss-opt</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">MLIROptLib</span><span class="w"> </span><span class="s">MQSSCITransformPasses</span><span class="w"> </span><span class="s">MQSSCIVerificationPasses</span><span class="p">)</span>
+propagates transitively up the chain. <code class="docutils literal notranslate"><span class="pre">root/CMakeLists.txt</span></code> only has to link each executable against
+the top of its chain plus MLIR’s own driver library:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">mqss-opt</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">MLIROptLib</span><span class="w"> </span><span class="s">MQSSCITransformPasses</span><span class="w"> </span><span class="s">MQSSCIPipelines</span>
+<span class="w">                                      </span><span class="s">MQSSCIVerificationPasses</span><span class="w"> </span><span class="s">MQSSCICodeGenPasses</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">mqss-translate</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">MQSSCITranslation</span><span class="w"> </span><span class="s">MLIRTranslateLib</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Note: this transitive propagation is convenient, but it isn’t a substitute for checking what a given
-<code class="docutils literal notranslate"><span class="pre">.cpp</span></code> file’s callees actually require. If a source file (or a library it calls into, such as
-<code class="docutils literal notranslate"><span class="pre">CUDAQ::CodeGen</span></code>) needs a specific MLIR conversion library, link it explicitly at the target that
-contains that source file — don’t assume it will arrive transitively from another target further
-down the chain.</p>
+<code class="docutils literal notranslate"><span class="pre">.cpp</span></code> file’s callees actually require. If a source file (or a library it calls into) needs a
+specific library, declare it explicitly at the target that contains that source file — don’t assume
+it will arrive transitively from another target. Two cases in this repository are worth knowing:</p>
+<ul class="simple">
+<li><p><strong>Static archive order.</strong> The linker only scans a static archive once, so a library must come
+<em>after</em> everything that references it. CUDA-Q’s <code class="docutils literal notranslate"><span class="pre">libOptCodeGen.a</span></code> uses the Quake and QEC dialects
+and MLIR’s Complex/Math/Func-to-LLVM conversions without declaring them, so
+<code class="docutils literal notranslate"><span class="pre">cmake/FindCUDAQ.cmake</span></code> lists them as the <code class="docutils literal notranslate"><span class="pre">INTERFACE_LINK_LIBRARIES</span></code> of <code class="docutils literal notranslate"><span class="pre">CUDAQ::CodeGen</span></code>. Without
+that, CMake may place them before <code class="docutils literal notranslate"><span class="pre">libOptCodeGen.a</span></code> and the link fails with undefined references
+such as <code class="docutils literal notranslate"><span class="pre">mlir::populateMathToLLVMConversionPatterns</span></code>.</p></li>
+<li><p><strong>LTO is off.</strong> MQT-Core turns on link-time optimization (<code class="docutils literal notranslate"><span class="pre">ENABLE_IPO</span></code>) for Release builds and the
+setting leaks into the whole project. With LTO, the link of the interface test executable dropped
+a <code class="docutils literal notranslate"><span class="pre">llvm::DenseMap&lt;mlir::TypeID,</span> <span class="pre">unsigned&gt;</span></code> instantiation that a native MLIR library still
+referenced. <code class="docutils literal notranslate"><span class="pre">root/CMakeLists.txt</span></code> therefore forces <code class="docutils literal notranslate"><span class="pre">ENABLE_IPO</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CMAKE_INTERPROCEDURAL_OPTIMIZATION</span></code> to <code class="docutils literal notranslate"><span class="pre">OFF</span></code> before <code class="docutils literal notranslate"><span class="pre">find_package(mqt-core)</span></code>.</p></li>
+</ul>
 </section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>We use python-lit along-with ninja and FileCheck to perform dialect-level (input: MLIR dialect;
-output: MLIR dialect) and optionally end-to-end (input:c++/python code; output: MLIR dialect)
-testing. In the end, what is tested for correctness is the output optimized/transformed MLIR
-dialect. In a select few cases, especially the <code class="docutils literal notranslate"><span class="pre">CodeGen</span></code> passes, the backend exchange formats e.g.
-QIR or OpenQasm2 are tested for correctness.</p></li>
-<li><p>The tests can be found in directories : <code class="docutils literal notranslate"><span class="pre">tests/dialects</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/code</span></code>.</p></li>
+<li><p>We use python-lit along-with ninja and FileCheck to perform dialect-level testing (input: MLIR
+dialect), and GoogleTest to test the C++ interface. In most lit tests what is checked is the
+output optimized/transformed MLIR dialect. In the tests of the <code class="docutils literal notranslate"><span class="pre">CodeGen</span></code> passes, the backend
+exchange formats (OpenQASM, QIR, IQM JSON, LLVM IR) are checked instead, by piping <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> into
+<code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>.</p></li>
+<li><p>The tests can be found in directories : <code class="docutils literal notranslate"><span class="pre">tests/dialects</span></code> (lit), <code class="docutils literal notranslate"><span class="pre">tests/unittests</span></code> (GoogleTest) and
+<code class="docutils literal notranslate"><span class="pre">tests/code</span></code> (end-to-end examples, kept for reference).</p></li>
 <li><p>Dialect-level testing</p>
 <ol class="arabic simple">
 <li><p>The input dialect is annotated with the RUN command, for e.g.:</p></li>
 </ol>
 <p><code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">RUN:</span> <span class="pre">%mqss-opt</span> <span class="pre">%s</span> <span class="pre">--CommonCommutePass=mode=CX-X</span> <span class="pre">2&gt;&amp;1</span> <span class="pre">|</span> <span class="pre">FileCheck</span> <span class="pre">%s</span></code> which runs the
 target/executable <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> along-with the pass <code class="docutils literal notranslate"><span class="pre">CommonCommutePass</span></code>. FileCheck looks for strings
-to match, specified using the <code class="docutils literal notranslate"><span class="pre">CHECK:</span></code> keyword, for e.g.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>//<span class="w"> </span>CHECK:<span class="w"> </span>%out_qubits<span class="w"> </span><span class="o">=</span><span class="w"> </span>quantum.custom<span class="w"> </span><span class="s2">"PauliX"</span><span class="o">()</span><span class="w"> </span>%2<span class="w"> </span>:<span class="w"> </span>!quantum.bit
-//<span class="w"> </span>CHECK:<span class="w"> </span>%out_qubits_0:2<span class="w"> </span><span class="o">=</span><span class="w"> </span>quantum.custom<span class="w"> </span><span class="s2">"CNOT"</span><span class="o">()</span><span class="w"> </span>%1,<span class="w"> </span>%2<span class="w"> </span>:<span class="w"> </span>!quantum.bit,<span class="w"> </span>!quantum.bit
-</pre></div>
-</div>
-<p>If an exact match is found in the output dialect, the test succeeds, otherwise the test fails.</p>
+to match, specified using the <code class="docutils literal notranslate"><span class="pre">CHECK:</span></code> keyword. To test a text format, pipe into <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>:</p>
+<p><code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">RUN:</span> <span class="pre">%mqss-opt</span> <span class="pre">%s</span> <span class="pre">--BasisConversionPass=gates=prx,cz</span> <span class="pre">--cse</span> <span class="pre">--canonicalize</span> <span class="pre">|</span> <span class="pre">%mqss-translate</span> <span class="pre">--mlir-to-qasm3</span> <span class="pre">|</span> <span class="pre">FileCheck</span> <span class="pre">%s</span></code></p>
+<p>Rejections are tested by expecting the command to fail and matching the diagnostic:</p>
+<p><code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">RUN:</span> <span class="pre">%not</span> <span class="pre">%mqss-translate</span> <span class="pre">--mlir-to-qasm2</span> <span class="pre">%s</span> <span class="pre">2&gt;&amp;1</span> <span class="pre">|</span> <span class="pre">FileCheck</span> <span class="pre">%s</span></code></p>
+<p>If every <code class="docutils literal notranslate"><span class="pre">CHECK:</span></code> pattern is found in order in the output, the test succeeds, otherwise the test
+fails.</p>
 <ol class="arabic">
-<li><p>End-to-End testing (Optional) In this testing, the input is a c++/python code, which is then
-translated to the input MLIR dialect. The testing then proceeds as in (1). The emphasis here is
-on testing the front-end translation pipeline as well as the transformed dialects. A wrapper
-script <code class="docutils literal notranslate"><span class="pre">mqss-cc</span></code> is used to invoke the necessary tools to translate the c++/python code to the
-input quake or catalyst-quantum dialect. If the input code to MLIR dialect translation fails,
-then the test itself will fail. An example test file performing such a test is shown below:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>//<span class="w"> </span>RUN:<span class="w"> </span>%mqss-cc<span class="w"> </span>%S/../CommuteCNotRxPass.cpp<span class="w"> </span>--passes<span class="o">=</span><span class="nv">CommonCommutePass</span><span class="o">=</span><span class="nv">mode</span><span class="o">=</span>CX-RX<span class="w"> </span><span class="p">|</span><span class="w"> </span>FileCheck<span class="w"> </span>%s
-
-<span class="w"> </span>//<span class="w"> </span>CHECK:<span class="w"> </span>quake.rx<span class="w"> </span><span class="o">(</span>%cst_1<span class="o">)</span><span class="w"> </span>%4<span class="w"> </span>:<span class="w"> </span><span class="o">(</span>f64,<span class="w"> </span>!quake.ref<span class="o">)</span><span class="w"> </span>-&gt;<span class="w"> </span><span class="o">()</span>
-<span class="w"> </span>//<span class="w"> </span>CHECK-NEXT:<span class="w"> </span>quake.x<span class="w"> </span><span class="o">[</span>%1<span class="o">]</span><span class="w"> </span>%2<span class="w"> </span>:<span class="w"> </span><span class="o">(</span>!quake.ref,<span class="w"> </span>!quake.ref<span class="o">)</span><span class="w"> </span>-&gt;<span class="w"> </span><span class="o">()</span>
+<li><p>Write SSA names as FileCheck variables, not literals. MLIR and LLVM renumber values whenever a
+pass changes the IR (<code class="docutils literal notranslate"><span class="pre">%out_qubits_3</span></code>, <code class="docutils literal notranslate"><span class="pre">%7</span></code>), so a literal name breaks the test for no real
+reason. Capture a name where the data flow matters and reuse it, and use a wildcard where it
+does not:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>//<span class="w"> </span>CHECK:<span class="w"> </span>%<span class="o">[[</span>X:<span class="o">[</span>A-Za-z0-9_<span class="o">]</span>+<span class="o">]]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>quantum.custom<span class="w"> </span><span class="s2">"PauliX"</span><span class="o">()</span><span class="w"> </span>%<span class="o">{{[</span>A-Za-z0-9_<span class="o">]</span>+<span class="o">}}</span><span class="w"> </span>:<span class="w"> </span>!quantum.bit
+//<span class="w"> </span>CHECK:<span class="w"> </span>%<span class="o">{{[</span>A-Za-z0-9_<span class="o">]</span>+<span class="o">}}</span>:2<span class="w"> </span><span class="o">=</span><span class="w"> </span>quantum.custom<span class="w"> </span><span class="s2">"CNOT"</span><span class="o">()</span><span class="w"> </span>%<span class="o">{{[</span>A-Za-z0-9_<span class="o">]</span>+<span class="o">}}</span>,<span class="w"> </span>%<span class="o">[[</span>X<span class="o">]]</span><span class="w"> </span>:<span class="w"> </span>!quantum.bit,<span class="w"> </span>!quantum.bit
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">%[[X:...]]</span></code> defines a variable and <code class="docutils literal notranslate"><span class="pre">%[[X]]</span></code> requires the same value again, so the second line
+only matches a CNOT that consumes the PauliX output.</p>
+</li>
+<li><p>Watch for operations that appear more than once. A <code class="docutils literal notranslate"><span class="pre">CHECK:</span></code> line matches the <em>first</em> line that
+fits, and FileCheck does not backtrack, so a captured variable can bind to an earlier,
+unintended operation. Consume the earlier operations with a plain <code class="docutils literal notranslate"><span class="pre">CHECK:</span></code> line first, or use
+<code class="docutils literal notranslate"><span class="pre">CHECK-NEXT:</span></code> when two lines are adjacent. A kernel that repeats <code class="docutils literal notranslate"><span class="pre">%1</span> <span class="pre">=</span> <span class="pre">quake.extract_ref</span></code>
+before the interesting gate is the usual example. Do not reuse one capture across separate
+functions: SSA names restart in each function, so a shared variable only matches by accident.</p></li>
+<li><p>End-to-End testing (reference only) The tests in <code class="docutils literal notranslate"><span class="pre">tests/code</span></code> take c++/python code, translate
+it with the wrapper script <code class="docutils literal notranslate"><span class="pre">mqss-cc</span></code> (which invokes <code class="docutils literal notranslate"><span class="pre">cudaq-quake</span></code> or the Catalyst tools and
+then <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>) and check the result as in (1). They need the front-end toolchains, are not
+part of the regular test runs, and are kept as reference examples of the end-to-end flow:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>//<span class="w"> </span>RUN:<span class="w"> </span>%mqss-cc<span class="w"> </span>%S/../CommuteCNotRxPass.cpp<span class="w"> </span>--passes<span class="o">=</span><span class="nv">CommonCommutePass</span><span class="o">=</span><span class="nv">mode</span><span class="o">=</span>CX-RX<span class="w"> </span><span class="p">|</span><span class="w"> </span>FileCheck<span class="w"> </span>%s
+</pre></div>
+</div>
+<p>Make sure the paths to <code class="docutils literal notranslate"><span class="pre">cudaq-quake</span></code> and <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> are appended to the <code class="docutils literal notranslate"><span class="pre">$PATH</span></code> environment
+variable of your shell via the command : <code class="docutils literal notranslate"><span class="pre">eval</span> <span class="pre">&quot;$(make</span> <span class="pre">set-target-paths)&quot;</span></code>.</p>
 </li>
 </ol>
-<p>The test proceeds as follows:</p>
-<ol class="arabic simple">
-<li><p>mqss-cc parses the command-line arguments
-<code class="docutils literal notranslate"><span class="pre">%S/../CommuteCNotRxPass.cpp</span> <span class="pre">--passes=CommonCommutePass=mode=CX-RX</span></code></p></li>
-<li><p>Since, a c++ code is the input, it is assumed that the code contains a quantum circuit defined
-using cudaq (will be updated in the future).</p></li>
-<li><p>The c++ to quake dialect translation pipeline is invoked via the tool <code class="docutils literal notranslate"><span class="pre">cudaq-quake</span></code></p></li>
-<li><p>Once the input dialect is generated, <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> tool is used to apply MQSS
-optimization/translation passes defined using the <code class="docutils literal notranslate"><span class="pre">--passes</span></code> flag.</p></li>
-<li><p>Finally, the optimized/transformed dialect is emitted which is checked by FileCheck.</p></li>
-</ol>
-<p>Note: Make sure that the path to <code class="docutils literal notranslate"><span class="pre">cudaq-quake</span></code> and <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> are appended to the <code class="docutils literal notranslate"><span class="pre">$PATH</span></code>
-environment variable of your shell via the command : <code class="docutils literal notranslate"><span class="pre">eval</span> <span class="pre">&quot;$(make</span> <span class="pre">set-target-paths)&quot;</span></code>.</p>
+</li>
+<li><p>Interface testing</p>
+<p><code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> has a GoogleTest suite in <code class="docutils literal notranslate"><span class="pre">tests/unittests/MQSSCIInterfaces/test_Interface.cpp</span></code>,
+with fixtures in <code class="docutils literal notranslate"><span class="pre">tests/unittests/input</span></code> (Quake, Catalyst-quantum and OpenQASM 2 circuits). It
+compiles them to OpenQASM 2/3, QIR and IQM JSON and checks the output and the rejected inputs. Run
+it with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test-interfaces</span></code>; see <a class="reference internal" href="integrate.html#testing-the-interface"><span class="std std-ref">Integrate</span></a>.</p>
 </li>
 </ul>
 </section>

@@ -10,6 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="integrate.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="integrate.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/build.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/running.html">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/library.html">Using MQSSCI as a Library</a></li>
@@ -336,20 +339,27 @@ for that path; come back here if you need something it doesn’t cover.</p>
 </section>
 <section id="including-the-headers">
 <h3>Including the Headers<a class="headerlink" href="#including-the-headers" title="Link to this heading">¶</a></h3>
-<p>Four headers are relevant to consumers, split across two namespaces — <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code> for
-dialect-agnostic optimization and <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::codegen</span></code> for lowering to exchange formats:</p>
+<p>Five headers are relevant to consumers, split across namespaces — <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code> for
+dialect-agnostic optimization and pipelines, <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::codegen</span></code> for lowering to exchange
+formats and <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::translation</span></code> for the text-format translations:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Passes/Transforms/Dialects.h</span></code> (<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code>) — registers the MLIR dialects (Quake,
 Catalyst’s quantum dialect, and the standard MLIR dialects the passes lower into) that the passes
 need to understand your program. Include this before parsing or building any MLIR module.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Passes/Transforms/Transforms.h</span></code> (<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code>) — declares every individual transformation
-pass factory function, for building a custom pass pipeline pass-by-pass.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Passes/Transforms/Pipelines.h</span></code> (<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code>) — declares the three preset optimization
-levels <code class="docutils literal notranslate"><span class="pre">O1</span></code>, <code class="docutils literal notranslate"><span class="pre">O2</span></code> and <code class="docutils literal notranslate"><span class="pre">O3</span></code>, for appending a whole preset stage to an <code class="docutils literal notranslate"><span class="pre">mlir::OpPassManager</span></code> in one
-call.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Passes/Transforms/TransformPasses.h</span></code> (<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code>) — declares every individual
+transformation pass factory function, for building a custom pass pipeline pass-by-pass.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Passes/Pipelines/Pipelines.h</span></code> (<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::pipeline</span></code>) — declares the three preset optimization
+levels <code class="docutils literal notranslate"><span class="pre">O1</span></code>, <code class="docutils literal notranslate"><span class="pre">O2</span></code> and <code class="docutils literal notranslate"><span class="pre">O3</span></code>, and the pipelines that build the output stage, <code class="docutils literal notranslate"><span class="pre">QASMLoweringPipeline</span></code>
+and <code class="docutils literal notranslate"><span class="pre">QIRConversionPipeline</span></code>, for appending a whole stage to an <code class="docutils literal notranslate"><span class="pre">mlir::OpPassManager</span></code> in one call.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Passes/CodeGen/CodeGenPasses.h</span></code> (<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::codegen</span></code>) — declares every individual
 code-generation pass factory function (lowering to exchange formats such as <code class="docutils literal notranslate"><span class="pre">QIR</span></code> or <code class="docutils literal notranslate"><span class="pre">OpenQASM</span></code>),
 for building a custom pass pipeline pass-by-pass.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Translation/MLIRToTarget.h</span></code> and <code class="docutils literal notranslate"><span class="pre">Translation/QASM2ToQuake.h</span></code> (<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::translation</span></code>) —
+register the <code class="docutils literal notranslate"><span class="pre">mlir-translate</span></code> translations (<code class="docutils literal notranslate"><span class="pre">registerMLIRToTargetTranslations()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">registerQASM2ToQuakeTranslation()</span></code>), for building your own translation tool the way
+<code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> is built, and declare <code class="docutils literal notranslate"><span class="pre">translateQASM2ToQuake</span></code>. <code class="docutils literal notranslate"><span class="pre">makeQIRTranslation(profile)</span></code> is
+also declared there; <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> uses it for its QIR output formats, so the two always produce
+the same QIR.</p></li>
 </ul>
 </section>
 </section>
@@ -361,7 +371,7 @@ function you call depends on whether the pass takes options.</p>
 <h3>Using a Preset Pipeline Directly in Your Project<a class="headerlink" href="#using-a-preset-pipeline-directly-in-your-project" title="Link to this heading">¶</a></h3>
 <p>Call one of the preset optimization pipelines — <code class="docutils literal notranslate"><span class="pre">O1</span></code>, <code class="docutils literal notranslate"><span class="pre">O2</span></code>, or <code class="docutils literal notranslate"><span class="pre">O3</span></code> — directly:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/Dialects.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/Pipelines.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Pipelines/Pipelines.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/CodeGen/CodeGenPasses.h"</span>
 
 <span class="c1">// 1. Get an MLIRContext with every dialect MQSSCI's passes need already loaded.</span>
@@ -377,27 +387,33 @@ function you call depends on whether the pass takes options.</p>
 <span class="n">mlir</span><span class="o">::</span><span class="n">PassManager</span><span class="w"> </span><span class="n">pm</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
 
 <span class="c1">// 4. Add passes from the O1 pass pipeline</span>
-<span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">O1</span><span class="p">(</span><span class="n">pm</span><span class="p">);</span>
+<span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">pipeline</span><span class="o">::</span><span class="n">O1</span><span class="p">(</span><span class="n">pm</span><span class="p">);</span>
 
 <span class="c1">// Run the passes</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mlir</span><span class="o">::</span><span class="n">failed</span><span class="p">(</span><span class="n">pm</span><span class="p">.</span><span class="n">run</span><span class="p">(</span><span class="o">*</span><span class="k">module</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">llvm</span><span class="o">::</span><span class="n">errs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Compiler: Pipeline failed</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="c1">// 5. Add a CodeGen Pass and RUN the pass</span>
-<span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">codegen</span><span class="o">::</span><span class="n">QuakeToQASM2Pass</span><span class="p">());</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mlir</span><span class="o">::</span><span class="n">failed</span><span class="p">(</span><span class="n">pm</span><span class="p">.</span><span class="n">run</span><span class="p">(</span><span class="o">*</span><span class="k">module</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="n">llvm</span><span class="o">::</span><span class="n">errs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Compiler: Conversion of Quake to QASM2 failed</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="c1">// 5. Append the OpenQASM output pipeline (cse, canonicalize, MLIRToQASMPass), RUN it and keep the text</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">qasm</span><span class="p">;</span>
+<span class="n">llvm</span><span class="o">::</span><span class="n">raw_string_ostream</span><span class="w"> </span><span class="nf">os</span><span class="p">(</span><span class="n">qasm</span><span class="p">);</span>
+<span class="n">mlir</span><span class="o">::</span><span class="n">PassManager</span><span class="w"> </span><span class="nf">lowering</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+<span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">pipeline</span><span class="o">::</span><span class="n">QASMLoweringPipeline</span><span class="p">(</span><span class="n">lowering</span><span class="p">,</span><span class="w"> </span><span class="cm">/*qasm3=*/</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="n">os</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mlir</span><span class="o">::</span><span class="n">failed</span><span class="p">(</span><span class="n">lowering</span><span class="p">.</span><span class="n">run</span><span class="p">(</span><span class="o">*</span><span class="k">module</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">llvm</span><span class="o">::</span><span class="n">errs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Compiler: Conversion of the module to OpenQASM failed</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
+<p>The module must already be in the target’s gate set; native-gate decomposition is the
+<code class="docutils literal notranslate"><span class="pre">BasisConversionPass</span></code> (<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::codegen::createBasisConversionPass</span></code>), which is not part of
+<code class="docutils literal notranslate"><span class="pre">O1</span></code>/<code class="docutils literal notranslate"><span class="pre">O2</span></code>/<code class="docutils literal notranslate"><span class="pre">O3</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt::createMQSSContext()</span></code> registers everything MQSSCI’s passes need to understand
 your program (Quake, Catalyst’s quantum dialect, and the standard MLIR dialects the passes lower
 into) and returns a ready-to-use <code class="docutils literal notranslate"><span class="pre">MLIRContext</span></code> in one call — equivalent to building a
 <code class="docutils literal notranslate"><span class="pre">DialectRegistry</span></code> with <code class="docutils literal notranslate"><span class="pre">registerMQSSDialects</span></code>, constructing an <code class="docutils literal notranslate"><span class="pre">MLIRContext</span></code> from it, and calling
 <code class="docutils literal notranslate"><span class="pre">loadAllAvailableDialects()</span></code> yourself. Keep the returned context alive for as long as you’re parsing
 MLIR or running passes.</p>
-<p>Please refer to <code class="docutils literal notranslate"><span class="pre">Passes/Transforms/Pipelines.h</span></code> for details on which specific passes the pipelines
+<p>Please refer to <code class="docutils literal notranslate"><span class="pre">Passes/Pipelines/Pipelines.h</span></code> for details on which specific passes the pipelines
 include.</p>
 </section>
 </section>
@@ -405,54 +421,55 @@ include.</p>
 <h2>Declaring a custom Pass Pipeline<a class="headerlink" href="#declaring-a-custom-pass-pipeline" title="Link to this heading">¶</a></h2>
 <p>If the presets don’t fit your use case, assemble your own pipeline by adding individual passes to an
 <code class="docutils literal notranslate"><span class="pre">mlir::OpPassManager</span></code> one at a time, in whatever order you need. Every pass factory lives in
-<code class="docutils literal notranslate"><span class="pre">Passes/Transforms/Transforms.h</span></code> and <code class="docutils literal notranslate"><span class="pre">Passes/CodeGen/CodeGenPasses.h</span></code>, and falls into one of two
-shapes depending on whether the pass takes options.</p>
+<code class="docutils literal notranslate"><span class="pre">Passes/Transforms/TransformPasses.h</span></code> and <code class="docutils literal notranslate"><span class="pre">Passes/CodeGen/CodeGenPasses.h</span></code>, and falls into one of
+two shapes depending on whether the pass takes options.</p>
 <section id="passes-without-options">
 <h3>Passes Without Options<a class="headerlink" href="#passes-without-options" title="Link to this heading">¶</a></h3>
 <p>Passes with no configurable options are constructed by calling their factory function directly:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/Transforms.h"</span>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/TransformPasses.h"</span>
 
 <span class="n">mlir</span><span class="o">::</span><span class="n">OpPassManager</span><span class="w"> </span><span class="n">pm</span><span class="p">;</span>
 <span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">CommonCNOTReversePass</span><span class="p">());</span>
 <span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">CommonNormalizeArgAnglePass</span><span class="p">());</span>
 </pre></div>
 </div>
-<p>Check <code class="docutils literal notranslate"><span class="pre">Transforms.h</span></code> for other option-free passes.</p>
+<p>Check <code class="docutils literal notranslate"><span class="pre">TransformPasses.h</span></code> for other option-free passes.</p>
 </section>
 <section id="passes-with-options">
 <h3>Passes With Options<a class="headerlink" href="#passes-with-options" title="Link to this heading">¶</a></h3>
 <p>Passes that expose options have a companion <code class="docutils literal notranslate"><span class="pre">&lt;PassName&gt;Options</span></code> struct. Populate it and pass it to
-the corresponding <code class="docutils literal notranslate"><span class="pre">create&lt;PassName&gt;</span></code> factory. For example:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/Transforms.h"</span>
+the same factory name. For example:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/TransformPasses.h"</span>
 
 <span class="n">mlir</span><span class="o">::</span><span class="n">OpPassManager</span><span class="w"> </span><span class="n">pm</span><span class="p">;</span>
 
 <span class="n">CommonGateCancellationPassOptions</span><span class="w"> </span><span class="n">cancelOpts</span><span class="p">;</span>
 <span class="n">cancelOpts</span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CancelGate"</span><span class="p">;</span>
-<span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">createCommonGateCancellationPass</span><span class="p">(</span><span class="n">cancelOpts</span><span class="p">));</span>
+<span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">CommonGateCancellationPass</span><span class="p">(</span><span class="n">cancelOpts</span><span class="p">));</span>
 
 <span class="n">CommonCommutePassOptions</span><span class="w"> </span><span class="n">commuteOpts</span><span class="p">;</span>
 <span class="n">commuteOpts</span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CX-RX"</span><span class="p">;</span>
-<span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">createCommonCommutePass</span><span class="p">(</span><span class="n">commuteOpts</span><span class="p">));</span>
+<span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">CommonCommutePass</span><span class="p">(</span><span class="n">commuteOpts</span><span class="p">));</span>
 </pre></div>
 </div>
-<p>Other option-bearing passes: <code class="docutils literal notranslate"><span class="pre">CommonSwitchPass</span></code>, <code class="docutils literal notranslate"><span class="pre">CommonReductionPass</span></code>, <code class="docutils literal notranslate"><span class="pre">CommonDecompositionPass</span></code>,
-<code class="docutils literal notranslate"><span class="pre">CommonMappingPass</span></code>, <code class="docutils literal notranslate"><span class="pre">BasisConversionPass</span></code>. See <a class="reference internal" href="#passes.md"><span class="xref myst">Passes</span></a> for the full list of valid
-option values for each.</p>
+<p>Other option-bearing passes: <code class="docutils literal notranslate"><span class="pre">CommonSwitchPass</span></code>, <code class="docutils literal notranslate"><span class="pre">CommonReductionPass</span></code> and <code class="docutils literal notranslate"><span class="pre">CommonMappingPass</span></code> (in
+<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code>), and <code class="docutils literal notranslate"><span class="pre">BasisConversionPass</span></code>, whose factory is
+<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::codegen::createBasisConversionPass(options)</span></code>. See <a class="reference internal" href="../user_guide/passes.html"><span class="std std-doc">Passes</span></a>
+for the full list of valid option values for each.</p>
 </section>
 <section id="example-the-o2-pipeline">
 <h3>Example: The O2 Pipeline<a class="headerlink" href="#example-the-o2-pipeline" title="Link to this heading">¶</a></h3>
 <p>The built-in <code class="docutils literal notranslate"><span class="pre">O2</span></code> optimization level combines both styles above into a single reusable pipeline
-(<code class="docutils literal notranslate"><span class="pre">lib/Passes/Transforms/Pipeline.cpp</span></code>):</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">mqss::mqssci::opt::O2</span><span class="p">(</span><span class="n">mlir</span><span class="o">::</span><span class="n">OpPassManager</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+(<code class="docutils literal notranslate"><span class="pre">lib/Passes/Pipelines/Pipeline.cpp</span></code>):</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">mqss::mqssci::pipeline::O2</span><span class="p">(</span><span class="n">mlir</span><span class="o">::</span><span class="n">OpPassManager</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">CommonGateCancellationPassOptions</span><span class="w"> </span><span class="n">CancelOpts</span><span class="p">;</span>
 <span class="w">  </span><span class="n">CommonCommutePassOptions</span><span class="w"> </span><span class="n">CommuteOpts</span><span class="p">;</span>
 <span class="w">  </span><span class="n">CancelOpts</span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CancelGate"</span><span class="p">;</span>
 <span class="w">  </span><span class="n">CommuteOpts</span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CX-RX"</span><span class="p">;</span>
 
-<span class="w">  </span><span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">createCommonGateCancellationPass</span><span class="p">(</span><span class="n">CancelOpts</span><span class="p">));</span>
+<span class="w">  </span><span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">CommonGateCancellationPass</span><span class="p">(</span><span class="n">CancelOpts</span><span class="p">));</span>
 <span class="w">  </span><span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">CommonCNOTReversePass</span><span class="p">());</span>
-<span class="w">  </span><span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">createCommonCommutePass</span><span class="p">(</span><span class="n">CommuteOpts</span><span class="p">));</span>
+<span class="w">  </span><span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">CommonCommutePass</span><span class="p">(</span><span class="n">CommuteOpts</span><span class="p">));</span>
 
 <span class="w">  </span><span class="c1">// Standard MLIR passes</span>
 <span class="w">  </span><span class="n">pm</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">createCSEPass</span><span class="p">());</span>
@@ -467,8 +484,11 @@ option values for each.</p>
 <p><code class="docutils literal notranslate"><span class="pre">mqss::mqssci::MQSSCompiler</span></code> has its own GoogleTest suite, separate from the lit/FileCheck tests
 that cover the passes themselves (see <a class="reference internal" href="develop-guide.html#testing"><span class="std std-ref">Testing</span></a>). It lives in
 <code class="docutils literal notranslate"><span class="pre">tests/unittests/MQSSCIInterfaces/test_Interface.cpp</span></code> and exercises the library end to end: it
-compiles a real fixture circuit (<code class="docutils literal notranslate"><span class="pre">tests/unittests/input/two_qubit_bell.qke</span></code>) through both <code class="docutils literal notranslate"><span class="pre">compile</span></code>
-and <code class="docutils literal notranslate"><span class="pre">compileSource</span></code> APIs, and checks properties of the emitted output.</p>
+compiles real fixture circuits from <code class="docutils literal notranslate"><span class="pre">tests/unittests/input</span></code> through both <code class="docutils literal notranslate"><span class="pre">compile</span></code> and
+<code class="docutils literal notranslate"><span class="pre">compileSource</span></code> APIs, and checks properties of the emitted output. The fixtures cover Quake
+(<code class="docutils literal notranslate"><span class="pre">two_qubit_bell.qke</span></code>, <code class="docutils literal notranslate"><span class="pre">ghz.qke</span></code>), Catalyst-quantum (<code class="docutils literal notranslate"><span class="pre">ghz_catalyst.mlir</span></code>) and OpenQASM 2
+(<code class="docutils literal notranslate"><span class="pre">two_qubit_bell.qasm</span></code>, <code class="docutils literal notranslate"><span class="pre">ghz.qasm</span></code>) inputs, compiled to OpenQASM 2 and 3, QIR and IQM JSON, and the
+inputs that must be rejected.</p>
 <p><code class="docutils literal notranslate"><span class="pre">BUILD_INTERFACES_TESTS</span></code> is <code class="docutils literal notranslate"><span class="pre">ON</span></code> by default in <code class="docutils literal notranslate"><span class="pre">scripts/build.sh</span></code>, so <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build</span> <span class="pre">&amp;&amp;</span> <span class="pre">make</span> <span class="pre">target</span></code>
 (or an equivalent manual <code class="docutils literal notranslate"><span class="pre">cmake</span></code>/<code class="docutils literal notranslate"><span class="pre">ninja</span></code> build) builds <code class="docutils literal notranslate"><span class="pre">MQSSCIInterface_test</span></code> automatically — no
 extra flag needed. Test the suite with:</p>

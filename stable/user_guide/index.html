@@ -10,6 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="index.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="index.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 current has-children current-page"><a class="current reference internal" href="#">User Guide</a><input aria-label="Toggle navigation of User Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="build.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="running.html">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>
@@ -288,13 +291,15 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 <!-- Include the content of README.md between the pair of markers DOXYGEN MAIN. -->
 <p>This guide outlines the steps to build the project and generate the required targets. The scripts
 required for building the targets can be found in <code class="docutils literal notranslate"><span class="pre">root/scripts/</span></code> directory. The <code class="docutils literal notranslate"><span class="pre">MakeFile</span></code> within
-root is the one that invokes these scripts. Please check the following pages for more details.</p>
+root is the one that invokes these scripts. Two command-line tools are built: <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> runs passes
+and pipelines on MLIR circuits, and <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> converts circuits to and from text formats
+(OpenQASM 2/3, IQM JSON, QIR, LLVM IR). Please check the following pages for more details.</p>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="build.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="running.html">Running test circuits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l1"><a class="reference internal" href="passes.html">Passes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l1"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>

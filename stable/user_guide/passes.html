@@ -3,13 +3,14 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Verifying Circuit Correctness" href="verification.html"><link rel="prev" title="OpenQASM 2 as Input" href="qasm2-input.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Verifying Circuit Correctness" href="verification.html"><link rel="prev" title="Translating Circuits with mqss-translate" href="mqss-translate.html">
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>Passes - MQSS Quantum Compilation Suite documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="passes.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="passes.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="build.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="running.html">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>
@@ -292,15 +295,16 @@ grouped into three categories:</p>
 intended hardware,</p></li>
 <li><p>target-specific transpilation passes that adapt a circuit to a concrete device, and</p></li>
 <li><p>code-generation passes that lower the MLIR dialect down toward an executable representation (QIR,
-OpenQASM etc.).</p></li>
+OpenQASM etc.). These write text rather than MLIR, so they are exposed through <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>
+instead of <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>; see <a class="reference internal" href="#code-generation-passes"><span class="xref myst">Code Generation Passes</span></a>.</p></li>
 </ul>
 <p>Before using the passes, please take note of the following:</p>
 <ol class="arabic simple">
 <li><p>Passes prefixed with <code class="docutils literal notranslate"><span class="pre">Common</span></code> operate on both the <code class="docutils literal notranslate"><span class="pre">Quake</span></code> and <code class="docutils literal notranslate"><span class="pre">Catalyst-quantum</span></code> MLIR dialects.
 This lets a single implementation serve multiple front-end SDKs without duplicating the
 optimization logic per dialect.</p></li>
-<li><p>Transpilation — that is native-gate-set mapping and basis conversion — is currently only enabled
-for the <code class="docutils literal notranslate"><span class="pre">Quake</span></code> dialect.</p></li>
+<li><p>Transpilation — that is native-gate-set mapping and basis conversion — works on both the <code class="docutils literal notranslate"><span class="pre">Quake</span></code>
+and the <code class="docutils literal notranslate"><span class="pre">Catalyst-quantum</span></code> dialect.</p></li>
 <li><p>Refer to the <a class="reference internal" href="#example-usage"><span class="xref myst">Example Usage</span></a> section below for instructions on how to enable and
 invoke a pass.</p></li>
 </ol>
@@ -322,22 +326,6 @@ opportunities (for example, bringing two cancellable gates adjacent to each othe
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--CommonCommutePass=mode=CX-RX</span></code></p></li>
 </ul>
-</section>
-<section id="commondecompositionpass">
-<h3>CommonDecompositionPass<a class="headerlink" href="#commondecompositionpass" title="Link to this heading">¶</a></h3>
-<p>Performs gate decomposition: <code class="docutils literal notranslate"><span class="pre">{Cx}</span></code> → <code class="docutils literal notranslate"><span class="pre">HCzH</span></code>, <code class="docutils literal notranslate"><span class="pre">{Cz}</span></code> → <code class="docutils literal notranslate"><span class="pre">HCxH</span></code>, <code class="docutils literal notranslate"><span class="pre">{H}</span></code> → <code class="docutils literal notranslate"><span class="pre">Rz-X-Rz</span></code>, or <code class="docutils literal notranslate"><span class="pre">{CH}</span></code> →
-<code class="docutils literal notranslate"><span class="pre">S-H-T-CNOT-TAdj-H-SAdj</span></code>.</p>
-<p>Pass Options:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--mode=&lt;string&gt;</span></code> — Select pass mode: <code class="docutils literal notranslate"><span class="pre">CxToHCzH</span></code>, <code class="docutils literal notranslate"><span class="pre">CzToHCxH</span></code>, <code class="docutils literal notranslate"><span class="pre">HToRzXRz</span></code>, or <code class="docutils literal notranslate"><span class="pre">CHToCX</span></code></p></li>
-</ul>
-<p>Example Invocation:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--CommonDecompositionPass=mode=CxToHCzH</span></code></p></li>
-</ul>
-<p>Note: This is a representative dialect-agnostic decomposition pass. It will be superseded by the
-<code class="docutils literal notranslate"><span class="pre">BasisConversionPass</span></code>, which performs recursive, device-aware decomposition rather than a fixed set
-of rewrites, and can query the target’s native gate set from a QDMI device.</p>
 </section>
 <section id="commongatecancellationpass">
 <h3>CommonGateCancellationPass<a class="headerlink" href="#commongatecancellationpass" title="Link to this heading">¶</a></h3>
@@ -442,6 +430,13 @@ target’s coupling map can be supplied either as a JSON file or queried directl
 <code class="docutils literal notranslate"><span class="pre">.conf</span></code> file contains one line with the path to the QDMI device shared object file and the device
 prefix. See <code class="docutils literal notranslate"><span class="pre">tests/input/cxx_qdmi.conf</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/input/mqt_qdmi.conf</span></code> for examples.</p></li>
 </ul>
+<p>When neither option is given, the pass maps onto a built-in default device (currently 5 qubits), so
+the allocated qubit register is widened accordingly.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">Catalyst-quantum</span></code>, whose qubits have value semantics (every gate returns a new SSA value for
+each qubit), the pass threads the latest value of each qubit through the mapped gates and
+measurements. Every gate therefore stays connected to the measurements that depend on it, so a later
+<code class="docutils literal notranslate"><span class="pre">canonicalize</span></code> cannot delete it as dead code, and each returned measurement bit comes from its own
+measurement.</p>
 </section>
 <section id="basisconversionpass">
 <h3>BasisConversionPass<a class="headerlink" href="#basisconversionpass" title="Link to this heading">¶</a></h3>
@@ -449,7 +444,10 @@ prefix. See <code class="docutils literal notranslate"><span class="pre">tests/i
 target quantum device. It incorporates numerous decomposition patterns and operates recursively,
 repeatedly rewriting non-native gates until every operation belongs to the requested native set (or
 no further decomposition rule applies).</p>
-<p>Note: Currently only available for the <code class="docutils literal notranslate"><span class="pre">Quake</span></code> MLIR dialect.</p>
+<p>Note: Works on both the <code class="docutils literal notranslate"><span class="pre">Quake</span></code> and the <code class="docutils literal notranslate"><span class="pre">Catalyst-quantum</span></code> MLIR dialects. For <code class="docutils literal notranslate"><span class="pre">Catalyst-quantum</span></code> the
+pass threads each qubit’s value through the gates it creates, so the decomposed circuit keeps the
+data dependencies of the original. See <a class="reference internal" href="#catalyst-quantum-gate-names"><span class="xref myst">Catalyst-quantum Gate Names</span></a>
+for the gates the Catalyst front end recognizes.</p>
 <p>Pass Options:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">gates=&lt;comma-separated</span> <span class="pre">list</span> <span class="pre">of</span> <span class="pre">gates&gt;</span></code> — The native gate set to decompose to. Defaults to
@@ -626,32 +624,130 @@ decomposition rules bottoms out in only native mnemonics — the pass emits a wa
 that gate as-is rather than looping forever.</p></li>
 </ul>
 </section>
+<section id="catalyst-quantum-gate-names">
+<h4>Catalyst-quantum Gate Names<a class="headerlink" href="#catalyst-quantum-gate-names" title="Link to this heading">¶</a></h4>
+<p>In the <code class="docutils literal notranslate"><span class="pre">Catalyst-quantum</span></code> dialect gates are <code class="docutils literal notranslate"><span class="pre">quantum.custom</span></code> operations identified by name. These
+are the names the Catalyst front end recognizes for each mnemonic:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mnemonic</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">quantum.custom</span></code> name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Hadamard</span></code> (or <code class="docutils literal notranslate"><span class="pre">H</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PauliX</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CNOT</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PauliY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">z</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PauliZ</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CZ</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sdg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S</span></code> with the <code class="docutils literal notranslate"><span class="pre">adjoint</span></code> attribute</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tdg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">T</span></code> with the <code class="docutils literal notranslate"><span class="pre">adjoint</span></code> attribute</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RX</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CRX</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ry</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cry</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CRY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RZ</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CRZ</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">u2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">U2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">u3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">U3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">swap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SWAP</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PhasedRx</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">r1</span></code> and <code class="docutils literal notranslate"><span class="pre">sx</span></code> mnemonics are Quake-only for now: the Catalyst front end does not recognize <code class="docutils literal notranslate"><span class="pre">R1</span></code>
+or <code class="docutils literal notranslate"><span class="pre">SX</span></code> yet, and a <code class="docutils literal notranslate"><span class="pre">quantum.custom</span></code> with one of those names is rejected when the module is analyzed.</p>
 </section>
 </section>
-<section id="codegen-passes">
-<h2>CodeGen Passes<a class="headerlink" href="#codegen-passes" title="Link to this heading">¶</a></h2>
-<p>These passes lower the optimized and transpiled MLIR down toward a target transport format,
-ultimately producing QIR or OpenQASM.</p>
-<section id="lower-quake-to-qir">
-<h3>lower-quake-to-qir<a class="headerlink" href="#lower-quake-to-qir" title="Link to this heading">¶</a></h3>
-<p>The MQSS Quake-to-QIR conversion pass pipeline.</p>
-<p>Pass Options:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">profile=&lt;string&gt;</span></code> - Target transport layer format or QIR-Profile, &lt;name[:version]&gt;. Valid names:
-<code class="docutils literal notranslate"><span class="pre">qir</span></code>, <code class="docutils literal notranslate"><span class="pre">qir-base</span></code>, <code class="docutils literal notranslate"><span class="pre">qir-adaptive</span></code>, <code class="docutils literal notranslate"><span class="pre">qir-full</span></code>. version: <code class="docutils literal notranslate"><span class="pre">2.0</span></code>, <code class="docutils literal notranslate"><span class="pre">2.1</span></code>. [Default: <code class="docutils literal notranslate"><span class="pre">qir-base:2.0</span></code>]</p></li>
-</ul>
-<p>Example Invocation:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--lower-quake-to-qir=profile=qir-base:2.0</span></code></p></li>
-</ul>
 </section>
-<section id="quake-to-qasm2">
-<h3>quake-to-qasm2<a class="headerlink" href="#quake-to-qasm2" title="Link to this heading">¶</a></h3>
-<p>Transforms a Quake MLIR module into OpenQASM 2. Invocation:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--quake-to-qasm2</span></code></p></li>
-</ul>
-</section>
+<section id="code-generation-passes">
+<h2>Code Generation Passes<a class="headerlink" href="#code-generation-passes" title="Link to this heading">¶</a></h2>
+<p>These passes lower the optimized and transpiled MLIR toward a target format. Except for
+<code class="docutils literal notranslate"><span class="pre">expand-measurements</span></code>, they write text (or a different dialect) instead of rewriting the circuit, so
+they are not <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> flags. Each one is exposed as a translation of <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>, which runs
+the pass, or a pipeline built around it, and streams the result to its output. See
+<a class="reference internal" href="mqss-translate.html"><span class="std std-doc">Translating Circuits with mqss-translate</span></a> for usage and for what each one
+produces.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pass (factory in <code class="docutils literal notranslate"><span class="pre">CodeGenPasses.h</span></code>)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> flag</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MLIRToQASMPass</span></code> (<code class="docutils literal notranslate"><span class="pre">mlir-to-qasm</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-qasm2</span></code>, <code class="docutils literal notranslate"><span class="pre">--mlir-to-qasm3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QuakeDialectToIQMJSONPass</span></code> (<code class="docutils literal notranslate"><span class="pre">quake-to-iqmJSON</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-iqm-json</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QuantumConversionPass</span></code> (<code class="docutils literal notranslate"><span class="pre">convert-quantum-to-llvm</span></code>)</p></td>
+<td><p>none; used by <code class="docutils literal notranslate"><span class="pre">--mlir-to-qir*</span></code> for Catalyst input</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LLVMDialectToLLVMIRPass</span></code> (<code class="docutils literal notranslate"><span class="pre">mlir-to-llvmIR</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--llvm-dialect-to-llvm-ir</span></code>, and the last step of <code class="docutils literal notranslate"><span class="pre">--mlir-to-qir*</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MLIRToQASMPass</span></code> emits OpenQASM 2 or 3 for a Quake or Catalyst-quantum module. It takes the option
+<code class="docutils literal notranslate"><span class="pre">mode=qasm2|qasm3</span></code>; from C++, <code class="docutils literal notranslate"><span class="pre">MLIRToQASMPass(os,</span> <span class="pre">qasm3)</span></code> writes to a stream. It builds an MQT Core
+<code class="docutils literal notranslate"><span class="pre">QuantumComputation</span></code> and prints it, and it fails with a diagnostic on anything OpenQASM cannot
+express (dynamic angles, loops, unsupported operations); see
+<a class="reference internal" href="mqss-translate.html#what-is-rejected"><span class="std std-ref">What is rejected</span></a>. <code class="docutils literal notranslate"><span class="pre">QuakeToQASM2Pass</span></code> is CUDA-Q’s own OpenQASM
+2 emitter for Quake. It stays in the library but neither command-line tool exposes it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">QuantumConversionPass</span></code> converts the Catalyst-quantum dialect to the LLVM dialect (MLIR, not LLVM
+IR). It has the option <code class="docutils literal notranslate"><span class="pre">use-array-backed-registers</span></code>, which defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>. The QIR translations
+run it for Catalyst input, followed by <code class="docutils literal notranslate"><span class="pre">LLVMDialectToLLVMIRPass</span></code>, which turns the LLVM dialect into
+LLVM IR.</p>
 <section id="expand-measurements">
 <h3>expand-measurements<a class="headerlink" href="#expand-measurements" title="Link to this heading">¶</a></h3>
 <p>Expands a <code class="docutils literal notranslate"><span class="pre">quake.mz</span></code> that measures a whole qubit register (<code class="docutils literal notranslate"><span class="pre">quake.mz</span> <span class="pre">%veq</span> <span class="pre">:</span> <span class="pre">(!quake.veq&lt;N&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">...</span></code>)
@@ -673,47 +769,15 @@ untouched; any unsupported shape (a dynamically-sized register, or a consumer ot
 <p>See <code class="docutils literal notranslate"><span class="pre">tests/unittests/input/multi_rotation_circuit.qke</span></code> (used by
 <code class="docutils literal notranslate"><span class="pre">MQSSCIInterfacesTest.CompilesToIQMJSONForWholeRegisterMeasurement</span></code> in <code class="docutils literal notranslate"><span class="pre">test_Interface.cpp</span></code>) for a
 circuit that measures a whole register and the resulting IQM JSON, one measurement per qubit.</p>
-</section>
-<section id="quake-to-iqmjson">
-<h3>quake-to-iqmJSON<a class="headerlink" href="#quake-to-iqmjson" title="Link to this heading">¶</a></h3>
-<p>Transforms a Quake MLIR module into IQM’s JSON circuit format.</p>
-<p>Invocation:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--quake-to-iqmJSON</span></code></p></li>
-</ul>
-<p>Note: This pass emits gate names and arguments as understood by IQM’s native gate set (<code class="docutils literal notranslate"><span class="pre">prx</span></code>, <code class="docutils literal notranslate"><span class="pre">cz</span></code>)
-and expects the input module to already be expressed in that gate set. Run
-<a class="reference internal" href="#basisconversionpass"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">BasisConversionPass</span></code></span></a> with <code class="docutils literal notranslate"><span class="pre">gates=prx,cz</span></code> beforehand to legalize the
-circuit, <code class="docutils literal notranslate"><span class="pre">cse</span></code> and <code class="docutils literal notranslate"><span class="pre">canonicalize</span></code> to clean up the result, and
-<a class="reference internal" href="#expand-measurements"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">expand-measurements</span></code></span></a> to flatten any whole-register measurement into
-per-qubit ones this pass can translate. For example:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-opt<span class="w"> </span>test.qke<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span>--expand-measurements<span class="w"> </span>--quake-to-iqmJSON
+<p>The IQM JSON emitter (<code class="docutils literal notranslate"><span class="pre">QuakeDialectToIQMJSONPass</span></code>) expects IQM’s native gate set (<code class="docutils literal notranslate"><span class="pre">prx</span></code>, <code class="docutils literal notranslate"><span class="pre">cz</span></code>) and
+per-qubit measurements. <code class="docutils literal notranslate"><span class="pre">mqss-translate</span> <span class="pre">--mlir-to-iqm-json</span></code> runs <code class="docutils literal notranslate"><span class="pre">expand-measurements</span></code> for you, so
+the usual flow is:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-opt<span class="w"> </span>test.qke<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-iqm-json
 </pre></div>
 </div>
 <p>See <code class="docutils literal notranslate"><span class="pre">tests/dialects/quake/IQMTranspileToIQMJSON.qke</span></code> for a full example, including the expected JSON
 output.</p>
-</section>
-<section id="convert-quantum-to-llvm">
-<h3>convert-quantum-to-llvm<a class="headerlink" href="#convert-quantum-to-llvm" title="Link to this heading">¶</a></h3>
-<p>Performs a dialect conversion from the Catalyst-quantum dialect to the LLVM dialect.</p>
-<p>Pass Options:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--use-array-backed-registers=&lt;bool&gt;</span></code> — Use the array-backed-registers conversion pattern for
-<code class="docutils literal notranslate"><span class="pre">quantum.insert</span></code> ops. [Default: <code class="docutils literal notranslate"><span class="pre">false</span></code>]</p></li>
-</ul>
-<p>Invocation:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--convert-quantum-to-llvm</span></code></br></p></li>
-</ul>
-<p>Note: This pass emits the LLVM MLIR dialect and <strong>not</strong> LLVM IR. To emit LLVM IR, this pass should
-be followed by the <code class="docutils literal notranslate"><span class="pre">mlir-to-llvmIR</span></code> pass.</p>
-</section>
-<section id="mlir-to-llvmir">
-<h3>mlir-to-llvmIR<a class="headerlink" href="#mlir-to-llvmir" title="Link to this heading">¶</a></h3>
-<p>Transforms the LLVM dialect into LLVM IR.</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-llvmIR</span></code></p></li>
-</ul>
 </section>
 </section>
 <section id="pass-pipelines">
@@ -748,6 +812,23 @@ levels analogous to a compiler’s <code class="docutils literal notranslate"><s
 <li><p><code class="docutils literal notranslate"><span class="pre">canonicalize</span></code></p></li>
 </ul>
 </section>
+<section id="output-pipelines-c-only">
+<h3>Output pipelines (C++ only)<a class="headerlink" href="#output-pipelines-c-only" title="Link to this heading">¶</a></h3>
+<p>The output stage that <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> run is built from pipelines in the
+<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::pipeline</span></code> namespace, declared in <code class="docutils literal notranslate"><span class="pre">Passes/Pipelines/Pipelines.h</span></code>. They are not
+<code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> flags, since the passes at their end write text:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">QASMLoweringPipeline(pm,</span> <span class="pre">qasm3,</span> <span class="pre">os)</span></code> appends <code class="docutils literal notranslate"><span class="pre">cse</span></code>, <code class="docutils literal notranslate"><span class="pre">canonicalize</span></code> and then <code class="docutils literal notranslate"><span class="pre">MLIRToQASMPass</span></code>. The
+cleanup folds trivial loops and constant angle expressions before the circuit is printed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">QIRConversionPipeline(pm,</span> <span class="pre">&quot;&lt;profile&gt;:&lt;version&gt;&quot;,</span> <span class="pre">os)</span></code> lowers a Quake module to QIR with CUDA-Q’s
+conversion pipeline and writes LLVM IR. The profile is one of <code class="docutils literal notranslate"><span class="pre">qir</span></code>, <code class="docutils literal notranslate"><span class="pre">qir-base</span></code>, <code class="docutils literal notranslate"><span class="pre">qir-adaptive</span></code> or
+<code class="docutils literal notranslate"><span class="pre">qir-full</span></code>, and the version is <code class="docutils literal notranslate"><span class="pre">2.0</span></code> or <code class="docutils literal notranslate"><span class="pre">2.1</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CatalystQIRConversionPipeline(pm,</span> <span class="pre">os)</span></code> lowers a Catalyst-quantum module to QIR. It runs
+<code class="docutils literal notranslate"><span class="pre">QuantumConversionPass</span></code>, then <code class="docutils literal notranslate"><span class="pre">LLVMDialectToLLVMIRPass</span></code>, and emits the <code class="docutils literal notranslate"><span class="pre">__catalyst__qis__*</span></code>
+runtime calls. It does not decompose gates, so run <code class="docutils literal notranslate"><span class="pre">BasisConversionPass</span></code> first if the circuit
+needs it.</p></li>
+</ul>
+</section>
 </section>
 <section id="verifying-a-pipeline-s-correctness">
 <h2>Verifying a Pipeline’s Correctness<a class="headerlink" href="#verifying-a-pipeline-s-correctness" title="Link to this heading">¶</a></h2>
@@ -769,6 +850,10 @@ order.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-opt<span class="w"> </span>test.mlir<span class="w"> </span>--CommonMappingPass<span class="o">=</span><span class="nv">input</span><span class="o">=</span>/workspaces/MQSS-Quantum-Compilation-Suite/tests/input/qmap.json
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> writes MLIR. To turn the result into OpenQASM, IQM JSON or QIR, pipe it into
+<code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>, for example
+<code class="docutils literal notranslate"><span class="pre">mqss-opt</span> <span class="pre">test.qke</span> <span class="pre">--BasisConversionPass=gates=rx,cz,rz</span> <span class="pre">|</span> <span class="pre">mqss-translate</span> <span class="pre">--mlir-to-qasm2</span></code>. See
+<a class="reference internal" href="mqss-translate.html"><span class="std std-doc">Translating Circuits with mqss-translate</span></a>.</p>
 <p>Note: Check the directory <code class="docutils literal notranslate"><span class="pre">tests/dialects</span></code> for more test cases using <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> and example pass
 invocations.</p>
 </section>
@@ -808,14 +893,14 @@ invocations.</p>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="qasm2-input.html">
+          <a class="prev-page" href="mqss-translate.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">OpenQASM 2 as Input</div>
+                <div class="title">Translating Circuits with mqss-translate</div>
                 
               </div>
             </a>
@@ -852,7 +937,6 @@ invocations.</p>
 <li><a class="reference internal" href="#">Passes</a><ul>
 <li><a class="reference internal" href="#standard-optimization-passes-target-device-agnostic">Standard Optimization Passes (Target Device Agnostic)</a><ul>
 <li><a class="reference internal" href="#commoncommutepass">CommonCommutePass</a></li>
-<li><a class="reference internal" href="#commondecompositionpass">CommonDecompositionPass</a></li>
 <li><a class="reference internal" href="#commongatecancellationpass">CommonGateCancellationPass</a></li>
 <li><a class="reference internal" href="#commonnormalizearganglepass">CommonNormalizeArgAnglePass</a></li>
 <li><a class="reference internal" href="#commonreductionpass">CommonReductionPass</a></li>
@@ -866,23 +950,20 @@ invocations.</p>
 <li><a class="reference internal" href="#commonmappingpass">CommonMappingPass</a></li>
 <li><a class="reference internal" href="#basisconversionpass">BasisConversionPass</a><ul>
 <li><a class="reference internal" href="#supported-gate-mnemonics">Supported Gate Mnemonics</a></li>
+<li><a class="reference internal" href="#catalyst-quantum-gate-names">Catalyst-quantum Gate Names</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a class="reference internal" href="#codegen-passes">CodeGen Passes</a><ul>
-<li><a class="reference internal" href="#lower-quake-to-qir">lower-quake-to-qir</a></li>
-<li><a class="reference internal" href="#quake-to-qasm2">quake-to-qasm2</a></li>
+<li><a class="reference internal" href="#code-generation-passes">Code Generation Passes</a><ul>
 <li><a class="reference internal" href="#expand-measurements">expand-measurements</a></li>
-<li><a class="reference internal" href="#quake-to-iqmjson">quake-to-iqmJSON</a></li>
-<li><a class="reference internal" href="#convert-quantum-to-llvm">convert-quantum-to-llvm</a></li>
-<li><a class="reference internal" href="#mlir-to-llvmir">mlir-to-llvmIR</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#pass-pipelines">Pass Pipelines</a><ul>
 <li><a class="reference internal" href="#o1">–O1</a></li>
 <li><a class="reference internal" href="#o2">–O2</a></li>
 <li><a class="reference internal" href="#o3">–O3</a></li>
+<li><a class="reference internal" href="#output-pipelines-c-only">Output pipelines (C++ only)</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#verifying-a-pipeline-s-correctness">Verifying a Pipeline’s Correctness</a></li>

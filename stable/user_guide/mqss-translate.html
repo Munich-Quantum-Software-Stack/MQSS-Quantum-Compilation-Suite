@@ -6,10 +6,11 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Passes" href="passes.html"><link rel="prev" title="Running test circuits" href="running.html">
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
-        <title>OpenQASM 2 as Input - MQSS Quantum Compilation Suite documentation</title>
+        <title>Translating Circuits with mqss-translate - MQSS Quantum Compilation Suite documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="qasm2-input.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="mqss-translate.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="build.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="running.html">Running test circuits</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>
@@ -248,7 +251,7 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="../_sources/user_guide/qasm2-input.md.txt" title="View this page">
+  <a class="muted-link" href="../_sources/user_guide/mqss-translate.md.txt" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
@@ -283,21 +286,227 @@ the License.
 
 SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 ----------------------------------------------------------------------------------------------------->
-<section id="openqasm-2-as-input">
-<h1>OpenQASM 2 as Input<a class="headerlink" href="#openqasm-2-as-input" title="Link to this heading">¶</a></h1>
-<p>MQSSCI’s passes operate on MLIR, but circuits are often written as OpenQASM 2 text. The QASM2
-frontend translates an OpenQASM 2 program into the CUDA-Q Quake dialect, so it can then go through
+<section id="translating-circuits-with-mqss-translate">
+<h1>Translating Circuits with mqss-translate<a class="headerlink" href="#translating-circuits-with-mqss-translate" title="Link to this heading">¶</a></h1>
+<p>MQSSCI’s passes operate on MLIR, but circuits are exchanged as text: OpenQASM, IQM JSON, QIR. The
+<code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> tool converts between the two worlds, in both directions:</p>
+<ul class="simple">
+<li><p><strong>Import</strong>: OpenQASM 2 text becomes a CUDA-Q Quake module (<code class="docutils literal notranslate"><span class="pre">--import-qasm2</span></code>).</p></li>
+<li><p><strong>Export</strong>: a Quake or Catalyst-quantum module becomes OpenQASM 2/3, IQM JSON, QIR or LLVM IR
+(<code class="docutils literal notranslate"><span class="pre">--mlir-to-*</span></code>).</p></li>
+</ul>
+<p>The typical workflow is a pipe: <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> transforms the circuit, <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> writes it out in
+the format your target consumes.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-opt<span class="w"> </span>circuit.qke<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-qasm3
+</pre></div>
+</div>
+<section id="why-translations-not-passes">
+<h2>Why translations, not passes<a class="headerlink" href="#why-translations-not-passes" title="Link to this heading">¶</a></h2>
+<p>Everything <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> does is a MLIR <em>translation</em>, not a pass. A text format such as OpenQASM
+is not an MLIR module, so there is nothing for a pass to run on, and <code class="docutils literal notranslate"><span class="pre">mlir-translate</span></code> (the driver
+<code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> is built on) only runs translations; it never consults the pass registry. Passes
+that rewrite MLIR into MLIR stay in <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> (see <a class="reference internal" href="passes.html"><span class="std std-doc">Passes</span></a>). Code that writes a text
+format is exposed here. Internally each translation runs a pass or pipeline from the <code class="docutils literal notranslate"><span class="pre">CodeGen</span></code>
+library and streams its output to the tool’s output, so the logic is the same one the <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code>
+C++ interface uses.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> is built together with <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> (see <a class="reference internal" href="build.html"><span class="std std-doc">build</span></a>) and installed into the
+same <code class="docutils literal notranslate"><span class="pre">INSTALL_DIR</span></code>, so it is on your <code class="docutils literal notranslate"><span class="pre">$PATH</span></code> after <code class="docutils literal notranslate"><span class="pre">eval</span> <span class="pre">&quot;$(make</span> <span class="pre">set-target-paths)&quot;</span></code>. It accepts the
+usual <code class="docutils literal notranslate"><span class="pre">mlir-translate</span></code> arguments: <code class="docutils literal notranslate"><span class="pre">-o</span></code>, <code class="docutils literal notranslate"><span class="pre">--help</span></code> and <code class="docutils literal notranslate"><span class="pre">-</span></code> (stdin).</p>
+</section>
+<section id="available-translations">
+<h2>Available translations<a class="headerlink" href="#available-translations" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Flag</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Output</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--import-qasm2</span></code></p></td>
+<td><p>OpenQASM 2 text</p></td>
+<td><p>Quake module</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-qasm2</span></code></p></td>
+<td><p>Quake or Catalyst</p></td>
+<td><p>OpenQASM 2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-qasm3</span></code></p></td>
+<td><p>Quake or Catalyst</p></td>
+<td><p>OpenQASM 3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-iqm-json</span></code></p></td>
+<td><p>Quake</p></td>
+<td><p>IQM JSON circuit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-qir</span></code></p></td>
+<td><p>Quake or Catalyst</p></td>
+<td><p>QIR, <code class="docutils literal notranslate"><span class="pre">qir</span></code> (full) profile, version 2.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-qir-base</span></code></p></td>
+<td><p>Quake or Catalyst</p></td>
+<td><p>QIR, <code class="docutils literal notranslate"><span class="pre">qir-base</span></code> profile, version 2.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-qir-adaptive</span></code></p></td>
+<td><p>Quake or Catalyst</p></td>
+<td><p>QIR, <code class="docutils literal notranslate"><span class="pre">qir-adaptive</span></code> profile, version 2.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--mlir-to-qir-full</span></code></p></td>
+<td><p>Quake or Catalyst</p></td>
+<td><p>QIR, <code class="docutils literal notranslate"><span class="pre">qir-full</span></code> profile, version 2.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--llvm-dialect-to-llvm-ir</span></code></p></td>
+<td><p>LLVM-dialect module</p></td>
+<td><p>LLVM IR</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">mqss-translate</span> <span class="pre">--help</span></code> for the authoritative list. Two things to keep in mind:</p>
+<ul class="simple">
+<li><p>The exports expect the circuit to be <strong>already lowered to the target’s gate set</strong>. They do not
+decompose gates. Run <code class="docutils literal notranslate"><span class="pre">mqss-opt</span> <span class="pre">--BasisConversionPass=gates=...</span></code> first.</p></li>
+<li><p><strong>Catalyst-quantum input can be translated to OpenQASM and QIR, but not to IQM JSON.</strong> The QIR
+translations lower Catalyst gates to calls into the Catalyst runtime (<code class="docutils literal notranslate"><span class="pre">__catalyst__qis__*</span></code>). The
+IQM JSON translation is Quake-only and reports an error on Catalyst input.</p></li>
+</ul>
+</section>
+<section id="exporting-to-openqasm-2-and-3">
+<h2>Exporting to OpenQASM 2 and 3<a class="headerlink" href="#exporting-to-openqasm-2-and-3" title="Link to this heading">¶</a></h2>
+<p>Take the Bell state in the Quake dialect, decomposed into IQM’s native gates and written as OpenQASM
+3:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-opt<span class="w"> </span>bell.qke<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-qasm3
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OPENQASM 3.0;
+include "stdgates.inc";
+gate r(param0,param1) q0 { U(param0,-pi/2 + param1,pi/2 - param1) q0; }
+qubit[2] q;
+bit[2] c;
+r(1.5707963267949,1.5707963267949) q[0];
+r(3.14159265358979,0) q[0];
+r(1.5707963267949,1.5707963267949) q[1];
+r(3.14159265358979,0) q[1];
+cz q[0], q[1];
+r(1.5707963267949,1.5707963267949) q[1];
+r(3.14159265358979,0) q[1];
+c[0] = measure q[0];
+c[1] = measure q[1];
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--mlir-to-qasm2</span></code> produces the same circuit with OpenQASM 2 syntax. Catalyst-quantum input works
+exactly the same way; replace <code class="docutils literal notranslate"><span class="pre">bell.qke</span></code> with a <code class="docutils literal notranslate"><span class="pre">.mlir</span></code> file in the <code class="docutils literal notranslate"><span class="pre">quantum</span></code> dialect.</p>
+<section id="what-the-output-looks-like">
+<h3>What the output looks like<a class="headerlink" href="#what-the-output-looks-like" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>OpenQASM 2</p></th>
+<th class="head"><p>OpenQASM 3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Header and include</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPENQASM</span> <span class="pre">2.0;</span></code> <code class="docutils literal notranslate"><span class="pre">qelib1.inc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPENQASM</span> <span class="pre">3.0;</span></code> <code class="docutils literal notranslate"><span class="pre">stdgates.inc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Registers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qreg</span> <span class="pre">q[N];</span></code> <code class="docutils literal notranslate"><span class="pre">creg</span> <span class="pre">c[M];</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qubit[N]</span> <span class="pre">q;</span></code> <code class="docutils literal notranslate"><span class="pre">bit[M]</span> <span class="pre">c;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Measurement</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">measure</span> <span class="pre">q[i]</span> <span class="pre">-&gt;</span> <span class="pre">c[j];</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c[j]</span> <span class="pre">=</span> <span class="pre">measure</span> <span class="pre">q[i];</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Whole register</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">measure</span> <span class="pre">q</span> <span class="pre">-&gt;</span> <span class="pre">c;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">=</span> <span class="pre">measure</span> <span class="pre">q;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Register names are fixed</strong>: the quantum register is always <code class="docutils literal notranslate"><span class="pre">q</span></code> and the classical register <code class="docutils literal notranslate"><span class="pre">c</span></code>.
+Their sizes are the allocation of the (possibly mapped) circuit and the number of measured bits.</p></li>
+<li><p><strong>Gates</strong> are printed with full-precision angles. The supported gates are <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">x</span> <span class="pre">y</span> <span class="pre">z</span> <span class="pre">s</span> <span class="pre">sdg</span> <span class="pre">t</span> <span class="pre">tdg</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rx</span> <span class="pre">ry</span> <span class="pre">rz</span></code>, <code class="docutils literal notranslate"><span class="pre">swap</span></code>, <code class="docutils literal notranslate"><span class="pre">sx</span></code>/<code class="docutils literal notranslate"><span class="pre">sxdg</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code> (the <code class="docutils literal notranslate"><span class="pre">R1</span></code> phase rotation), <code class="docutils literal notranslate"><span class="pre">U</span></code> (for <code class="docutils literal notranslate"><span class="pre">U2</span></code>/<code class="docutils literal notranslate"><span class="pre">U3</span></code>), <code class="docutils literal notranslate"><span class="pre">r</span></code> (the
+<code class="docutils literal notranslate"><span class="pre">PhasedRx</span></code>/<code class="docutils literal notranslate"><span class="pre">prx</span></code> gate), and the single-control gates <code class="docutils literal notranslate"><span class="pre">cx</span> <span class="pre">cy</span> <span class="pre">cz</span> <span class="pre">ch</span> <span class="pre">crx</span> <span class="pre">cry</span> <span class="pre">crz</span></code>.</p></li>
+<li><p><strong>Gates the standard include does not define are declared</strong> at the top: <code class="docutils literal notranslate"><span class="pre">r</span></code> is declared as
+<code class="docutils literal notranslate"><span class="pre">gate</span> <span class="pre">r(param0,param1)</span> <span class="pre">q0</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code> whenever it is used, and <code class="docutils literal notranslate"><span class="pre">sxdg</span></code> is declared in OpenQASM 3
+output (<code class="docutils literal notranslate"><span class="pre">stdgates.inc</span></code> has <code class="docutils literal notranslate"><span class="pre">sx</span></code> but not <code class="docutils literal notranslate"><span class="pre">sxdg</span></code>). Each declaration appears once, after the include
+and before its first use.</p></li>
+<li><p><strong>Adjoints are honored.</strong> <code class="docutils literal notranslate"><span class="pre">S†</span></code> and <code class="docutils literal notranslate"><span class="pre">T†</span></code> become <code class="docutils literal notranslate"><span class="pre">sdg</span></code>/<code class="docutils literal notranslate"><span class="pre">tdg</span></code>, an adjoint rotation (<code class="docutils literal notranslate"><span class="pre">RX</span></code>, <code class="docutils literal notranslate"><span class="pre">RY</span></code>, <code class="docutils literal notranslate"><span class="pre">RZ</span></code>,
+<code class="docutils literal notranslate"><span class="pre">R1</span></code>, <code class="docutils literal notranslate"><span class="pre">CRX</span></code>, <code class="docutils literal notranslate"><span class="pre">CRY</span></code>, <code class="docutils literal notranslate"><span class="pre">CRZ</span></code>) gets a negated angle, and self-inverse gates are unchanged.</p></li>
+<li><p><strong>Angles may be constant expressions.</strong> Expressions such as <code class="docutils literal notranslate"><span class="pre">-pi</span> <span class="pre">/</span> <span class="pre">2</span></code> written with <code class="docutils literal notranslate"><span class="pre">arith.negf</span></code>,
+<code class="docutils literal notranslate"><span class="pre">arith.divf</span></code>, <code class="docutils literal notranslate"><span class="pre">addf</span></code>, <code class="docutils literal notranslate"><span class="pre">subf</span></code>, <code class="docutils literal notranslate"><span class="pre">mulf</span></code> or <code class="docutils literal notranslate"><span class="pre">extf</span></code> of constants are folded to a literal.</p></li>
+<li><p><strong>Several kernels</strong>: if the module holds more than one quantum kernel, one OpenQASM program is
+printed per kernel, in order.</p></li>
+</ul>
+</section>
+<section id="what-is-rejected">
+<h3>What is rejected<a class="headerlink" href="#what-is-rejected" title="Link to this heading">¶</a></h3>
+<p>The translation fails with a diagnostic, rather than printing a circuit that is silently wrong, when
+the input has something OpenQASM cannot express:</p>
+<ul class="simple">
+<li><p>A rotation angle that is not a compile-time constant (for example a function argument) fails with
+<code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">constant</span> <span class="pre">angle</span> <span class="pre">found</span> <span class="pre">to</span> <span class="pre">create</span> <span class="pre">RX</span> <span class="pre">gate!</span></code>.</p></li>
+<li><p>A quantum operation with no equivalent, such as <code class="docutils literal notranslate"><span class="pre">quantum.gphase</span></code>, <code class="docutils literal notranslate"><span class="pre">quantum.multirz</span></code> or a gate with
+two or more controls, fails with <code class="docutils literal notranslate"><span class="pre">operation</span> <span class="pre">'quantum.gphase'</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">OpenQASM</span> <span class="pre">equivalent</span></code>.</p></li>
+<li><p>A gate type the printer cannot write fails with
+<code class="docutils literal notranslate"><span class="pre">gate</span> <span class="pre">'&lt;name&gt;'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported</span> <span class="pre">by</span> <span class="pre">the</span> <span class="pre">OpenQASM</span> <span class="pre">backend</span></code>.</p></li>
+<li><p>A loop (<code class="docutils literal notranslate"><span class="pre">scf.for</span></code>, <code class="docutils literal notranslate"><span class="pre">scf.while</span></code>, <code class="docutils literal notranslate"><span class="pre">cc.loop</span></code>) or a conditional (<code class="docutils literal notranslate"><span class="pre">scf.if</span></code>, <code class="docutils literal notranslate"><span class="pre">cc.if</span></code>, <code class="docutils literal notranslate"><span class="pre">cf</span></code> branches)
+around quantum operations fails with
+<code class="docutils literal notranslate"><span class="pre">'scf.for'</span> <span class="pre">around</span> <span class="pre">quantum</span> <span class="pre">operations</span> <span class="pre">was</span> <span class="pre">not</span> <span class="pre">unrolled/folded</span></code>.</p></li>
+<li><p>A call that was not inlined (<code class="docutils literal notranslate"><span class="pre">func.call</span></code>) fails with <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">'func.call'</span> <span class="pre">was</span> <span class="pre">not</span> <span class="pre">inlined</span></code>.</p></li>
+<li><p>Dynamic qubit allocation (Catalyst) fails with <code class="docutils literal notranslate"><span class="pre">Dynamic</span> <span class="pre">qubit</span> <span class="pre">allocation</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported</span></code>.</p></li>
+</ul>
+<p>The input must therefore be straight-line code. The OpenQASM pipeline runs <code class="docutils literal notranslate"><span class="pre">cse</span></code> and <code class="docutils literal notranslate"><span class="pre">canonicalize</span></code>
+before printing, so a loop that executes once, or a branch on a constant, folds away and is
+accepted; anything else must be unrolled or inlined first. Automatic loop unrolling is not part of
+the pipeline yet.</p>
+<p>Two Catalyst gate names are not recognized by the extractor yet: <code class="docutils literal notranslate"><span class="pre">SX</span></code> and <code class="docutils literal notranslate"><span class="pre">R1</span></code>. A <code class="docutils literal notranslate"><span class="pre">quantum.custom</span></code>
+with one of those names is rejected at analysis time.</p>
+</section>
+</section>
+<section id="exporting-to-iqm-json-qir-and-llvm-ir">
+<h2>Exporting to IQM JSON, QIR and LLVM IR<a class="headerlink" href="#exporting-to-iqm-json-qir-and-llvm-ir" title="Link to this heading">¶</a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># IQM JSON (Quake only)</span>
+mqss-opt<span class="w"> </span>bell.qke<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-iqm-json
+
+<span class="c1"># QIR, base profile (Quake only)</span>
+mqss-opt<span class="w"> </span>bell.qke<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-qir-base
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--mlir-to-iqm-json</span></code> first expands whole-register measurements into one measurement per qubit,
+because every <code class="docutils literal notranslate"><span class="pre">&quot;measure&quot;</span></code> instruction in IQM JSON names exactly one qubit. The IQM emitter expects
+IQM’s native gate set (<code class="docutils literal notranslate"><span class="pre">prx</span></code>, <code class="docutils literal notranslate"><span class="pre">cz</span></code>). The QIR translations lower with the CUDA-Q pipeline and write
+LLVM IR text; only version 2.0 of each profile is available from the command line (the C++
+<code class="docutils literal notranslate"><span class="pre">QIRConversionPipeline</span></code> accepts <code class="docutils literal notranslate"><span class="pre">2.1</span></code> as well).</p>
+<p>Catalyst-quantum circuits go to QIR with the same flags, for example:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-opt<span class="w"> </span>circuit.mlir<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>rx,cz,rz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-qir-base
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--llvm-dialect-to-llvm-ir</span></code> on its own turns any LLVM-dialect MLIR module into LLVM IR text.</p>
+</section>
+<section id="importing-openqasm-2">
+<h2>Importing OpenQASM 2<a class="headerlink" href="#importing-openqasm-2" title="Link to this heading">¶</a></h2>
+<p>The importer translates an OpenQASM 2 program into the CUDA-Q Quake dialect, so it can go through
 the same passes and pipelines as any other Quake circuit. It is available in three forms:</p>
 <ul class="simple">
-<li><p>the standalone <strong><code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code></strong> tool, built next to <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>;</p></li>
+<li><p>the <strong><code class="docutils literal notranslate"><span class="pre">mqss-translate</span> <span class="pre">--import-qasm2</span></code></strong> command;</p></li>
 <li><p>the <strong><code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code></strong> C++ interface, whose <code class="docutils literal notranslate"><span class="pre">compile</span></code>/<code class="docutils literal notranslate"><span class="pre">compileSource</span></code> accept OpenQASM 2 directly;</p></li>
 <li><p>the <strong><code class="docutils literal notranslate"><span class="pre">translateQASM2ToQuake</span></code></strong> C++ function, for callers who only want the Quake module.</p></li>
 </ul>
-<p>The translation is a <em>translation</em>, not a pass: a QASM2 string is not an MLIR module, so there is
-nothing for a pass to run on. It is the inverse direction of the <code class="docutils literal notranslate"><span class="pre">quake-to-qasm2</span></code> pass.</p>
 <section id="supported-openqasm-2-subset">
-<h2>Supported OpenQASM 2 Subset<a class="headerlink" href="#supported-openqasm-2-subset" title="Link to this heading">¶</a></h2>
-<p>The translator is deliberately small. It currently handles circuits such as Bell and GHZ states:</p>
+<h3>Supported OpenQASM 2 subset<a class="headerlink" href="#supported-openqasm-2-subset" title="Link to this heading">¶</a></h3>
+<p>The importer is deliberately small. It currently handles circuits such as Bell and GHZ states:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -339,10 +548,7 @@ nothing for a pass to run on. It is the inverse direction of the <code class="do
 <p>Everything else is rejected with an error (see <a class="reference internal" href="#caveats-and-limitations"><span class="xref myst">Caveats and Limitations</span></a>).</p>
 </section>
 <section id="using-mqss-translate">
-<h2>Using mqss-translate<a class="headerlink" href="#using-mqss-translate" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> is built together with <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> (see <a class="reference internal" href="build.html"><span class="std std-doc">build</span></a>) and installed into the
-same <code class="docutils literal notranslate"><span class="pre">INSTALL_DIR</span></code>, so it is on your <code class="docutils literal notranslate"><span class="pre">$PATH</span></code> after <code class="docutils literal notranslate"><span class="pre">eval</span> <span class="pre">&quot;$(make</span> <span class="pre">set-target-paths)&quot;</span></code>. It is built on
-MLIR’s <code class="docutils literal notranslate"><span class="pre">mlir-translate</span></code> driver, so it accepts the usual <code class="docutils literal notranslate"><span class="pre">-o</span></code>, <code class="docutils literal notranslate"><span class="pre">--help</span></code> and <code class="docutils literal notranslate"><span class="pre">-</span></code> (stdin) arguments.</p>
+<h3>Using mqss-translate<a class="headerlink" href="#using-mqss-translate" title="Link to this heading">¶</a></h3>
 <p>Take the Bell state <code class="docutils literal notranslate"><span class="pre">bell.qasm</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OPENQASM 2.0;
 include "qelib1.inc";
@@ -384,23 +590,28 @@ several <code class="docutils literal notranslate"><span class="pre">qreg</span>
 The classical register itself is not represented in the Quake output.</p>
 <p>The program becomes a single entry-point kernel named <code class="docutils literal notranslate"><span class="pre">__nvqpp__mlirgen__qasm2_kernel</span></code>, with the
 <code class="docutils literal notranslate"><span class="pre">cudaq-entrypoint</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq-kernel</span></code> attributes the rest of MQSSCI expects.</p>
-<p>Because the output is ordinary Quake text, it can be piped straight into <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-translate<span class="w"> </span>--import-qasm2<span class="w"> </span>bell.qasm<span class="w"> </span><span class="p">|</span><span class="w"> </span>mqss-opt<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz
+<p>Because the output is ordinary Quake text, it can be piped straight into <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> and back out
+through an export translation, which converts OpenQASM 2 into any of the formats above:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-translate<span class="w"> </span>--import-qasm2<span class="w"> </span>bell.qasm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-opt<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-qasm3
 </pre></div>
 </div>
 <p>See <a class="reference internal" href="running.html"><span class="std std-doc">Running test circuits</span></a> for what <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> can do with it.</p>
 </section>
+</section>
 <section id="using-the-mqsscompiler-interface">
 <h2>Using the MQSSCompiler Interface<a class="headerlink" href="#using-the-mqsscompiler-interface" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">MQSSCompiler::compile</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCompiler::compileSource</span></code> (and all their overloads) accept OpenQASM
-2 in place of a Quake file or string. No extra option is needed:</p>
+<p><code class="docutils literal notranslate"><span class="pre">MQSSCompiler::compile</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCompiler::compileSource</span></code> (and all their overloads) take a circuit
+as a Quake or Catalyst-quantum MLIR file/string, or as OpenQASM 2. No extra option selects the input
+format: it is detected from the content. The output format is <code class="docutils literal notranslate"><span class="pre">CompilerOptions::result_format</span></code>.</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"MQSSCIInterfaces/MQSSCompiler.h"</span>
 
 <span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">MQSSCompiler</span><span class="w"> </span><span class="n">compiler</span><span class="p">;</span>
 
 <span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">CompilerOptions</span><span class="w"> </span><span class="n">opts</span><span class="p">;</span>
 <span class="n">opts</span><span class="p">.</span><span class="n">optimization_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">OptLevel</span><span class="o">::</span><span class="n">O1</span><span class="p">;</span>
-<span class="n">opts</span><span class="p">.</span><span class="n">result_format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">ResultFormat</span><span class="o">::</span><span class="n">OPENQASM2</span><span class="p">;</span>
+<span class="n">opts</span><span class="p">.</span><span class="n">result_format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">ResultFormat</span><span class="o">::</span><span class="n">OPENQASM3</span><span class="p">;</span>
 
 <span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">qasm2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"OPENQASM 2.0;</span><span class="se">\n</span><span class="s">"</span>
 <span class="w">                          </span><span class="s">"include </span><span class="se">\"</span><span class="s">qelib1.inc</span><span class="se">\"</span><span class="s">;</span><span class="se">\n</span><span class="s">"</span>
@@ -415,12 +626,41 @@ The classical register itself is not represented in the Quake output.</p>
 <span class="c1">// Or, from a file: compiler.compile("path/to/bell.qasm", {"rx", "cz", "rz"}, opts);</span>
 </pre></div>
 </div>
-<p>The input format is detected from the content. If the first token of the input, after whitespace and
-<code class="docutils literal notranslate"><span class="pre">//</span></code> comments, is <code class="docutils literal notranslate"><span class="pre">OPENQASM</span></code>, the text is translated to Quake first. Anything else is parsed as
-MLIR, exactly as before. The file extension is not consulted, so <code class="docutils literal notranslate"><span class="pre">compile</span></code> and <code class="docutils literal notranslate"><span class="pre">compileSource</span></code>
-behave the same way. From there the circuit goes through the normal pipeline: optimization, qubit
-mapping, native-gate decomposition and lowering to <code class="docutils literal notranslate"><span class="pre">result_format</span></code>. The <code class="docutils literal notranslate"><span class="pre">backend_name</span></code>, native-gate
-set and <code class="docutils literal notranslate"><span class="pre">qubit_connectivity</span></code> arguments work as described in <a class="reference internal" href="library.html"><span class="std std-doc">Using MQSSCI as a Library</span></a>.</p>
+<p>If the first token of the input, after whitespace and <code class="docutils literal notranslate"><span class="pre">//</span></code> comments, is <code class="docutils literal notranslate"><span class="pre">OPENQASM</span></code>, the text is
+translated to Quake first. Anything else is parsed as MLIR. The file extension is not consulted, so
+<code class="docutils literal notranslate"><span class="pre">compile</span></code> and <code class="docutils literal notranslate"><span class="pre">compileSource</span></code> behave the same way. From there the circuit goes through the normal
+pipeline: optimization, qubit mapping, native-gate decomposition and lowering to <code class="docutils literal notranslate"><span class="pre">result_format</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">backend_name</span></code>, native-gate set and <code class="docutils literal notranslate"><span class="pre">qubit_connectivity</span></code> arguments work as described in
+<a class="reference internal" href="library.html"><span class="std std-doc">Using MQSSCI as a Library</span></a>.</p>
+<p>Which input can go to which output:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">OPENQASM2</span></code> / <code class="docutils literal notranslate"><span class="pre">OPENQASM3</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">IQMJSON</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">QIR*</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Quake</p></td>
+<td class="text-center"><p>yes</p></td>
+<td class="text-center"><p>yes</p></td>
+<td class="text-center"><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenQASM 2</p></td>
+<td class="text-center"><p>yes (via Quake)</p></td>
+<td class="text-center"><p>yes</p></td>
+<td class="text-center"><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Catalyst-quantum</p></td>
+<td class="text-center"><p>yes</p></td>
+<td class="text-center"><p>no</p></td>
+<td class="text-center"><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>An input that starts with <code class="docutils literal notranslate"><span class="pre">OPENQASM</span></code> but uses a version other than 2.x, or that falls outside the
 supported subset above, makes <code class="docutils literal notranslate"><span class="pre">compile</span></code>/<code class="docutils literal notranslate"><span class="pre">compileSource</span></code> return <code class="docutils literal notranslate"><span class="pre">std::nullopt</span></code> after reporting a
 diagnostic, like any other failure.</p>
@@ -433,14 +673,16 @@ module’s textual MLIR form, or <code class="docutils literal notranslate"><spa
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">mqss::mqssci::translation::translateQASM2ToQuake(llvm::StringRef,</span> <span class="pre">mlir::MLIRContext</span> <span class="pre">&amp;)</span></code>, declared
 in <code class="docutils literal notranslate"><span class="pre">Translation/QASM2ToQuake.h</span></code>, is the lower-level entry point. It returns an <code class="docutils literal notranslate"><span class="pre">mlir::ModuleOp</span></code> in a
-context you provide, and is what <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> are both built on.</p>
+context you provide, and is what <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> and <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> are both built on. The export
+translations are registered by <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::translation::registerMLIRToTargetTranslations()</span></code>,
+declared in <code class="docutils literal notranslate"><span class="pre">Translation/MLIRToTarget.h</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">MQSSCompiler::getSupportedInputFormats()</span></code> lists OpenQASM 2 alongside the Quake and Catalyst
 formats; see <a class="reference internal" href="library.html#discovering-supported-input-formats"><span class="std std-ref">Discovering Supported Input Formats</span></a>.</p>
 </section>
 </section>
 <section id="caveats-and-limitations">
 <h2>Caveats and Limitations<a class="headerlink" href="#caveats-and-limitations" title="Link to this heading">¶</a></h2>
-<p>The translator covers a small, fixed subset of OpenQASM 2. Keep the following in mind.</p>
+<p>The importer covers a small, fixed subset of OpenQASM 2. Keep the following in mind.</p>
 <section id="language-coverage">
 <h3>Language coverage<a class="headerlink" href="#language-coverage" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -484,9 +726,9 @@ whole registers must be the same size.</p></li>
 <li><p><strong>One kernel.</strong> The program becomes a single function, <code class="docutils literal notranslate"><span class="pre">__nvqpp__mlirgen__qasm2_kernel</span></code>, marked
 <code class="docutils literal notranslate"><span class="pre">cudaq-entrypoint</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaq-kernel</span></code>. Module-level attributes that CUDA-Q’s own frontend adds
 (data layout, target triple, <code class="docutils literal notranslate"><span class="pre">quake.mangled_name_map</span></code>) are not emitted.</p></li>
-<li><p><strong>Round trips do not reproduce the input text.</strong> Translating to Quake and lowering back with
-<code class="docutils literal notranslate"><span class="pre">quake-to-qasm2</span></code> yields a normalized program: registers are renamed, e.g. <code class="docutils literal notranslate"><span class="pre">var0</span></code>, and gates may be
-rewritten by the pipeline. Compare circuits by behavior, not by text.</p></li>
+<li><p><strong>Round trips do not reproduce the input text.</strong> Translating to Quake and exporting back with
+<code class="docutils literal notranslate"><span class="pre">--mlir-to-qasm2</span></code> yields a normalized program: the registers are always named <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">c</span></code>, and
+gates may be rewritten by the passes in between. Compare circuits by behavior, not by text.</p></li>
 </ul>
 </section>
 <section id="detection-and-diagnostics">
@@ -497,10 +739,11 @@ token, after whitespace and <code class="docutils literal notranslate"><span cla
 as MLIR and fails with an MLIR parse error. <code class="docutils literal notranslate"><span class="pre">mqss-translate</span> <span class="pre">--import-qasm2</span></code> does not require the
 header, since you have already said the input is QASM.</p></li>
 <li><p><strong>Only the version prefix is checked.</strong> <code class="docutils literal notranslate"><span class="pre">OPENQASM</span> <span class="pre">2.0;</span></code> and <code class="docutils literal notranslate"><span class="pre">2.x</span></code> headers pass; anything else,
-such as <code class="docutils literal notranslate"><span class="pre">OPENQASM</span> <span class="pre">3.0;</span></code>, is rejected. OpenQASM 3 syntax is not supported.</p></li>
-<li><p><strong>The first error stops translation.</strong> The translator reports one diagnostic and gives up, so
-fixing it may reveal the next one. Through <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> it is followed by a generic “failed to
-parse input circuit” message.</p></li>
+such as <code class="docutils literal notranslate"><span class="pre">OPENQASM</span> <span class="pre">3.0;</span></code>, is rejected. OpenQASM 3 syntax cannot be imported, although it can be
+exported (see above).</p></li>
+<li><p><strong>The first error stops translation.</strong> The importer reports one diagnostic and gives up, so fixing
+it may reveal the next one. Through <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> it is followed by a generic “failed to parse
+input circuit” message.</p></li>
 <li><p><strong>Locations are line and column within the text.</strong> Diagnostics point to <code class="docutils literal notranslate"><span class="pre">&lt;qasm2&gt;:line:col</span></code>, not to
 the file path, even when the text came from a file passed to <code class="docutils literal notranslate"><span class="pre">compile</span></code>.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">InputFormat::QASM2</span></code> is for reporting.</strong> It makes <code class="docutils literal notranslate"><span class="pre">getSupportedInputFormats()</span></code> list OpenQASM 2,
@@ -510,13 +753,17 @@ but it is not an option you set: the format is always detected from the content.
 </section>
 <section id="tests">
 <h2>Tests<a class="headerlink" href="#tests" title="Link to this heading">¶</a></h2>
-<p>The OpenQASM 2 path is covered by:</p>
+<p>The translations are covered by:</p>
 <ul class="simple">
+<li><p>lit tests under <code class="docutils literal notranslate"><span class="pre">tests/dialects</span></code>, which pipe <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> into <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>, run as part of
+<code class="docutils literal notranslate"><span class="pre">check-mqss</span></code>: for example <code class="docutils literal notranslate"><span class="pre">GHZToIQMQASM.mlir</span></code> (QASM3), <code class="docutils literal notranslate"><span class="pre">PLANQCTranspilationToQASM2.qke</span></code>,
+<code class="docutils literal notranslate"><span class="pre">IQMTranspileToIQMJSON.qke</span></code>, the <code class="docutils literal notranslate"><span class="pre">*ToQIR*</span></code> tests and <code class="docutils literal notranslate"><span class="pre">CatalystIQMDecomposition.mlir</span></code> (QIR for
+Catalyst input). The <code class="docutils literal notranslate"><span class="pre">MLIRToQASM*.mlir</span></code> tests in <code class="docutils literal notranslate"><span class="pre">tests/dialects/catalyst-quantum</span></code> pin the
+adjoint, controlled-rotation and constant-folding behavior and each rejection listed above.
+<code class="docutils literal notranslate"><span class="pre">QASM2ToQuakeBell.test</span></code> covers the importer;</p></li>
 <li><p>unit tests in <code class="docutils literal notranslate"><span class="pre">tests/unittests/MQSSCIInterfaces/test_Interface.cpp</span></code>, which compile the Bell and
-GHZ fixtures <code class="docutils literal notranslate"><span class="pre">tests/unittests/input/two_qubit_bell.qasm</span></code> and <code class="docutils literal notranslate"><span class="pre">ghz.qasm</span></code> through <code class="docutils literal notranslate"><span class="pre">compileSource</span></code>
-and check the rejected inputs. Run them with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test-interfaces</span></code>;</p></li>
-<li><p>a lit test for the tool, <code class="docutils literal notranslate"><span class="pre">tests/dialects/quake/QASM2ToQuakeBell.test</span></code>, run as part of
-<code class="docutils literal notranslate"><span class="pre">check-mqss</span></code>.</p></li>
+GHZ fixtures in Quake, OpenQASM 2 and Catalyst-quantum form to OpenQASM 2 and 3 through
+<code class="docutils literal notranslate"><span class="pre">compileSource</span></code> and check the rejected inputs. Run them with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test-interfaces</span></code>.</p></li>
 </ul>
 </section>
 </section>
@@ -576,9 +823,20 @@ and check the rejected inputs. Run them with <code class="docutils literal notra
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">OpenQASM 2 as Input</a><ul>
-<li><a class="reference internal" href="#supported-openqasm-2-subset">Supported OpenQASM 2 Subset</a></li>
+<li><a class="reference internal" href="#">Translating Circuits with mqss-translate</a><ul>
+<li><a class="reference internal" href="#why-translations-not-passes">Why translations, not passes</a></li>
+<li><a class="reference internal" href="#available-translations">Available translations</a></li>
+<li><a class="reference internal" href="#exporting-to-openqasm-2-and-3">Exporting to OpenQASM 2 and 3</a><ul>
+<li><a class="reference internal" href="#what-the-output-looks-like">What the output looks like</a></li>
+<li><a class="reference internal" href="#what-is-rejected">What is rejected</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#exporting-to-iqm-json-qir-and-llvm-ir">Exporting to IQM JSON, QIR and LLVM IR</a></li>
+<li><a class="reference internal" href="#importing-openqasm-2">Importing OpenQASM 2</a><ul>
+<li><a class="reference internal" href="#supported-openqasm-2-subset">Supported OpenQASM 2 subset</a></li>
 <li><a class="reference internal" href="#using-mqss-translate">Using mqss-translate</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#using-the-mqsscompiler-interface">Using the MQSSCompiler Interface</a><ul>
 <li><a class="reference internal" href="#getting-the-quake-module-only">Getting the Quake module only</a></li>
 </ul>

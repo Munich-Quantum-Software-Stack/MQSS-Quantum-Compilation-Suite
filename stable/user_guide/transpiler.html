@@ -10,6 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="transpiler.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="transpiler.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="build.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="running.html">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>
@@ -287,9 +290,9 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 <h1>MQSS-Quantum Compilation Suite Transpiler<a class="headerlink" href="#mqss-quantum-compilation-suite-transpiler" title="Link to this heading">¶</a></h1>
 <p>Transpilation involves two key components:</p>
 <ol class="arabic simple">
-<li><p>Qubit Mapping Mapping logical or algorithmic qubits to the physical qubits of target device</p></li>
-<li><p>Basis Conversion (Native-gate set decomposition) Decomposing algorithmic gates to the native-gate
-set of target device</p></li>
+<li><p>Qubit Mapping: Mapping logical or algorithmic qubits to the physical qubits of target device</p></li>
+<li><p>Basis Conversion (Native-gate set decomposition): Decomposing algorithmic gates to the
+native-gate set of target device</p></li>
 </ol>
 <section id="qubit-mapping">
 <h2>Qubit Mapping<a class="headerlink" href="#qubit-mapping" title="Link to this heading">¶</a></h2>
@@ -346,17 +349,26 @@ refer to the <code class="docutils literal notranslate"><span class="pre">RUN</s
 <p>The pass uses the Heuristic Mapping algorithm to perform the mapping on the MLIR dialect. For
 details about Heuristic Mapping and the various fields within <code class="docutils literal notranslate"><span class="pre">mapper_settings</span></code> please refer to the
 documentation : <a class="reference external" href="https://mqt.readthedocs.io/projects/qmap/en/latest/mapping.html">https://mqt.readthedocs.io/projects/qmap/en/latest/mapping.html</a>.</p>
+<p>If no coupling map is given, the pass maps onto a built-in default device (currently 5 qubits), so
+the allocated register is widened to that size. For Catalyst-quantum circuits the mapped gates and
+measurements are chained through each qubit’s latest SSA value, which keeps them live through later
+<code class="docutils literal notranslate"><span class="pre">canonicalize</span></code> runs; see <a class="reference internal" href="passes.html#commonmappingpass"><span class="std std-ref">CommonMappingPass</span></a>.</p>
 </section>
 <section id="basis-conversion-native-gate-set-decomposition">
 <h2>Basis Conversion (Native gate-set Decomposition)<a class="headerlink" href="#basis-conversion-native-gate-set-decomposition" title="Link to this heading">¶</a></h2>
 <p>The transpiler includes a Basis Conversion pass that can map the gate operations in the input MLIR
-(quake) dialect to the native gate-set of the target device. The native-gate can be provided as a
-comma separated list of gates to the pass <code class="docutils literal notranslate"><span class="pre">--BasisConversion=gates=prx,cz</span></code>. The pass recursively
-goes through each gate operation in the input dialect and maps the gate to one of the native gates
-of the target device using a set of Decomposition Patterns. Please refer to
-<code class="docutils literal notranslate"><span class="pre">include/Passes/transforms/DecompositionPatterns.h</span></code> for a list of decomposition patterns currently
+(Quake or Catalyst-quantum) dialect to the native gate-set of the target device. The native-gate can
+be provided as a comma separated list of gates to the pass <code class="docutils literal notranslate"><span class="pre">--BasisConversionPass=gates=prx,cz</span></code>. The
+pass recursively goes through each gate operation in the input dialect and maps the gate to one of
+the native gates of the target device using a set of Decomposition Patterns. Please refer to
+<code class="docutils literal notranslate"><span class="pre">include/Passes/CodeGen/BasisConversionPatterns.h</span></code> for a list of decomposition patterns currently
 available to the pass. If a the pass cannot decompose a certain gate operation in the input dialect
-a warning message is displayed pointing to the failed decomposition.</p>
+a warning message is displayed pointing to the failed decomposition. The rewrite rules work on a
+dialect-neutral view of each gate (its controls, targets, parameters and adjoint flag), so the same
+patterns serve both dialects.</p>
+<p>Once a circuit is in the native gate set, <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> writes it out in the format the device
+consumes, for example OpenQASM, IQM JSON or QIR; see
+<a class="reference internal" href="mqss-translate.html"><span class="std std-doc">Translating Circuits with mqss-translate</span></a>.</p>
 <p>We have tested the BasisConversion pass for decomposing to the native-gate set of target devices
 provided by the following vendors:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>IQM
@@ -366,9 +378,10 @@ WMI
 </div>
 <p>For details on pass invocation and mapping to the devices of the aforementioned vendors, Please
 refer to the <a class="reference internal" href="passes.html"><span class="std std-doc">passes</span></a> documentation and the following test cases:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>tests/dialects/quake/IQMDecompositionToQIR.qke
-tests/dialects/quake/PLANQCDecompositionToQASM2.qke
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>tests/dialects/quake/IQMTranspilationToQIR.qke
+tests/dialects/quake/PLANQCTranspilationToQASM2.qke
 tests/dialects/quake/WMIDecompositionToQIR.qke
+tests/dialects/catalyst-quantum/CatalystIQMDecomposition.mlir
 </pre></div>
 </div>
 </section>

@@ -3,13 +3,14 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenQASM 2 as Input" href="qasm2-input.html"><link rel="prev" title="Getting Started" href="build.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Translating Circuits with mqss-translate" href="mqss-translate.html"><link rel="prev" title="Getting Started" href="build.html">
 
     <!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
         <title>Running test circuits - MQSS Quantum Compilation Suite documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="running.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="running.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="build.html">Getting Started</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>
@@ -325,16 +328,34 @@ and <code class="docutils literal notranslate"><span class="pre">cz</span></code
 replacing the quake dialect input with the catalyst-quantum input.</p>
 <p>Add <code class="docutils literal notranslate"><span class="pre">--mqssci-verify</span></code> to the command above to automatically check that the decomposition preserved
 the circuit’s behavior. See <a class="reference internal" href="verification.html"><span class="std std-doc">Verifying Circuit Correctness</span></a> for details.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> only produces MLIR. To write the circuit out as OpenQASM, IQM JSON or QIR, pipe it into
+<code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> (see below).</p>
 </section>
 </section>
 <section id="using-mqss-translate">
 <h2>Using mqss-translate<a class="headerlink" href="#using-mqss-translate" title="Link to this heading">¶</a></h2>
-<p>The binary <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> converts OpenQASM 2 circuits into the Quake dialect, so they can be fed
-to <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-translate<span class="w"> </span>--import-qasm2<span class="w"> </span>bell.qasm<span class="w"> </span><span class="p">|</span><span class="w"> </span>mqss-opt<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz
+<p>The binary <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> converts circuits between MLIR and text formats, in both directions. It
+imports OpenQASM 2 into the Quake dialect, and it exports a Quake or Catalyst-quantum module as
+OpenQASM 2/3, IQM JSON, QIR or LLVM IR. To check the list of available translations, run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-translate<span class="w"> </span>-h
 </pre></div>
 </div>
-<p>See <a class="reference internal" href="qasm2-input.html"><span class="std std-doc">OpenQASM 2 as Input</span></a> for the supported subset and the C++ interface.</p>
+<p>Import an OpenQASM 2 circuit, decompose it into a native gate set with <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>, and write it back
+out as OpenQASM 3:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-translate<span class="w"> </span>--import-qasm2<span class="w"> </span>bell.qasm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-opt<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>prx,cz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-qasm3
+</pre></div>
+</div>
+<p>Export works the same way for a Catalyst-quantum circuit; replace the input with an <code class="docutils literal notranslate"><span class="pre">.mlir</span></code> file in
+the <code class="docutils literal notranslate"><span class="pre">quantum</span></code> dialect and choose an OpenQASM output:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mqss-opt<span class="w"> </span>circuit.mlir<span class="w"> </span>--BasisConversionPass<span class="o">=</span><span class="nv">gates</span><span class="o">=</span>rx,cz,rz<span class="w"> </span>--cse<span class="w"> </span>--canonicalize<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>mqss-translate<span class="w"> </span>--mlir-to-qasm2
+</pre></div>
+</div>
+<p>The exports expect the circuit to already be in the target’s gate set, so run
+<code class="docutils literal notranslate"><span class="pre">--BasisConversionPass</span></code> first. See <a class="reference internal" href="mqss-translate.html"><span class="std std-doc">Translating Circuits with mqss-translate</span></a> for
+every translation, the supported OpenQASM 2 subset, what the exporters reject and the C++ interface.</p>
 </section>
 <section id="using-mqss-cc-script-frontend-test">
 <h2>Using mqss-cc script (Frontend test)<a class="headerlink" href="#using-mqss-cc-script-frontend-test" title="Link to this heading">¶</a></h2>
@@ -388,8 +409,12 @@ again.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mqss-cc<span class="w"> </span>test.cpp<span class="w"> </span>--out-dir<span class="w"> </span>output/<span class="w"> </span>--passes<span class="o">=</span><span class="nv">CommonGateCancellationPass</span><span class="o">=</span><span class="nv">mode</span><span class="o">=</span>CancelGate
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">Commutation</span> <span class="pre">Optimization</span> <span class="pre">pass</span></code> is applied to commute <code class="docutils literal notranslate"><span class="pre">CNOT</span> <span class="pre">and</span> <span class="pre">RX</span></code> gates. The output in this
-case will be QIR since the <code class="docutils literal notranslate"><span class="pre">emit-qir</span></code> flag is enabled.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">CommonGateCancellationPass</span></code> cancels pairs of identical gates acting on the same qubits. With
+<code class="docutils literal notranslate"><span class="pre">--out-dir</span></code>, the optimized Quake module is written to <code class="docutils literal notranslate"><span class="pre">output/test.qke</span></code>. <code class="docutils literal notranslate"><span class="pre">mqss-cc</span></code> stops at
+optimized MLIR; to emit OpenQASM or QIR, translate that file with <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mqss-translate<span class="w"> </span>--mlir-to-qir-base<span class="w"> </span>output/test.qke
+</pre></div>
+</div>
 <p>Note: One can use cudaq to write quantum circuits in python. But this is not supported yet within
 <code class="docutils literal notranslate"><span class="pre">mqss-cc</span></code>.</p>
 </section>
@@ -426,7 +451,9 @@ case will be QIR since the <code class="docutils literal notranslate"><span clas
 <span class="w">           </span>--out-dir<span class="w"> </span>output/<span class="w"> </span>--passes<span class="o">=</span><span class="nv">CommonGateCancellationPass</span><span class="o">=</span><span class="nv">mode</span><span class="o">=</span>CancelGate
 </pre></div>
 </div>
-<p>Do Not forget to mention the function to compile after the <code class="docutils literal notranslate"><span class="pre">--function</span></code> flag. Refer to
+<p>Do Not forget to mention the function to compile after the <code class="docutils literal notranslate"><span class="pre">--function</span></code> flag. With <code class="docutils literal notranslate"><span class="pre">--out-dir</span></code>, the
+extracted and optimized Catalyst-quantum module is written to a <code class="docutils literal notranslate"><span class="pre">.mlir</span></code> file there, which
+<code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> can turn into OpenQASM (<code class="docutils literal notranslate"><span class="pre">--mlir-to-qasm2</span></code> or <code class="docutils literal notranslate"><span class="pre">--mlir-to-qasm3</span></code>). Refer to
 <a class="reference internal" href="passes.html"><span class="std std-doc">Passes</span></a> for a list of all available MLIR passes.</p>
 </section>
 </section>
@@ -437,12 +464,12 @@ case will be QIR since the <code class="docutils literal notranslate"><span clas
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="qasm2-input.html">
+          <a class="next-page" href="mqss-translate.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">OpenQASM 2 as Input</div>
+                <div class="title">Translating Circuits with mqss-translate</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

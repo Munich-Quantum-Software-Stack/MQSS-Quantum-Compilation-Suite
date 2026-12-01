@@ -10,6 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="templates.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="templates.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/build.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/running.html">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/library.html">Using MQSSCI as a Library</a></li>
@@ -302,9 +305,11 @@ appropriate <code class="docutils literal notranslate"><span class="pre">MyModul
 <li><p>A key step in adding your pass is pass registration. This ensures that the passes can be found by
 the target <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>.</p>
 <ul class="simple">
-<li><p>To register a pass we need to make additions to 2 files <code class="docutils literal notranslate"><span class="pre">Transforms.h</span></code> and <code class="docutils literal notranslate"><span class="pre">Transforms.td</span></code>.
-These files can be found within <code class="docutils literal notranslate"><span class="pre">include/Passes/Transforms</span></code> .</p></li>
-<li><p>Here is an example of pass registration within <code class="docutils literal notranslate"><span class="pre">Transforms.td</span></code>:</p></li>
+<li><p>To register a pass we need to make additions to 2 files <code class="docutils literal notranslate"><span class="pre">TransformPasses.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">TransformPasses.td</span></code>. These files can be found within <code class="docutils literal notranslate"><span class="pre">include/Passes/Transforms</span></code>. Passes that
+lower to another format or dialect live in <code class="docutils literal notranslate"><span class="pre">include/Passes/CodeGen</span></code> instead, with
+<code class="docutils literal notranslate"><span class="pre">CodeGenPasses.h</span></code> and <code class="docutils literal notranslate"><span class="pre">CodeGenPasses.td</span></code>.</p></li>
+<li><p>Here is an example of pass registration within <code class="docutils literal notranslate"><span class="pre">TransformPasses.td</span></code>:</p></li>
 </ul>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="w">  </span>def<span class="w"> </span>CommonNormalizeArgAnglePass<span class="w"> </span>:<span class="w"> </span>Pass&lt;<span class="s2">"CommonNormalizeArgAnglePass"</span>,<span class="w"> </span><span class="s2">"mlir::ModuleOp"</span>&gt;<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nb">let</span><span class="w"> </span><span class="nv">summary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Normalize Arg angle of RX, RY, RZ gates. "</span><span class="p">;</span>
@@ -317,7 +322,10 @@ These files can be found within <code class="docutils literal notranslate"><span
 <span class="w">  </span><span class="o">}</span>
 </pre></div>
 </div>
-<p>The pass is registered for the <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> target. The pass does not have any options.</p>
+<p>The pass is registered for the <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> target. The pass does not have any options. Every pass
+in <code class="docutils literal notranslate"><span class="pre">TransformPasses.td</span></code> is registered with <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> by <code class="docutils literal notranslate"><span class="pre">registerMQSSTransformsPasses()</span></code>, which
+<code class="docutils literal notranslate"><span class="pre">mqss-cc.cpp</span></code> (the source of <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>) calls. A pass from <code class="docutils literal notranslate"><span class="pre">CodeGenPasses.td</span></code> needs its own
+<code class="docutils literal notranslate"><span class="pre">register&lt;PassName&gt;Pass()</span></code> call there, as <code class="docutils literal notranslate"><span class="pre">registerBasisConversionPass()</span></code> does.</p>
 <ul>
 <li><p>If your pass will need options/arguments to be passed, you can add the field:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">let</span> <span class="n">options</span> <span class="o">=</span> <span class="p">[</span>
@@ -327,7 +335,7 @@ These files can be found within <code class="docutils literal notranslate"><span
 </pre></div>
 </div>
 </li>
-<li><p>In <code class="docutils literal notranslate"><span class="pre">Transforms.h</span></code> within the <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code> namespace, the following should be added:</p>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">TransformPasses.h</span></code> within the <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::opt</span></code> namespace, the following should be added:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="w">   </span>std::unique_ptr&lt;mlir::Pass&gt;<span class="w"> </span>CommonNormalizeArgAnglePass<span class="o">()</span><span class="p">;</span>
 </pre></div>
 </div>
@@ -341,7 +349,7 @@ the next section.</p>
 <section id="pass-structure">
 <h2>Pass Structure<a class="headerlink" href="#pass-structure" title="Link to this heading">¶</a></h2>
 <p>A basic pass structure is as shown:</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="w">     </span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/PassUtils.h"</span>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="w">     </span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/TransformPasses.h"</span>
 
 <span class="w">      </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">mlir</span><span class="p">;</span>
 <span class="w">      </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">llvm</span><span class="p">;</span>
@@ -349,14 +357,14 @@ the next section.</p>
 <span class="w">      </span><span class="k">namespace</span><span class="w"> </span><span class="nn">mqss</span><span class="o">::</span><span class="nn">mqssci</span><span class="o">::</span><span class="nn">opt</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">      </span><span class="cp">#define GEN_PASS_DEF_COMMONCNOTREVERSEPASS</span>
-<span class="w">      </span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/Transforms.h.inc"</span>
+<span class="w">      </span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Passes/Transforms/TransformPasses.h.inc"</span>
 
 <span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="c1">// namespace mqss::mqssci::opt</span>
 
 <span class="w">     </span><span class="k">namespace</span><span class="w"> </span><span class="p">{</span>
 
 
-<span class="w">      </span><span class="k">class</span><span class="w"> </span><span class="nc">CommonCNOTReverse</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">mqss_backend</span><span class="o">::</span><span class="n">impl</span><span class="o">::</span><span class="n">CommonCNOTReversePassBase</span><span class="o">&lt;</span><span class="n">CommonCNOTReverse</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">class</span><span class="w"> </span><span class="nc">CommonCNOTReverse</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">impl</span><span class="o">::</span><span class="n">CommonCNOTReversePassBase</span><span class="o">&lt;</span><span class="n">CommonCNOTReverse</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">      </span><span class="k">public</span><span class="o">:</span>
 
@@ -370,13 +378,14 @@ the next section.</p>
 
 <span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="c1">// namespace</span>
 
-<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">mlir</span><span class="o">::</span><span class="n">Pass</span><span class="o">&gt;</span><span class="w"> </span><span class="n">mqss_backend</span><span class="o">::</span><span class="n">CommonCNOTReversePass</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">mlir</span><span class="o">::</span><span class="n">Pass</span><span class="o">&gt;</span><span class="w"> </span><span class="n">mqss</span><span class="o">::</span><span class="n">mqssci</span><span class="o">::</span><span class="n">opt</span><span class="o">::</span><span class="n">CommonCNOTReversePass</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">CommonCNOTReverse</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="w">      </span><span class="p">}</span>
 </pre></div>
 </div>
-<p>After the pass is registered within <code class="docutils literal notranslate"><span class="pre">Transforms.td</span></code>, and the project is re-built, a templated class
-is automatically created within <code class="docutils literal notranslate"><span class="pre">build/include/Passes/Transforms.h.inc</span></code>. The class looks like this:</p>
+<p>After the pass is registered within <code class="docutils literal notranslate"><span class="pre">TransformPasses.td</span></code>, and the project is re-built, a templated
+class is automatically created within <code class="docutils literal notranslate"><span class="pre">build/include/Passes/Transforms/TransformPasses.h.inc</span></code>. The
+class looks like this:</p>
 <div class="highlight-mlir notranslate"><div class="highlight"><pre><span></span>#ifdef GEN_PASS_DECL_COMMONCNOTREVERSEPASS
 #undef GEN_PASS_DECL_COMMONCNOTREVERSEPASS
 #endif // GEN_PASS_DECL_COMMONCNOTREVERSEPASS
@@ -463,8 +472,54 @@ and enable our quantum abstractions on top of it, follow these steps:</p>
 <li><p>Include the header files with the required dialect definitions within
 <code class="docutils literal notranslate"><span class="pre">include/Utils/dialectutils.h</span></code>.</p></li>
 <li><p>Add an entry for the dialect within <code class="docutils literal notranslate"><span class="pre">include/Analysis/DialectAnalysisSelector.h</span></code>.</p></li>
-<li><p>Register the dialect within <code class="docutils literal notranslate"><span class="pre">mqss-cc.cpp</span></code> (<code class="docutils literal notranslate"><span class="pre">registry.insert&lt;&gt;()</span></code>).</p></li>
+<li><p>Register the dialect in <code class="docutils literal notranslate"><span class="pre">registerMQSSDialects</span></code> (<code class="docutils literal notranslate"><span class="pre">lib/Dialects/Dialects.cpp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">registry.insert&lt;&gt;()</span></code>). Both <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> and <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> call it, so one registration serves
+both tools.</p></li>
 </ul>
+</section>
+<section id="adding-a-gate">
+<h2>Adding a gate<a class="headerlink" href="#adding-a-gate" title="Link to this heading">¶</a></h2>
+<p>A gate has to be known in several places before it works end to end. Walk through them in this
+order, and add a test for each tool the gate should reach:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">include/Passes/Analysis/Extractor.h</span></code></strong> — add the gate to the <code class="docutils literal notranslate"><span class="pre">Gate</span></code> enum and to both
+<code class="docutils literal notranslate"><span class="pre">parseGateTy</span></code> overloads (name to enum and back).</p></li>
+<li><p><strong>Operand roles (Catalyst).</strong> Add the gate’s <code class="docutils literal notranslate"><span class="pre">quantum.custom</span></code> name to <code class="docutils literal notranslate"><span class="pre">gateOperandRoleTable</span></code>,
+listing which operands are controls and which are targets. A gate missing from this table is
+rejected when a Catalyst module is analyzed (<code class="docutils literal notranslate"><span class="pre">Found</span> <span class="pre">a</span> <span class="pre">gate</span> <span class="pre">Op</span> <span class="pre">with</span> <span class="pre">empty</span> <span class="pre">Operand</span> <span class="pre">Roles</span></code>). <code class="docutils literal notranslate"><span class="pre">SX</span></code>
+and <code class="docutils literal notranslate"><span class="pre">R1</span></code> are in the enum but not in this table yet, so they cannot be used from Catalyst.</p></li>
+<li><p><strong>Quake.</strong> Map the Quake operation to the gate name in <code class="docutils literal notranslate"><span class="pre">isQuakeQuantumGate</span></code>
+(<code class="docutils literal notranslate"><span class="pre">include/Utils/DialectUtils.h</span></code>). Shapes the function does not return as a gate (for example a
+gate with too many controls) are treated as unsupported.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">loadGates</span></code> in <code class="docutils literal notranslate"><span class="pre">include/Utils/MQTCoreUtils.h</span></code></strong> — add a <code class="docutils literal notranslate"><span class="pre">case</span></code> that creates the matching
+<code class="docutils literal notranslate"><span class="pre">qc::QuantumComputation</span></code> operation, and handle the adjoint flag (negate an angle, or use the
+inverse gate). This function feeds both the OpenQASM output and the equivalence checker. A gate
+without a <code class="docutils literal notranslate"><span class="pre">case</span></code> hits the <code class="docutils literal notranslate"><span class="pre">default:</span></code> branch and fails with
+<code class="docutils literal notranslate"><span class="pre">gate</span> <span class="pre">'&lt;name&gt;'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported</span> <span class="pre">by</span> <span class="pre">the</span> <span class="pre">OpenQASM</span> <span class="pre">backend</span></code>, instead of being dropped silently.</p></li>
+<li><p><strong>Decomposition.</strong> If the gate takes part in native-gate decomposition, add its rewrite rules to
+<code class="docutils literal notranslate"><span class="pre">include/Passes/CodeGen/BasisConversionPatterns.h</span></code> and its mnemonic to the tables in
+<code class="docutils literal notranslate"><span class="pre">lib/Passes/CodeGen/BasisConversionPass.cpp</span></code>.</p></li>
+</ol>
+</section>
+<section id="adding-a-translation">
+<h2>Adding a translation<a class="headerlink" href="#adding-a-translation" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> only runs MLIR <em>translations</em>; it never consults the pass registry, so a pass
+registered with <code class="docutils literal notranslate"><span class="pre">registerXPass()</span></code> does not appear in <code class="docutils literal notranslate"><span class="pre">mqss-translate</span> <span class="pre">-h</span></code>. To expose a new output
+format, add a <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">mlir::TranslateFromMLIRRegistration</span></code> to <code class="docutils literal notranslate"><span class="pre">registerMLIRToTargetTranslations()</span></code>
+in <code class="docutils literal notranslate"><span class="pre">lib/Translation/MLIRToTarget.cpp</span></code>:</p>
+<ul class="simple">
+<li><p>Give it a name and description that are <strong>string literals</strong>: the registration keeps a reference to
+them and they must outlive it.</p></li>
+<li><p>Build the translation function with <code class="docutils literal notranslate"><span class="pre">makeTranslation</span></code> when the last pass of the pipeline writes
+text to the stream it is given (OpenQASM, QIR, IQM JSON, LLVM IR), or with <code class="docutils literal notranslate"><span class="pre">makeModuleTranslation</span></code>
+when the pipeline produces MLIR that should be printed afterwards. No registered translation uses
+it at the moment.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">registerDialects</span></code> as the dialect registration so the input module can be parsed.</p></li>
+<li><p>Put reusable pass sequences in <code class="docutils literal notranslate"><span class="pre">lib/Passes/Pipelines</span></code> (declared in <code class="docutils literal notranslate"><span class="pre">Pipelines.h</span></code>) rather than in
+the translation, so <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> and your own tools can run the same pipeline.</p></li>
+</ul>
+<p>Cover the new flag with a lit test that pipes <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code> into <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code>; see
+<a class="reference internal" href="develop-guide.html#testing"><span class="std std-ref">Testing</span></a>.</p>
 </section>
 </section>
 
@@ -527,6 +582,8 @@ and enable our quantum abstractions on top of it, follow these steps:</p>
 <li><a class="reference internal" href="#adding-your-pass">Adding your pass</a></li>
 <li><a class="reference internal" href="#pass-structure">Pass Structure</a></li>
 <li><a class="reference internal" href="#adding-a-dialect">Adding a Dialect</a></li>
+<li><a class="reference internal" href="#adding-a-gate">Adding a gate</a></li>
+<li><a class="reference internal" href="#adding-a-translation">Adding a translation</a></li>
 </ul>
 </li>
 </ul>

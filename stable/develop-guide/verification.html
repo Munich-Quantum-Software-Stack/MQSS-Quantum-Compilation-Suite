@@ -10,6 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=dcffe28a" />
     
     
 
@@ -189,27 +190,29 @@
   <input type="hidden" name="check_keywords" value="yes">
   <input type="hidden" name="area" value="default">
 </form>
-<div id="searchbox"></div><div class="sidebar-versions">
-  <p class="caption">Documentation version: v2.3.4</p>
-  <ul>
-    <li><a href="../../v1.0.0/index.html">v1.0.0</a></li>
-    <li><a href="../../v2.0.0/index.html">v2.0.0</a></li>
-    <li><a href="../../v2.1.0/index.html">v2.1.0</a></li>
-    <li><a href="../../v2.2.0/index.html">v2.2.0</a></li>
-    <li><a href="../../v2.2.1/index.html">v2.2.1</a></li>
-    <li><a href="../../v2.3.0/index.html">v2.3.0</a></li>
-    <li><a href="../../v2.3.1/index.html">v2.3.1</a></li>
-    <li><a href="../../v2.3.2/index.html">v2.3.2</a></li>
-    <li><a href="../../v2.3.3/index.html">v2.3.3</a></li>
-    <li><a href="verification.html">v2.3.4</a></li>
-  </ul>
+<div id="searchbox"></div>
+<div class="sidebar-versions">
+  <p class="caption">Documentation version</p>
+  <select class="version-switcher" onchange="if (this.value) window.location.href = this.value;">
+    <option value="../../v1.0.0/index.html" >v1.0.0</option>
+    <option value="../../v2.0.0/index.html" >v2.0.0</option>
+    <option value="../../v2.1.0/index.html" >v2.1.0</option>
+    <option value="../../v2.2.0/index.html" >v2.2.0</option>
+    <option value="../../v2.2.1/index.html" >v2.2.1</option>
+    <option value="../../v2.3.0/index.html" >v2.3.0</option>
+    <option value="../../v2.3.1/index.html" >v2.3.1</option>
+    <option value="../../v2.3.2/index.html" >v2.3.2</option>
+    <option value="../../v2.3.3/index.html" >v2.3.3</option>
+    <option value="../../v2.3.4/index.html" >v2.3.4</option>
+    <option value="verification.html" selected>v2.3.5</option>
+  </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/index.html">User Guide</a><input aria-label="Toggle navigation of User Guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/build.html">Getting Started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/running.html">Running test circuits</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../user_guide/qasm2-input.html">OpenQASM 2 as Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/verification.html">Verifying Circuit Correctness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/library.html">Using MQSSCI as a Library</a></li>
@@ -447,11 +450,16 @@ reachable via <code class="docutils literal notranslate"><span class="pre">PassI
 currently skip kernels once they stop being translatable to <code class="docutils literal notranslate"><span class="pre">qc::QuantumComputation</span></code> (e.g. after
 lowering past the quantum dialects into LLVM dialect during code generation). Placing
 <code class="docutils literal notranslate"><span class="pre">--mqssci-verify</span></code> ahead of a <code class="docutils literal notranslate"><span class="pre">CodeGen</span></code> pass in a pipeline is untested territory.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">createMQTQuantumComputation</span></code> silently skips any <code class="docutils literal notranslate"><span class="pre">Gate</span></code> enum value it has no translation case for
-(see <code class="docutils literal notranslate"><span class="pre">loadGates</span></code> in <code class="docutils literal notranslate"><span class="pre">include/Utils/MQTCoreUtils.h</span></code>) rather than erroring. A gate type added to the
-<code class="docutils literal notranslate"><span class="pre">Gate</span></code> enum in <code class="docutils literal notranslate"><span class="pre">include/Passes/Analysis/Extractor.h</span></code> without a corresponding case in <code class="docutils literal notranslate"><span class="pre">loadGates</span></code>
-will be dropped from the translated circuit rather than causing a build or runtime error. When
-adding a new gate type end-to-end, add its <code class="docutils literal notranslate"><span class="pre">loadGates</span></code> case in the same change.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">createMQTQuantumComputation</span></code> (in <code class="docutils literal notranslate"><span class="pre">include/Utils/MQTCoreUtils.h</span></code>) is shared with the OpenQASM
+output, and returns an <code class="docutils literal notranslate"><span class="pre">llvm::Expected</span></code>. It reports an error, instead of skipping the operation,
+for a <code class="docutils literal notranslate"><span class="pre">Gate</span></code> enum value that has no case in <code class="docutils literal notranslate"><span class="pre">loadGates</span></code>, for a quantum operation that has no
+circuit equivalent (for example <code class="docutils literal notranslate"><span class="pre">quantum.gphase</span></code>), and for a gate with more than one control. A
+gate type added to the <code class="docutils literal notranslate"><span class="pre">Gate</span></code> enum in <code class="docutils literal notranslate"><span class="pre">include/Passes/Analysis/Extractor.h</span></code> without its
+<code class="docutils literal notranslate"><span class="pre">loadGates</span></code> case is therefore an error for every circuit that uses it, whether the circuit is
+being verified or printed. When adding a new gate type end-to-end, add its <code class="docutils literal notranslate"><span class="pre">loadGates</span></code> case in the
+same change; see <a class="reference internal" href="templates.html#adding-a-gate"><span class="std std-ref">Adding a gate</span></a>.</p></li>
+<li><p>A circuit that <code class="docutils literal notranslate"><span class="pre">createMQTQuantumComputation</span></code> rejects cannot be checked. The instrumentation
+reports <code class="docutils literal notranslate"><span class="pre">Verify:</span> <span class="pre">Could</span> <span class="pre">not</span> <span class="pre">create</span> <span class="pre">MQT</span> <span class="pre">Core's</span> <span class="pre">qc::QuantumComputation</span> <span class="pre">Obj</span></code> for that kernel.</p></li>
 </ul>
 </section>
 </section>
