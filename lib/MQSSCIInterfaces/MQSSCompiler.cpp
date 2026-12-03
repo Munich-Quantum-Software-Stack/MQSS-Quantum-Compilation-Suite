@@ -132,6 +132,8 @@ std::optional<std::string> mqss::mqssci::MQSSCompiler::compileImpl(
   case OptLevel::O3:
     mqss::mqssci::pipeline::O3(pmOptimize);
     break;
+  case OptLevel::NONE:
+    break;
   default:
     mqss::mqssci::pipeline::O1(pmOptimize);
     break;
@@ -143,12 +145,18 @@ std::optional<std::string> mqss::mqssci::MQSSCompiler::compileImpl(
     return std::nullopt;
   }
 
-  mlir::PassManager pmMap(&context);
-  // 4. Perform Qubit Mapping
-  pmMap.addPass(mqss::mqssci::opt::CommonMappingPass(qubit_connectivity));
-  if (mlir::failed(pmMap.run(*module))) {
-    mlir::emitError(module->getLoc(), "MQSSCompiler: Qubit Mapping failed!");
-    return std::nullopt;
+  if (!qubit_connectivity.empty()) {
+    mlir::PassManager pmMap(&context);
+    // 4. Perform Qubit Mapping
+    pmMap.addPass(mqss::mqssci::opt::CommonMappingPass(qubit_connectivity));
+    if (mlir::failed(pmMap.run(*module))) {
+      mlir::emitError(module->getLoc(), "MQSSCompiler: Qubit Mapping failed!");
+      return std::nullopt;
+    }
+  } else {
+    mlir::emitWarning(
+        module->getLoc(),
+        "MQSSCompiler: Qubit Connectivity not provided, skipping Mapping!");
   }
 
   // 5. Perform native gate decomposition using the caller's native-gate

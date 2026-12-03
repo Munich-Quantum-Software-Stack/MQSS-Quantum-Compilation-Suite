@@ -41,7 +41,6 @@ void mqss::mqssci::pipeline::O2(mlir::OpPassManager &pm) {
   CommuteOpts.mode = "CX-RX";
 
   pm.addPass(opt::CommonGateCancellationPass(CancelOpts));
-  pm.addPass(opt::CommonCNOTReversePass());
   pm.addPass(opt::CommonCommutePass(CommuteOpts));
 
   // Standard MLIR Passes
@@ -50,6 +49,40 @@ void mqss::mqssci::pipeline::O2(mlir::OpPassManager &pm) {
 }
 
 void mqss::mqssci::pipeline::O3(mlir::OpPassManager &pm) {
+  // Canonicalize rotation angles into [0, 2pi) so that rz(2pi), rx(-4pi), ...
+  // become literal zero rotations that CancelNullRotation can see.
+  pm.addPass(opt::CommonNormalizeArgAnglePass());
+
+  CommonGateCancellationPassOptions CancelNull;
+  CancelNull.mode = "CancelNullRotation";
+  CommonGateCancellationPassOptions CancelPairs;
+  CancelPairs.mode = "CancelGate";
+
+  // Push single-qubit gates *leftward* past CX (CX;G -> G;CX). All three use
+  // the same direction on purpose: mixing CX-X with X-CX would undo each
+  // other's work. Clustering 1q gates on one side of CX is what exposes
+  // new adjacent pairs for CancelGate.
+  const char *commuteModes[] = {"CX-RX", "CX-X", "CX-Z"};
+
+  // Pattern reductions: 3 gates -> 1 (HZH, HXH) and 2 -> 1 (S/S† with Z).
+  const char *reductionModes[] = {"HZHToX", "HXHToZ", "SAdjZToS", "SZToSAdj"};
+
+  // Two rounds: commuting and reducing create new cancellation
+  // opportunities, which the second round picks up.
+  for (int round = 0; round < 2; ++round) {
+    pm.addPass(opt::CommonGateCancellationPass(CancelNull));
+    for (const char *mode : reductionModes) {
+      CommonReductionPassOptions o;
+      o.mode = mode;
+      pm.addPass(opt::CommonReductionPass(o));
+    }
+    for (const char *mode : commuteModes) {
+      CommonCommutePassOptions o;
+      o.mode = mode;
+      pm.addPass(opt::CommonCommutePass(o));
+    }
+    pm.addPass(opt::CommonGateCancellationPass(CancelPairs));
+  }
 
   pm.addPass(createCSEPass());
   pm.addPass(createCanonicalizerPass());

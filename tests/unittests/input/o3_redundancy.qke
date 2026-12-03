@@ -1,0 +1,65 @@
+// Copyright (c) 2026 MQSS Maintainers
+// All rights reserved.
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+
+// Four-qubit GHZ-style benchmark circuit with redundancy on purpose, for
+// measuring how much the O3 pipeline reduces circuit depth. Every block
+// before the GHZ core can be simplified without changing the overall unitary:
+//
+//   A. H.H on q0                    -> I       (CancelGate)
+//   B. H.Z.H on q1                  -> X       (HZHToX)
+//   C. S.Z on q3                    -> S^dag   (SZToSAdj)
+//   D. rz(2pi) on q2                -> I       (NormalizeArgAngle + CancelNullRotation)
+//   E. X3.CX(2,3).X3                -> CX(2,3) (CX-X commute, then CancelGate on X.X)
+//      Z2.CX(2,3).Z2                -> CX(2,3) (CX-Z commute, then CancelGate on Z.Z)
+//      so E as a whole is CX(2,3).CX(2,3) -> I (CancelGate, 2nd round)
+//   F. CX(0,1).CX(0,1)              -> I       (CancelGate)
+//
+// The GHZ core at the end (H; CX(0,1); CX(1,2); CX(2,3)) cannot be reduced,
+// so the optimized circuit is never empty.
+func.func @__nvqpp__mlirgen__o3_redundancy() attributes {"cudaq-entrypoint", "cudaq-kernel"} {
+  %0 = quake.alloca !quake.veq<4>
+  %q0 = quake.extract_ref %0[0] : (!quake.veq<4>) -> !quake.ref
+  %q1 = quake.extract_ref %0[1] : (!quake.veq<4>) -> !quake.ref
+  %q2 = quake.extract_ref %0[2] : (!quake.veq<4>) -> !quake.ref
+  %q3 = quake.extract_ref %0[3] : (!quake.veq<4>) -> !quake.ref
+  %two_pi = arith.constant 6.2831853071795862 : f64
+
+  // A. H.H on q0
+  quake.h %q0 : (!quake.ref) -> ()
+  quake.h %q0 : (!quake.ref) -> ()
+
+  // B. H.Z.H on q1
+  quake.h %q1 : (!quake.ref) -> ()
+  quake.z %q1 : (!quake.ref) -> ()
+  quake.h %q1 : (!quake.ref) -> ()
+
+  // C. S.Z on q3
+  quake.s %q3 : (!quake.ref) -> ()
+  quake.z %q3 : (!quake.ref) -> ()
+
+  // D. rz(2pi) on q2
+  quake.rz (%two_pi) %q2 : (f64, !quake.ref) -> ()
+
+  // E. X on the target and Z on the control both commute with CX
+  quake.x %q3 : (!quake.ref) -> ()
+  quake.x [%q2] %q3 : (!quake.ref, !quake.ref) -> ()
+  quake.x %q3 : (!quake.ref) -> ()
+  quake.z %q2 : (!quake.ref) -> ()
+  quake.x [%q2] %q3 : (!quake.ref, !quake.ref) -> ()
+  quake.z %q2 : (!quake.ref) -> ()
+
+  // F. CX(0,1).CX(0,1)
+  quake.x [%q0] %q1 : (!quake.ref, !quake.ref) -> ()
+  quake.x [%q0] %q1 : (!quake.ref, !quake.ref) -> ()
+
+  // GHZ core
+  quake.h %q0 : (!quake.ref) -> ()
+  quake.x [%q0] %q1 : (!quake.ref, !quake.ref) -> ()
+  quake.x [%q1] %q2 : (!quake.ref, !quake.ref) -> ()
+  quake.x [%q2] %q3 : (!quake.ref, !quake.ref) -> ()
+
+  %meas = quake.mz %0 : (!quake.veq<4>) -> !cc.stdvec<!quake.measure>
+  return
+}

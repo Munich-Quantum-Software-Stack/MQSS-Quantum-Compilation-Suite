@@ -108,7 +108,7 @@ none at all to skip decomposition:
 // Decompose into an explicit native-gate set.
 compiler.compile("path/to/circuit.qke", {"rx", "cz", "rz"}, opts);
 
-// Skip native-gate decomposition entirely.
+// Skip native-gate decomposition (and qubit mapping, see below) entirely.
 compiler.compile("path/to/circuit.qke", opts);
 ```
 
@@ -143,8 +143,14 @@ since neither `qelib1.inc` nor `stdgates.inc` defines it. See
 [What the output looks like](mqss-translate.md#what-the-output-looks-like).
 
 `qubit_connectivity` lists the coupled qubit pairs of a target with restricted connectivity; the
-circuit is mapped onto it before decomposition. See `MQSSCIInterfaces/MQSSCompiler.h` for all four
-`compile` overloads and their `compileSource` counterparts.
+circuit is mapped onto it before decomposition, and the allocated register is widened to the
+device's size (its highest qubit index plus one). List both directions of an edge if the coupler
+works both ways, since the mapper treats each pair as directed. If the map is empty, which is what
+every overload without a `qubit_connectivity` argument passes, mapping is skipped: the circuit keeps
+its logical qubits and the compiler emits a warning. The library does not fall back to a default
+device the way the standalone [CommonMappingPass](transpiler.md) does. See
+`MQSSCIInterfaces/MQSSCompiler.h` for all four `compile` overloads and their `compileSource`
+counterparts.
 
 ## Discovering Supported Input Formats
 

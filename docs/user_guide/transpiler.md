@@ -86,9 +86,11 @@ details about Heuristic Mapping and the various fields within `mapper_settings` 
 documentation : <https://mqt.readthedocs.io/projects/qmap/en/latest/mapping.html>.
 
 If no coupling map is given, the pass maps onto a built-in default device (currently 5 qubits), so
-the allocated register is widened to that size. For Catalyst-quantum circuits the mapped gates and
-measurements are chained through each qubit's latest SSA value, which keeps them live through later
-`canonicalize` runs; see [CommonMappingPass](passes.md#commonmappingpass).
+the allocated register is widened to that size. This fallback applies to the pass itself, e.g. run
+through `mqss-opt`; `MQSSCompiler` instead skips mapping when no `qubit_connectivity` is passed (see
+[Using MQSSCI as a Library](library.md#the-backend_name-argument)). For Catalyst-quantum circuits
+the mapped gates and measurements are chained through each qubit's latest SSA value, which keeps
+them live through later `canonicalize` runs; see [CommonMappingPass](passes.md#commonmappingpass).
 
 ## Basis Conversion (Native gate-set Decomposition)
 
