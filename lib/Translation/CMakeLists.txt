@@ -2,6 +2,7 @@ add_mlir_library(
   MQSSCITranslation
   QASM2ToQuake.cpp
   MLIRToTarget.cpp
+  TranslateToIQMJSON.cpp
   LINK_LIBS
   PUBLIC
   MQSSSupportedDialects

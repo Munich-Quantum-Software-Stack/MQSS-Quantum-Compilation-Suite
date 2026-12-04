@@ -44,7 +44,6 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 namespace mqss::mqssci::codegen {
 
 std::unique_ptr<mlir::Pass> LLVMDialectToLLVMIRPass();
-std::unique_ptr<mlir::Pass> QuakeToQASM2Pass();
 std::unique_ptr<mlir::Pass> MLIRToQASMPass();
 std::unique_ptr<mlir::Pass> QuantumConversionPass();
 std::unique_ptr<mlir::Pass> BasisConversionPass();
@@ -52,11 +51,8 @@ std::unique_ptr<mlir::Pass>
 createBasisConversionPass(const BasisConversionPassOptions &options);
 std::unique_ptr<mlir::Pass> LLVMDialectToLLVMIRPass(llvm::raw_ostream &os);
 
-std::unique_ptr<mlir::Pass> QuakeToQASM2Pass(llvm::raw_ostream &os);
 std::unique_ptr<mlir::Pass> MLIRToQASMPass(llvm::raw_ostream &os,
                                            bool qasm3 = false);
-std::unique_ptr<mlir::Pass> QuakeDialectToIQMJSONPass();
-std::unique_ptr<mlir::Pass> QuakeDialectToIQMJSONPass(llvm::raw_ostream &os);
 
 } // namespace mqss::mqssci::codegen
 

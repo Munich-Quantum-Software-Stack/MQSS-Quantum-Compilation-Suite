@@ -2,13 +2,11 @@ add_mlir_library(
   MQSSCICodeGenPasses
   SHARED
   LLVMDialectToLLVMIRPass.cpp
-  QuakeToQASM2Pass.cpp
   ConversionPatterns.cpp
   QuantumToLLVMDialectPass.cpp
   BasisConversionPass.cpp
   GlobalizeArrayValuesPass.cpp
   StaticAllocas.cpp
-  TranslateToIQMJSON.cpp
   MLIRToQASMPass.cpp
   DEPENDS
   MQSSMQSSCodeGenPassIncGen

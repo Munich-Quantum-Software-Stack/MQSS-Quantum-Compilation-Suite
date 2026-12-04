@@ -26,7 +26,17 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 class QuakeAnalysis : public MyModuleAnalysis {
 
 public:
-  QuakeAnalysis(ModuleOp module) : module(module) { gatherOpInfo(); }
+  QuakeAnalysis(ModuleOp module) : module(module) {
+    gatherOpInfo();
+    if (!llvm::any_of(KernelDialectInfo, [](const auto &entry) {
+          return entry.first->hasAttr(cudaq::entryPointAttrName);
+        })) {
+      mlir::emitError(module.getLoc(),
+                      "QuakeExtractor: module does not contain an entrypoint "
+                      "(no func with \"cudaq-entrypoint\")");
+      _valid = false;
+    }
+  }
 
   SmallVector<func::FuncOp, 16> fetchQuantumKernels() override {
     SmallVector<func::FuncOp, 16> kernels;

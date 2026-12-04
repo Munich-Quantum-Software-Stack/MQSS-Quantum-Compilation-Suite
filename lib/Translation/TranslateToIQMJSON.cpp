@@ -17,43 +17,42 @@ the License.
 SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 */
 
-#include "Passes/CodeGen/CodeGenPasses.h"
+#include "Translation/QuakeToIQMJSON.h"
 #include "Utils/DebugUtils.h"
 #include "cudaq/Optimizer/CodeGen/IQMJsonEmitter.h"
-#include "mlir/Target/LLVMIR/ModuleTranslation.h"
-
-namespace mqss::mqssci::codegen {
-#define GEN_PASS_DEF_QUAKEDIALECTTOIQMJSONPASS
-#include "Passes/CodeGen/CodeGen.h.inc"
-
-} // namespace mqss::mqssci::codegen
-
-using namespace mlir;
-using namespace llvm;
+#include "mlir/IR/BuiltinOps.h"
+#include "mlir/IR/Diagnostics.h"
+#include "mlir/Pass/Pass.h"
 
 namespace {
 
+// Not generated from a .td file: this pass is only ever added to a pipeline
+// programmatically, never registered with mqss-opt, so a hand-written
+// PassWrapper is enough.
 struct QuakeDialectToIQMJSON
-    : public mqss::mqssci::codegen::impl::QuakeDialectToIQMJSONPassBase<
-          QuakeDialectToIQMJSON> {
+    : public mlir::PassWrapper<QuakeDialectToIQMJSON,
+                               mlir::OperationPass<mlir::ModuleOp>> {
+  MLIR_DEFINE_EXPLICIT_INTERNAL_INLINE_TYPE_ID(QuakeDialectToIQMJSON)
 
-public:
   QuakeDialectToIQMJSON() = default;
-
   explicit QuakeDialectToIQMJSON(llvm::raw_ostream &os) : os(os) {}
+
+  llvm::StringRef getArgument() const final { return "quake-to-iqm-json"; }
+  llvm::StringRef getDescription() const final {
+    return "Translate a Quake module to IQM's JSON format";
+  }
 
   void runOnOperation() override {
     MQSS_DEBUG("\n[Applying Pass: QuakeDialectToIQMJSON]\n");
     mlir::ModuleOp module = getOperation();
-    MQSS_DEBUG("\nTranslated output:\n");
-    auto result = cudaq::translateToIQMJson(module, os);
-    if (result.failed()) {
-      mlir::emitError(
-          module->getLoc(),
-          "QuakeDialectToIQMJSON: Failed to translate Quake to IQM JSON");
+    if (mlir::failed(cudaq::translateToIQMJson(module, os))) {
+      mlir::emitError(module->getLoc(),
+                      "QuakeToIQMJSON: Failed to translate Quake to IQM JSON");
       signalPassFailure();
       return;
     }
+    // Printing only; the module itself is unchanged.
+    markAllAnalysesPreserved();
   }
 
 private:
@@ -62,11 +61,12 @@ private:
 
 } // namespace
 
-std::unique_ptr<mlir::Pass> mqss::mqssci::codegen::QuakeDialectToIQMJSONPass() {
+std::unique_ptr<mlir::Pass>
+mqss::mqssci::translation::QuakeDialectToIQMJSONPass() {
   return std::make_unique<QuakeDialectToIQMJSON>();
 }
 
 std::unique_ptr<mlir::Pass>
-mqss::mqssci::codegen::QuakeDialectToIQMJSONPass(llvm::raw_ostream &os) {
+mqss::mqssci::translation::QuakeDialectToIQMJSONPass(llvm::raw_ostream &os) {
   return std::make_unique<QuakeDialectToIQMJSON>(os);
 }
