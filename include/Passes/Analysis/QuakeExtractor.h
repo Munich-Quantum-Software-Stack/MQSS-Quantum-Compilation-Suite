@@ -240,6 +240,13 @@ private:
       } else {
         ID.index = ext_ref.getIndex(); // already a Value -> OpFoldResult
       }
+    } else if (auto alloc = Operand.getDefiningOp<quake::AllocaOp>();
+               alloc && isa<quake::RefType>(alloc.getType())) {
+      // Quake: a bare `quake.alloca !quake.ref` is the kernel's only
+      // allocation
+      // (QuakeExtractor allows just one alloca per kernel), so it is qubit 0.
+      ID.base = Operand;
+      ID.index = mlir::getAsIndexOpFoldResult(Operand.getContext(), 0);
     } else {
       ID.base = Operand;
     }
