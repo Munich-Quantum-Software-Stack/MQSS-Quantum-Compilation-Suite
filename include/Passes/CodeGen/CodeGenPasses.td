@@ -12,17 +12,6 @@ def LLVMDialectToLLVMIRPass : Pass<"mlir-to-llvmIR", "mlir::ModuleOp"> {
 
 }
 
-def QuakeToQASM2Pass : Pass<"quake-to-qasm2", "mlir::ModuleOp"> {
-  let summary = "Transforms Quake MLIR module to OpenQasm2";
-
-  let description = [{
-          Transforms Quake MLIR module to OpenQasm2.
-  }];
-
-  let constructor = "mqss::mqssci::codegen::QuakeToQASM2Pass()";
-
-}
-
 def MLIRToQASMPass : Pass<"mlir-to-qasm", "mlir::ModuleOp"> {
   let summary = "Transforms any supported MLIR dialect to OpenQASM2 or OpenQASM3.";
 
@@ -36,17 +25,6 @@ def MLIRToQASMPass : Pass<"mlir-to-qasm", "mlir::ModuleOp"> {
   ];
 
   let constructor = "mqss::mqssci::codegen::MLIRToQASMPass()";
-
-}
-
-def QuakeDialectToIQMJSONPass : Pass<"quake-to-iqmJSON", "mlir::ModuleOp"> {
-  let summary = "Transforms Quake MLIR module to IQM's JSON format";
-
-  let description = [{
-          Transforms Quake MLIR module to IQM's JSON format.
-  }];
-
-  let constructor = "mqss::mqssci::codegen::QuakeDialectToIQMJSONPass()";
 
 }
 

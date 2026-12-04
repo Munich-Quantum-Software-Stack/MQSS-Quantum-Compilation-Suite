@@ -443,6 +443,12 @@ public:
 
     auto &selector = getAnalysis<DialectAnalysisSelector>();
     auto &analysis = *selector.get();
+    if (!analysis.isValid()) {
+      llvm::errs() << "[" << getArgument() << "] : Invalid Module Analysis\n";
+      signalPassFailure();
+      return;
+    }
+
     auto DialectTy = selector.getDialect();
 
     auto &kernel_info = analysis.getKernelDialectInfo();

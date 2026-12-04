@@ -1,6 +1,7 @@
 add_mlir_library(
   MQSSCIVerificationPasses
   EquivalenceVerification.cpp
+  ValidateKernels.cpp
   LINK_LIBS
   PUBLIC
   MQSSSupportedDialects

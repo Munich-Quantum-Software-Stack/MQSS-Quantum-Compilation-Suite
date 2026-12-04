@@ -140,6 +140,14 @@ the input has something OpenQASM cannot express:
   `'scf.for' around quantum operations was not unrolled/folded`.
 - A call that was not inlined (`func.call`) fails with `call 'func.call' was not inlined`.
 - Dynamic qubit allocation (Catalyst) fails with `Dynamic qubit allocation is not supported`.
+- A Quake module with no function marked `cudaq-entrypoint` fails with
+  `QuakeExtractor: module does not contain an entrypoint (no func with "cudaq-entrypoint")`. Without
+  an entrypoint there is no kernel to translate, and the output would be an empty program. CUDA-Q's
+  frontend and `--import-qasm2` always add the attribute; it is only missing from hand-written
+  Quake. The check runs when the module is analyzed, so every pass that analyzes the circuit fails
+  on such input too. `MQSSCompiler` checks every input up front with
+  `mqss::mqssci::verify::validateKernels` (`Passes/Verification/ValidateKernels.h`), so it rejects
+  such input for every output format, including IQM JSON and QIR.
 
 The input must therefore be straight-line code. The OpenQASM pipeline runs `cse` and `canonicalize`
 before printing, so a loop that executes once, or a branch on a constant, folds away and is

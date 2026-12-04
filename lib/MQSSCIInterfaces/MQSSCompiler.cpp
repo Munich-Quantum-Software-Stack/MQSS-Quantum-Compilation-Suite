@@ -24,8 +24,10 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 #include "Passes/Transforms/Dialects.h"
 #include "Passes/Transforms/TransformPasses.h"
 #include "Passes/Verification/Instrumentation.h"
+#include "Passes/Verification/ValidateKernels.h"
 #include "Translation/MLIRToTarget.h"
 #include "Translation/QASM2ToQuake.h"
+#include "Translation/QuakeToIQMJSON.h"
 #include "Utils/DebugUtils.h"
 #include "Utils/Error.h"
 #include "mlir/IR/DialectRegistry.h"
@@ -118,6 +120,17 @@ std::optional<std::string> mqss::mqssci::MQSSCompiler::compileImpl(
     const std::vector<std::pair<std::uint32_t, std::uint32_t>>
         &qubit_connectivity,
     const CompilerOptions &opts) {
+
+  // Reject input without a valid quantum kernel (no Quake/Catalyst ops, or a
+  // Quake module with no "cudaq-entrypoint" function) before anything else
+  // runs. Without this, output formats whose pipeline never analyzes the
+  // module (e.g. IQM JSON or QIR at O1, with no connectivity and no native
+  // gates) would silently produce a program with no gates.
+  if (mlir::failed(mqss::mqssci::verify::validateKernels(*module))) {
+    mlir::emitError(module->getLoc(),
+                    "MQSSCompiler: input contains no valid quantum kernel");
+    return std::nullopt;
+  }
 
   // 3. Build a pass manager and add a preset optimization pipeline
   // Default pipeline is set to -O1.
@@ -222,7 +235,6 @@ std::optional<std::string> mqss::mqssci::MQSSCompiler::compileImpl(
   // out so the returned OpenQASM2 is just the entry point's circuit body.
   case OPENQASM2:
     mqss::mqssci::pipeline::QASMLoweringPipeline(pmLower, /*qasm3=*/false, os);
-    // pmLower.addPass(mqss::mqssci::codegen::QuakeToQASM2Pass(os));
     if (mlir::failed(pmLower.run(*module))) {
       mlir::emitError(
           module->getLoc(),
@@ -232,7 +244,6 @@ std::optional<std::string> mqss::mqssci::MQSSCompiler::compileImpl(
     break;
   case OPENQASM3:
     mqss::mqssci::pipeline::QASMLoweringPipeline(pmLower, /*qasm3=*/true, os);
-    // pmLower.addPass(mqss::mqssci::codegen::QuakeToQASM2Pass(os));
     if (mlir::failed(pmLower.run(*module))) {
       mlir::emitError(
           module->getLoc(),
@@ -242,7 +253,7 @@ std::optional<std::string> mqss::mqssci::MQSSCompiler::compileImpl(
     break;
   case IQMJSON:
     pmLower.addPass(mqss::mqssci::opt::createExpandMeasurementsPass());
-    pmLower.addPass(mqss::mqssci::codegen::QuakeDialectToIQMJSONPass(os));
+    pmLower.addPass(mqss::mqssci::translation::QuakeDialectToIQMJSONPass(os));
     if (mlir::failed(pmLower.run(*module))) {
       mlir::emitError(module->getLoc(),
                       "MQSSCompiler: Conversion of Quake to IQMJSON failed");

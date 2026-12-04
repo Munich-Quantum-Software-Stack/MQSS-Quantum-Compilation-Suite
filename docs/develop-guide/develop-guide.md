@@ -49,6 +49,7 @@ docker run --rm -it \
 
 ```
 MQSS-Quantum-Compilation-Suite/
+├── benchmarks/                 # MQSSCIBenchmark (depth reduction, compile time) and its input circuits
 ├── cmake/                      # Find*.cmake modules: CUDAQ, Catalyst, QDMI, MQT-Core, MQT-QMAP, MQT-QCEC, etc.
 ├── docs/                       # Sphinx documentation source (this page included)
 ├── include/
@@ -80,7 +81,8 @@ MQSS-Quantum-Compilation-Suite/
 │   │   └── CMakeLists.txt
 │   ├── Translation/
 │   │   ├── MLIRToTarget.h      # MLIR -> OpenQASM / IQM JSON / QIR / LLVM IR translations
-│   │   └── QASM2ToQuake.h      # OpenQASM 2 -> Quake translation
+│   │   ├── QASM2ToQuake.h      # OpenQASM 2 -> Quake translation
+│   │   └── QuakeToIQMJSON.h    # Quake -> IQM JSON pass (used by --mlir-to-iqm-json)
 │   ├── Utils/
 │   │   ├── BasisConversionUtils.h
 │   │   ├── CodegenUtils.h
@@ -106,10 +108,8 @@ MQSS-Quantum-Compilation-Suite/
 │   │   │   ├── GlobalizeArrayValuesPass.cpp
 │   │   │   ├── LLVMDialectToLLVMIRPass.cpp
 │   │   │   ├── MLIRToQASMPass.cpp
-│   │   │   ├── QuakeToQASM2Pass.cpp
 │   │   │   ├── QuantumToLLVMDialectPass.cpp
-│   │   │   ├── StaticAllocas.cpp
-│   │   │   └── TranslateToIQMJSON.cpp
+│   │   │   └── StaticAllocas.cpp
 │   │   ├── Pipelines/
 │   │   │   ├── CMakeLists.txt
 │   │   │   └── Pipeline.cpp
@@ -130,7 +130,8 @@ MQSS-Quantum-Compilation-Suite/
 │   ├── Translation/
 │   │   ├── CMakeLists.txt
 │   │   ├── MLIRToTarget.cpp
-│   │   └── QASM2ToQuake.cpp
+│   │   ├── QASM2ToQuake.cpp
+│   │   └── TranslateToIQMJSON.cpp
 │   └── CMakeLists.txt
 ├── scripts/                    # build.sh, mqss-cc wrapper, front-end toolchain download scripts
 ├── tests/                      # tests/dialects (lit + FileCheck), tests/unittests (GoogleTest), tests/code (reference)
@@ -147,8 +148,9 @@ MQSS-Quantum-Compilation-Suite/
   lives in `lib/Passes/Verification` — see [Verification Infrastructure](verification.md).
 - `lib/Translation` holds the `mqss-translate` translations (namespace `mqss::mqssci::translation`):
   the OpenQASM 2 importer (`QASM2ToQuake.cpp`) and the exporters (`MLIRToTarget.cpp`), which run a
-  pipeline from `lib/Passes/Pipelines` and stream its text output. See
-  [Translating Circuits with mqss-translate](../user_guide/mqss-translate.md).
+  pipeline from `lib/Passes/Pipelines` and stream its text output. It also holds the Quake → IQM
+  JSON pass (`TranslateToIQMJSON.cpp`), a printing-only pass that is not registered with `mqss-opt`.
+  See [Translating Circuits with mqss-translate](../user_guide/mqss-translate.md).
 - `lib/MQSSCIInterfaces` wraps the pass library behind a single-call `MQSSCompiler` API for
   consumers who don't need direct `mlir::OpPassManager` access — see
   [Integrating the MQSS Quantum Compilation Suite](integrate.md).

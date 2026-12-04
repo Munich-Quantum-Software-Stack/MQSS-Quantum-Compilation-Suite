@@ -1192,4 +1192,58 @@ TEST(MQSSCIInterfacesTest, TranslatesCatalystQuantumToQIRRuntimeCalls) {
   EXPECT_EQ(countOccurrences(*qir, "call ptr @__catalyst__qis__Measure("), 3);
 }
 
+TEST(MQSSCIInterfacesTest, RejectsQuakeWithoutEntrypointForEveryOutputFormat) {
+  // A Quake kernel without the "cudaq-entrypoint" attribute has no kernel to
+  // compile. MQSSCompiler used to accept it and return a program with no gates
+  // (an empty OpenQASM preamble). validateKernels() now rejects it before any
+  // pass runs. Compiled at O1 with no connectivity and no native gates, so no
+  // analysis-based pass runs: for IQM JSON and QIR, nothing else would catch
+  // this input.
+  const std::string source = R"(
+    func.func @hadamard_circuit() {
+      %q0 = quake.alloca !quake.ref
+      quake.h %q0 : (!quake.ref) -> ()
+      %b0 = quake.mz %q0 : (!quake.ref) -> !quake.measure
+      return
+    }
+  )";
+
+  for (mqss::mqssci::ResultFormat format :
+       {mqss::mqssci::ResultFormat::OPENQASM2,
+        mqss::mqssci::ResultFormat::OPENQASM3,
+        mqss::mqssci::ResultFormat::IQMJSON,
+        mqss::mqssci::ResultFormat::QIRBASE}) {
+    mqss::mqssci::MQSSCompiler compiler;
+    mqss::mqssci::CompilerOptions opts;
+    opts.optimization_level = mqss::mqssci::OptLevel::O1;
+    opts.result_format = format;
+
+    std::optional<std::string> result =
+        compiler.compileSource(source, "", {}, {}, opts);
+    EXPECT_FALSE(result.has_value())
+        << "expected input without a cudaq-entrypoint to be rejected for "
+        << mqss::mqssci::resulttype_tostring(format) << ", got:\n"
+        << result.value_or("");
+  }
+}
+
+TEST(MQSSCIInterfacesTest, RejectsModuleWithoutQuantumOps) {
+  // Valid MLIR with no Quake or Catalyst ops at all: there is nothing to
+  // compile, so validateKernels() must reject it instead of returning an
+  // empty program.
+  const std::string source = R"(
+    func.func @classical_only() {
+      return
+    }
+  )";
+
+  mqss::mqssci::MQSSCompiler compiler;
+  mqss::mqssci::CompilerOptions opts;
+  opts.optimization_level = mqss::mqssci::OptLevel::O1;
+  opts.result_format = mqss::mqssci::ResultFormat::OPENQASM2;
+
+  EXPECT_FALSE(compiler.compileSource(source, "", {}, {}, opts).has_value())
+      << "expected a module without quantum ops to be rejected";
+}
+
 } // namespace

@@ -19,6 +19,8 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
 #include "Translation/MLIRToTarget.h"
 
+#include "Translation/QuakeToIQMJSON.h"
+
 #include <functional>
 #include <string>
 #include <utility>
@@ -140,7 +142,7 @@ void mqss::mqssci::translation::registerMLIRToTargetTranslations() {
       "mlir-to-iqm-json", "Translate a Quake module to IQM JSON",
       makeTranslation([](OpPassManager &pm, llvm::raw_ostream &os) {
         pm.addPass(mqss::mqssci::opt::createExpandMeasurementsPass());
-        pm.addPass(mqss::mqssci::codegen::QuakeDialectToIQMJSONPass(os));
+        pm.addPass(mqss::mqssci::translation::QuakeDialectToIQMJSONPass(os));
       }),
       registerDialects);
 

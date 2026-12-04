@@ -20,8 +20,8 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 /** @file
  * @brief OpenQASM 2 -> CUDA-Q Quake translation.
  * @details This is a translation (text in, module out) rather than an MLIR
- * pass, since a QASM2 string is not an MLIR module a pass could run on. It is
- * the inverse direction of the QuakeToQASM2Pass.
+ * pass, since a QASM2 string is not an MLIR module a pass could run on. The
+ * opposite direction is MLIRToQASMPass (see QASMLoweringPipeline).
  */
 
 #pragma once
