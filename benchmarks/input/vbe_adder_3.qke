@@ -1,0 +1,406 @@
+module attributes {cc.sizeof_string = 32 : i64, llvm.data_layout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i8:8:32-i16:16:32-i64:64-i128:128-n32:64-S128-Fn32", llvm.triple = "aarch64-unknown-linux-gnu", quake.mangled_name_map = {__nvqpp__mlirgen__function_vbe_adder_3._Z11vbe_adder_3v = "_Z11vbe_adder_3v"}} {
+  func.func @__nvqpp__mlirgen__function_vbe_adder_3._Z11vbe_adder_3v() attributes {"cudaq-entrypoint", "cudaq-kernel", no_this} {
+    %0 = quake.alloca !quake.veq<10>
+    %1 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.h %1 : (!quake.ref) -> ()
+    %2 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    %3 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%2] %3 : (!quake.ref, !quake.ref) -> ()
+    %4 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %4 : (!quake.ref) -> ()
+    %5 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %6 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%5] %6 : (!quake.ref, !quake.ref) -> ()
+    %7 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %7 : (!quake.ref) -> ()
+    %8 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    %9 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%8] %9 : (!quake.ref, !quake.ref) -> ()
+    %10 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %10 : (!quake.ref) -> ()
+    %11 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %12 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%11] %12 : (!quake.ref, !quake.ref) -> ()
+    %13 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.t %13 : (!quake.ref) -> ()
+    %14 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %14 : (!quake.ref) -> ()
+    %15 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.h %15 : (!quake.ref) -> ()
+    %16 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %17 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%16] %17 : (!quake.ref, !quake.ref) -> ()
+    %18 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    quake.t %18 : (!quake.ref) -> ()
+    %19 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %19 : (!quake.ref) -> ()
+    %20 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %21 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%20] %21 : (!quake.ref, !quake.ref) -> ()
+    %22 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %23 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%22] %23 : (!quake.ref, !quake.ref) -> ()
+    %24 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.h %24 : (!quake.ref) -> ()
+    %25 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    %26 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%25] %26 : (!quake.ref, !quake.ref) -> ()
+    %27 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %27 : (!quake.ref) -> ()
+    %28 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %29 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%28] %29 : (!quake.ref, !quake.ref) -> ()
+    %30 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %30 : (!quake.ref) -> ()
+    %31 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    %32 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%31] %32 : (!quake.ref, !quake.ref) -> ()
+    %33 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %33 : (!quake.ref) -> ()
+    %34 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %35 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%34] %35 : (!quake.ref, !quake.ref) -> ()
+    %36 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.t %36 : (!quake.ref) -> ()
+    %37 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %37 : (!quake.ref) -> ()
+    %38 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.h %38 : (!quake.ref) -> ()
+    %39 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %40 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%39] %40 : (!quake.ref, !quake.ref) -> ()
+    %41 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    quake.t %41 : (!quake.ref) -> ()
+    %42 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %42 : (!quake.ref) -> ()
+    %43 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %44 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%43] %44 : (!quake.ref, !quake.ref) -> ()
+    %45 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.h %45 : (!quake.ref) -> ()
+    %46 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    %47 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%46] %47 : (!quake.ref, !quake.ref) -> ()
+    %48 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %48 : (!quake.ref) -> ()
+    %49 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %50 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%49] %50 : (!quake.ref, !quake.ref) -> ()
+    %51 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %51 : (!quake.ref) -> ()
+    %52 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    %53 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%52] %53 : (!quake.ref, !quake.ref) -> ()
+    %54 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %54 : (!quake.ref) -> ()
+    %55 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %56 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%55] %56 : (!quake.ref, !quake.ref) -> ()
+    %57 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.t %57 : (!quake.ref) -> ()
+    %58 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %58 : (!quake.ref) -> ()
+    %59 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.h %59 : (!quake.ref) -> ()
+    %60 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %61 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%60] %61 : (!quake.ref, !quake.ref) -> ()
+    %62 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    quake.t %62 : (!quake.ref) -> ()
+    %63 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %63 : (!quake.ref) -> ()
+    %64 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %65 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%64] %65 : (!quake.ref, !quake.ref) -> ()
+    %66 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %67 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%66] %67 : (!quake.ref, !quake.ref) -> ()
+    %68 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.h %68 : (!quake.ref) -> ()
+    %69 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    %70 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%69] %70 : (!quake.ref, !quake.ref) -> ()
+    %71 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %71 : (!quake.ref) -> ()
+    %72 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %73 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%72] %73 : (!quake.ref, !quake.ref) -> ()
+    %74 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %74 : (!quake.ref) -> ()
+    %75 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    %76 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%75] %76 : (!quake.ref, !quake.ref) -> ()
+    %77 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %77 : (!quake.ref) -> ()
+    %78 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %79 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%78] %79 : (!quake.ref, !quake.ref) -> ()
+    %80 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.t %80 : (!quake.ref) -> ()
+    %81 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %81 : (!quake.ref) -> ()
+    %82 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.h %82 : (!quake.ref) -> ()
+    %83 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %84 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%83] %84 : (!quake.ref, !quake.ref) -> ()
+    %85 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %85 : (!quake.ref) -> ()
+    %86 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %86 : (!quake.ref) -> ()
+    %87 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %88 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%87] %88 : (!quake.ref, !quake.ref) -> ()
+    %89 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.h %89 : (!quake.ref) -> ()
+    %90 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    %91 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%90] %91 : (!quake.ref, !quake.ref) -> ()
+    %92 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %92 : (!quake.ref) -> ()
+    %93 = quake.extract_ref %0[7] : (!quake.veq<10>) -> !quake.ref
+    %94 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%93] %94 : (!quake.ref, !quake.ref) -> ()
+    %95 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.t %95 : (!quake.ref) -> ()
+    %96 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    %97 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%96] %97 : (!quake.ref, !quake.ref) -> ()
+    %98 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %98 : (!quake.ref) -> ()
+    %99 = quake.extract_ref %0[7] : (!quake.veq<10>) -> !quake.ref
+    %100 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%99] %100 : (!quake.ref, !quake.ref) -> ()
+    %101 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.t %101 : (!quake.ref) -> ()
+    %102 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.t %102 : (!quake.ref) -> ()
+    %103 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.h %103 : (!quake.ref) -> ()
+    %104 = quake.extract_ref %0[7] : (!quake.veq<10>) -> !quake.ref
+    %105 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%104] %105 : (!quake.ref, !quake.ref) -> ()
+    %106 = quake.extract_ref %0[7] : (!quake.veq<10>) -> !quake.ref
+    quake.t %106 : (!quake.ref) -> ()
+    %107 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %107 : (!quake.ref) -> ()
+    %108 = quake.extract_ref %0[7] : (!quake.veq<10>) -> !quake.ref
+    %109 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%108] %109 : (!quake.ref, !quake.ref) -> ()
+    %110 = quake.extract_ref %0[7] : (!quake.veq<10>) -> !quake.ref
+    %111 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%110] %111 : (!quake.ref, !quake.ref) -> ()
+    %112 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.h %112 : (!quake.ref) -> ()
+    %113 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    %114 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%113] %114 : (!quake.ref, !quake.ref) -> ()
+    %115 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %115 : (!quake.ref) -> ()
+    %116 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    %117 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%116] %117 : (!quake.ref, !quake.ref) -> ()
+    %118 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.t %118 : (!quake.ref) -> ()
+    %119 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    %120 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%119] %120 : (!quake.ref, !quake.ref) -> ()
+    %121 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %121 : (!quake.ref) -> ()
+    %122 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    %123 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%122] %123 : (!quake.ref, !quake.ref) -> ()
+    %124 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.t %124 : (!quake.ref) -> ()
+    %125 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.t %125 : (!quake.ref) -> ()
+    %126 = quake.extract_ref %0[9] : (!quake.veq<10>) -> !quake.ref
+    quake.h %126 : (!quake.ref) -> ()
+    %127 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    %128 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%127] %128 : (!quake.ref, !quake.ref) -> ()
+    %129 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %129 : (!quake.ref) -> ()
+    %130 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %130 : (!quake.ref) -> ()
+    %131 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    %132 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%131] %132 : (!quake.ref, !quake.ref) -> ()
+    %133 = quake.extract_ref %0[7] : (!quake.veq<10>) -> !quake.ref
+    %134 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%133] %134 : (!quake.ref, !quake.ref) -> ()
+    %135 = quake.extract_ref %0[7] : (!quake.veq<10>) -> !quake.ref
+    %136 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%135] %136 : (!quake.ref, !quake.ref) -> ()
+    %137 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    %138 = quake.extract_ref %0[8] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%137] %138 : (!quake.ref, !quake.ref) -> ()
+    %139 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.h %139 : (!quake.ref) -> ()
+    %140 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    %141 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%140] %141 : (!quake.ref, !quake.ref) -> ()
+    %142 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %142 : (!quake.ref) -> ()
+    %143 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %144 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%143] %144 : (!quake.ref, !quake.ref) -> ()
+    %145 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %145 : (!quake.ref) -> ()
+    %146 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    %147 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%146] %147 : (!quake.ref, !quake.ref) -> ()
+    %148 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %148 : (!quake.ref) -> ()
+    %149 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %150 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%149] %150 : (!quake.ref, !quake.ref) -> ()
+    %151 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.t %151 : (!quake.ref) -> ()
+    %152 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %152 : (!quake.ref) -> ()
+    %153 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.h %153 : (!quake.ref) -> ()
+    %154 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %155 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%154] %155 : (!quake.ref, !quake.ref) -> ()
+    %156 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %156 : (!quake.ref) -> ()
+    %157 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %157 : (!quake.ref) -> ()
+    %158 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %159 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%158] %159 : (!quake.ref, !quake.ref) -> ()
+    %160 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %161 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%160] %161 : (!quake.ref, !quake.ref) -> ()
+    %162 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.h %162 : (!quake.ref) -> ()
+    %163 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    %164 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%163] %164 : (!quake.ref, !quake.ref) -> ()
+    %165 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %165 : (!quake.ref) -> ()
+    %166 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %167 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%166] %167 : (!quake.ref, !quake.ref) -> ()
+    %168 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %168 : (!quake.ref) -> ()
+    %169 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    %170 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%169] %170 : (!quake.ref, !quake.ref) -> ()
+    %171 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %171 : (!quake.ref) -> ()
+    %172 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %173 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%172] %173 : (!quake.ref, !quake.ref) -> ()
+    %174 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.t %174 : (!quake.ref) -> ()
+    %175 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.t %175 : (!quake.ref) -> ()
+    %176 = quake.extract_ref %0[6] : (!quake.veq<10>) -> !quake.ref
+    quake.h %176 : (!quake.ref) -> ()
+    %177 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %178 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%177] %178 : (!quake.ref, !quake.ref) -> ()
+    %179 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    quake.t %179 : (!quake.ref) -> ()
+    %180 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %180 : (!quake.ref) -> ()
+    %181 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %182 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%181] %182 : (!quake.ref, !quake.ref) -> ()
+    %183 = quake.extract_ref %0[4] : (!quake.veq<10>) -> !quake.ref
+    %184 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%183] %184 : (!quake.ref, !quake.ref) -> ()
+    %185 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    %186 = quake.extract_ref %0[5] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%185] %186 : (!quake.ref, !quake.ref) -> ()
+    %187 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.h %187 : (!quake.ref) -> ()
+    %188 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    %189 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%188] %189 : (!quake.ref, !quake.ref) -> ()
+    %190 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %190 : (!quake.ref) -> ()
+    %191 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %192 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%191] %192 : (!quake.ref, !quake.ref) -> ()
+    %193 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %193 : (!quake.ref) -> ()
+    %194 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    %195 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%194] %195 : (!quake.ref, !quake.ref) -> ()
+    %196 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %196 : (!quake.ref) -> ()
+    %197 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %198 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%197] %198 : (!quake.ref, !quake.ref) -> ()
+    %199 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.t %199 : (!quake.ref) -> ()
+    %200 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %200 : (!quake.ref) -> ()
+    %201 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.h %201 : (!quake.ref) -> ()
+    %202 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %203 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%202] %203 : (!quake.ref, !quake.ref) -> ()
+    %204 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    quake.t %204 : (!quake.ref) -> ()
+    %205 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %205 : (!quake.ref) -> ()
+    %206 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %207 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%206] %207 : (!quake.ref, !quake.ref) -> ()
+    %208 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %209 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%208] %209 : (!quake.ref, !quake.ref) -> ()
+    %210 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.h %210 : (!quake.ref) -> ()
+    %211 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    %212 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%211] %212 : (!quake.ref, !quake.ref) -> ()
+    %213 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %213 : (!quake.ref) -> ()
+    %214 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %215 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%214] %215 : (!quake.ref, !quake.ref) -> ()
+    %216 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %216 : (!quake.ref) -> ()
+    %217 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    %218 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%217] %218 : (!quake.ref, !quake.ref) -> ()
+    %219 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %219 : (!quake.ref) -> ()
+    %220 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %221 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%220] %221 : (!quake.ref, !quake.ref) -> ()
+    %222 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.t %222 : (!quake.ref) -> ()
+    %223 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.t %223 : (!quake.ref) -> ()
+    %224 = quake.extract_ref %0[3] : (!quake.veq<10>) -> !quake.ref
+    quake.h %224 : (!quake.ref) -> ()
+    %225 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %226 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%225] %226 : (!quake.ref, !quake.ref) -> ()
+    %227 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    quake.t %227 : (!quake.ref) -> ()
+    %228 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.t<adj> %228 : (!quake.ref) -> ()
+    %229 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %230 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%229] %230 : (!quake.ref, !quake.ref) -> ()
+    %231 = quake.extract_ref %0[1] : (!quake.veq<10>) -> !quake.ref
+    %232 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%231] %232 : (!quake.ref, !quake.ref) -> ()
+    %233 = quake.extract_ref %0[0] : (!quake.veq<10>) -> !quake.ref
+    %234 = quake.extract_ref %0[2] : (!quake.veq<10>) -> !quake.ref
+    quake.x [%233] %234 : (!quake.ref, !quake.ref) -> ()
+    %measOut = quake.mz %0 : (!quake.veq<10>) -> !cc.stdvec<!cc.measure_handle>
+    return
+  }
+  func.func @_Z11vbe_adder_3v() attributes {no_this} {
+    return
+  }
+}

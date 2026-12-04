@@ -21,7 +21,7 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 // executable, which ctest does not discover, so CI never runs it. Run it
 // directly to see the results:
 //
-//   ./build/tests/unittests/MQSSCIInterfaces/MQSSCIBenchmark
+//   ./build/benchmarks/MQSSCIBenchmark
 //
 // Two metrics are reported per optimization level (O1, O2, O3):
 //
@@ -74,6 +74,9 @@ using mqss::mqssci::OptLevel;
 // comment for which O3 pass removes which part of the circuit.
 const std::filesystem::path kO3RedundancyCircuit =
     MQSSCI_TEST_FIXTURE_DIR "/o3_redundancy.qke";
+
+const std::filesystem::path kVbeAddrCircuit =
+    MQSSCI_TEST_FIXTURE_DIR "/vbe_adder_3.qke";
 
 // The 52-qubit LRZ device also used by
 // MQSSCIInterfacesTest.TestsMappingAndTranspilationFor52QubitCircuit.
@@ -212,62 +215,69 @@ EndToEndResult compileEndToEnd(const std::string &source, OptLevel level) {
   }
   std::sort(timesMs.begin(), timesMs.end());
 
-  auto depth = qasm3::Importer::imports(*compiled).getDepth();
   return {qasm3::Importer::imports(*compiled).getDepth(),
           timesMs[timesMs.size() / 2]};
 }
 
 // Benchmarks the effect of the O1/O2/O3 optimization pipelines on circuit
-// depth, and the compile time of the full pipeline, for the o3_redundancy.qke
-// fixture: a 4-qubit circuit whose redundant gates O3 can remove, compiled
-// for the 52-qubit device. Prints one table row per optimization level. The
-// assertions only check that O3 actually reduces depth, so a regression in
-// the O3 pipeline fails the benchmark.
+// depth, and the compile time of the full pipeline, for each input circuit
+// compiled for the 52-qubit device. Prints one table per circuit with one row
+// per optimization level. The assertions only check that O3 actually reduces
+// depth, so a regression in the O3 pipeline fails the benchmark.
 TEST(MQSSCIBenchmarkTest, MeasuresDepthReductionAndCompileTime) {
-  const std::string source = readFile(kO3RedundancyCircuit);
-  ASSERT_FALSE(source.empty()) << "could not read " << kO3RedundancyCircuit;
 
-  const std::size_t inputDepth =
-      logicalDepth(kO3RedundancyCircuit, OptLevel::NONE);
-  ASSERT_GT(inputDepth, 0U);
+  for (auto input_circuit : {kO3RedundancyCircuit, kVbeAddrCircuit}) {
+    const std::string source = readFile(input_circuit);
+    ASSERT_FALSE(source.empty()) << "could not read " << input_circuit;
 
-  std::cout << "\nCircuit: " << kO3RedundancyCircuit.filename().string()
-            << ", logical input depth " << inputDepth << "\n"
-            << "End-to-end: 52-qubit device, OpenQASM 3, median of "
-            << kTimedRuns << " runs\n\n"
-            << "level | logical depth | reduction | end-to-end depth "
-               "| vs O1   | compile time\n"
-            << "------+---------------+-----------+------------------"
-               "+---------+-------------\n";
+    const std::size_t inputDepth = logicalDepth(input_circuit, OptLevel::NONE);
+    ASSERT_GT(inputDepth, 0U);
 
-  std::size_t logicalO3 = 0;
-  std::size_t endToEndO1 = 0;
-  std::size_t endToEndO3 = 0;
-  for (OptLevel level : {OptLevel::O1, OptLevel::O2, OptLevel::O3}) {
-    const std::size_t logical = logicalDepth(kO3RedundancyCircuit, level);
-    const EndToEndResult e2e = compileEndToEnd(source, level);
-    if (level == OptLevel::O1)
-      endToEndO1 = e2e.depth;
-    if (level == OptLevel::O3) {
-      logicalO3 = logical;
-      endToEndO3 = e2e.depth;
+    std::cout
+        << "\nCircuit: " << input_circuit.filename().string()
+        << ", input depth (unoptimized) " << inputDepth << "\n"
+        << "  logical    = after the optimization pipeline only "
+           "(no mapping, no native-gate decomposition)\n"
+        << "  end-to-end = after optimization, qubit mapping onto the "
+           "52-qubit device and native-gate decomposition\n"
+        << "  compile time = full compileSource() call, median of "
+        << kTimedRuns << " runs\n\n"
+        << "level | logical depth | logical reduction (vs input) "
+           "| end-to-end depth | end-to-end reduction (vs O1) | compile time\n"
+        << "------+---------------+------------------------------"
+           "+------------------+------------------------------+-------------\n";
+
+    std::size_t logicalO3 = 0;
+    std::size_t endToEndO1 = 0;
+    std::size_t endToEndO3 = 0;
+
+    for (OptLevel level : {OptLevel::O1, OptLevel::O2, OptLevel::O3}) {
+      const std::size_t logical = logicalDepth(input_circuit, level);
+      const EndToEndResult e2e = compileEndToEnd(source, level);
+      if (level == OptLevel::O1)
+        endToEndO1 = e2e.depth;
+      if (level == OptLevel::O3) {
+        logicalO3 = logical;
+        endToEndO3 = e2e.depth;
+      }
+
+      // Column widths match the header above.
+      std::cout << std::fixed << std::setprecision(1) << std::left
+                << std::setw(5) << toString(level) << " | " << std::right
+                << std::setw(13) << logical << " | " << std::setw(27)
+                << reductionPercent(inputDepth, logical) << "% | "
+                << std::setw(16) << e2e.depth << " | " << std::setw(27)
+                << reductionPercent(endToEndO1, e2e.depth) << "% | "
+                << std::setw(9) << std::setprecision(3) << e2e.medianMs
+                << " ms\n";
     }
+    std::cout << "\n";
 
-    std::cout << std::fixed << std::setprecision(1) << std::left << std::setw(5)
-              << toString(level) << " | " << std::setw(13) << logical << " | "
-              << std::right << std::setw(8)
-              << reductionPercent(inputDepth, logical) << "% | " << std::left
-              << std::setw(16) << e2e.depth << " | " << std::right
-              << std::setw(6) << reductionPercent(endToEndO1, e2e.depth)
-              << "% | " << std::setw(8) << std::setprecision(3) << e2e.medianMs
-              << " ms\n";
+    EXPECT_LT(logicalO3, inputDepth)
+        << "O3 no longer reduces the logical depth of " << input_circuit;
+    EXPECT_LT(endToEndO3, endToEndO1)
+        << "O3 no longer reduces the end-to-end depth compared to O1";
   }
-  std::cout << "\n";
-
-  EXPECT_LT(logicalO3, inputDepth)
-      << "O3 no longer reduces the logical depth of " << kO3RedundancyCircuit;
-  EXPECT_LT(endToEndO3, endToEndO1)
-      << "O3 no longer reduces the end-to-end depth compared to O1";
 }
 
 } // namespace
