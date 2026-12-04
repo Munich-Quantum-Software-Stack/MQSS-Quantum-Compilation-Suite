@@ -204,7 +204,8 @@
     <option value="../../v2.3.2/index.html" >v2.3.2</option>
     <option value="../../v2.3.3/index.html" >v2.3.3</option>
     <option value="../../v2.3.4/index.html" >v2.3.4</option>
-    <option value="mqss-translate.html" selected>v2.3.5</option>
+    <option value="../../v2.3.5/index.html" >v2.3.5</option>
+    <option value="mqss-translate.html" selected>v2.3.6</option>
   </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
@@ -215,6 +216,7 @@
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarking.html">Benchmarking the Compiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>
 <li class="toctree-l2"><a class="reference internal" href="transpiler.html">MQSS-Quantum Compilation Suite Transpiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qdmi.html">QDMI in MQSS Quantum Compilation Suite</a></li>
@@ -463,6 +465,14 @@ around quantum operations fails with
 <code class="docutils literal notranslate"><span class="pre">'scf.for'</span> <span class="pre">around</span> <span class="pre">quantum</span> <span class="pre">operations</span> <span class="pre">was</span> <span class="pre">not</span> <span class="pre">unrolled/folded</span></code>.</p></li>
 <li><p>A call that was not inlined (<code class="docutils literal notranslate"><span class="pre">func.call</span></code>) fails with <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">'func.call'</span> <span class="pre">was</span> <span class="pre">not</span> <span class="pre">inlined</span></code>.</p></li>
 <li><p>Dynamic qubit allocation (Catalyst) fails with <code class="docutils literal notranslate"><span class="pre">Dynamic</span> <span class="pre">qubit</span> <span class="pre">allocation</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported</span></code>.</p></li>
+<li><p>A Quake module with no function marked <code class="docutils literal notranslate"><span class="pre">cudaq-entrypoint</span></code> fails with
+<code class="docutils literal notranslate"><span class="pre">QuakeExtractor:</span> <span class="pre">module</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">contain</span> <span class="pre">an</span> <span class="pre">entrypoint</span> <span class="pre">(no</span> <span class="pre">func</span> <span class="pre">with</span> <span class="pre">&quot;cudaq-entrypoint&quot;)</span></code>. Without
+an entrypoint there is no kernel to translate, and the output would be an empty program. CUDA-Q’s
+frontend and <code class="docutils literal notranslate"><span class="pre">--import-qasm2</span></code> always add the attribute; it is only missing from hand-written
+Quake. The check runs when the module is analyzed, so every pass that analyzes the circuit fails
+on such input too. <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> checks every input up front with
+<code class="docutils literal notranslate"><span class="pre">mqss::mqssci::verify::validateKernels</span></code> (<code class="docutils literal notranslate"><span class="pre">Passes/Verification/ValidateKernels.h</span></code>), so it rejects
+such input for every output format, including IQM JSON and QIR.</p></li>
 </ul>
 <p>The input must therefore be straight-line code. The OpenQASM pipeline runs <code class="docutils literal notranslate"><span class="pre">cse</span></code> and <code class="docutils literal notranslate"><span class="pre">canonicalize</span></code>
 before printing, so a loop that executes once, or a branch on a constant, folds away and is
@@ -629,9 +639,9 @@ format: it is detected from the content. The output format is <code class="docut
 <p>If the first token of the input, after whitespace and <code class="docutils literal notranslate"><span class="pre">//</span></code> comments, is <code class="docutils literal notranslate"><span class="pre">OPENQASM</span></code>, the text is
 translated to Quake first. Anything else is parsed as MLIR. The file extension is not consulted, so
 <code class="docutils literal notranslate"><span class="pre">compile</span></code> and <code class="docutils literal notranslate"><span class="pre">compileSource</span></code> behave the same way. From there the circuit goes through the normal
-pipeline: optimization, qubit mapping, native-gate decomposition and lowering to <code class="docutils literal notranslate"><span class="pre">result_format</span></code>.
-The <code class="docutils literal notranslate"><span class="pre">backend_name</span></code>, native-gate set and <code class="docutils literal notranslate"><span class="pre">qubit_connectivity</span></code> arguments work as described in
-<a class="reference internal" href="library.html"><span class="std std-doc">Using MQSSCI as a Library</span></a>.</p>
+pipeline: optimization, qubit mapping (only when a <code class="docutils literal notranslate"><span class="pre">qubit_connectivity</span></code> is given), native-gate
+decomposition and lowering to <code class="docutils literal notranslate"><span class="pre">result_format</span></code>. The <code class="docutils literal notranslate"><span class="pre">backend_name</span></code>, native-gate set and
+<code class="docutils literal notranslate"><span class="pre">qubit_connectivity</span></code> arguments work as described in <a class="reference internal" href="library.html"><span class="std std-doc">Using MQSSCI as a Library</span></a>.</p>
 <p>Which input can go to which output:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">

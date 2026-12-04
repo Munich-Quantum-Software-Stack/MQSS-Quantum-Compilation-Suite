@@ -204,7 +204,8 @@
     <option value="../../v2.3.2/index.html" >v2.3.2</option>
     <option value="../../v2.3.3/index.html" >v2.3.3</option>
     <option value="../../v2.3.4/index.html" >v2.3.4</option>
-    <option value="transpiler.html" selected>v2.3.5</option>
+    <option value="../../v2.3.5/index.html" >v2.3.5</option>
+    <option value="transpiler.html" selected>v2.3.6</option>
   </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
@@ -215,6 +216,7 @@
 <li class="toctree-l2"><a class="reference internal" href="mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="verification.html">Verifying Circuit Correctness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarking.html">Benchmarking the Compiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="library.html">Using MQSSCI as a Library</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">MQSS-Quantum Compilation Suite Transpiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qdmi.html">QDMI in MQSS Quantum Compilation Suite</a></li>
@@ -350,9 +352,11 @@ refer to the <code class="docutils literal notranslate"><span class="pre">RUN</s
 details about Heuristic Mapping and the various fields within <code class="docutils literal notranslate"><span class="pre">mapper_settings</span></code> please refer to the
 documentation : <a class="reference external" href="https://mqt.readthedocs.io/projects/qmap/en/latest/mapping.html">https://mqt.readthedocs.io/projects/qmap/en/latest/mapping.html</a>.</p>
 <p>If no coupling map is given, the pass maps onto a built-in default device (currently 5 qubits), so
-the allocated register is widened to that size. For Catalyst-quantum circuits the mapped gates and
-measurements are chained through each qubit’s latest SSA value, which keeps them live through later
-<code class="docutils literal notranslate"><span class="pre">canonicalize</span></code> runs; see <a class="reference internal" href="passes.html#commonmappingpass"><span class="std std-ref">CommonMappingPass</span></a>.</p>
+the allocated register is widened to that size. This fallback applies to the pass itself, e.g. run
+through <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>; <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> instead skips mapping when no <code class="docutils literal notranslate"><span class="pre">qubit_connectivity</span></code> is passed (see
+<a class="reference internal" href="library.html#the-backend_name-argument"><span class="std std-ref">Using MQSSCI as a Library</span></a>). For Catalyst-quantum circuits
+the mapped gates and measurements are chained through each qubit’s latest SSA value, which keeps
+them live through later <code class="docutils literal notranslate"><span class="pre">canonicalize</span></code> runs; see <a class="reference internal" href="passes.html#commonmappingpass"><span class="std std-ref">CommonMappingPass</span></a>.</p>
 </section>
 <section id="basis-conversion-native-gate-set-decomposition">
 <h2>Basis Conversion (Native gate-set Decomposition)<a class="headerlink" href="#basis-conversion-native-gate-set-decomposition" title="Link to this heading">¶</a></h2>

@@ -298,10 +298,10 @@ the pass, or a pipeline built around it, and streams the result to its output. S
 [Translating Circuits with mqss-translate](mqss-translate.md) for usage and for what each one
 produces.
 
-| Pass (factory in `CodeGenPasses.h`)                 | `mqss-translate` flag                                              |
+| Pass                                                | `mqss-translate` flag                                              |
 | --------------------------------------------------- | ------------------------------------------------------------------ |
 | `MLIRToQASMPass` (`mlir-to-qasm`)                   | `--mlir-to-qasm2`, `--mlir-to-qasm3`                               |
-| `QuakeDialectToIQMJSONPass` (`quake-to-iqmJSON`)    | `--mlir-to-iqm-json`                                               |
+| `QuakeDialectToIQMJSONPass`                         | `--mlir-to-iqm-json`                                               |
 | `QuantumConversionPass` (`convert-quantum-to-llvm`) | none; used by `--mlir-to-qir*` for Catalyst input                  |
 | `LLVMDialectToLLVMIRPass` (`mlir-to-llvmIR`)        | `--llvm-dialect-to-llvm-ir`, and the last step of `--mlir-to-qir*` |
 
@@ -309,13 +309,12 @@ produces.
 `mode=qasm2|qasm3`; from C++, `MLIRToQASMPass(os, qasm3)` writes to a stream. It builds an MQT Core
 `QuantumComputation` and prints it, and it fails with a diagnostic on anything OpenQASM cannot
 express (dynamic angles, loops, unsupported operations); see
-[What is rejected](mqss-translate.md#what-is-rejected). `QuakeToQASM2Pass` is CUDA-Q's own OpenQASM
-2 emitter for Quake. It stays in the library but neither command-line tool exposes it.
+[What is rejected](mqss-translate.md#what-is-rejected).
 
-`QuantumConversionPass` converts the Catalyst-quantum dialect to the LLVM dialect (MLIR, not LLVM
-IR). It has the option `use-array-backed-registers`, which defaults to `false`. The QIR translations
-run it for Catalyst input, followed by `LLVMDialectToLLVMIRPass`, which turns the LLVM dialect into
-LLVM IR.
+The factories are declared in `Passes/CodeGen/CodeGenPasses.h`.`QuantumConversionPass` converts the
+Catalyst-quantum dialect to the LLVM dialect (MLIR, not LLVM IR). It has the option
+`use-array-backed-registers`, which defaults to `false`. The QIR translations run it for Catalyst
+input, followed by `LLVMDialectToLLVMIRPass`, which turns the LLVM dialect into LLVM IR.
 
 ### expand-measurements
 

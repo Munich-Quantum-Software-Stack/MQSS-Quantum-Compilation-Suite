@@ -35,6 +35,7 @@ running
 mqss-translate
 passes
 verification
+benchmarking
 library
 transpiler
 qdmi

@@ -204,7 +204,8 @@
     <option value="../../v2.3.2/index.html" >v2.3.2</option>
     <option value="../../v2.3.3/index.html" >v2.3.3</option>
     <option value="../../v2.3.4/index.html" >v2.3.4</option>
-    <option value="develop-guide.html" selected>v2.3.5</option>
+    <option value="../../v2.3.5/index.html" >v2.3.5</option>
+    <option value="develop-guide.html" selected>v2.3.6</option>
   </select>
 </div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
@@ -215,6 +216,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/mqss-translate.html">Translating Circuits with mqss-translate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/passes.html">Passes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/verification.html">Verifying Circuit Correctness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/benchmarking.html">Benchmarking the Compiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/library.html">Using MQSSCI as a Library</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/transpiler.html">MQSS-Quantum Compilation Suite Transpiler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../user_guide/qdmi.html">QDMI in MQSS Quantum Compilation Suite</a></li>
@@ -319,6 +321,7 @@ Ensure the sequence of commands is followed.</p></li>
 <section id="project-structure-for-current-release">
 <h2>Project structure (for Current Release)<a class="headerlink" href="#project-structure-for-current-release" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>MQSS-Quantum-Compilation-Suite/
+├── benchmarks/                 # MQSSCIBenchmark (depth reduction, compile time) and its input circuits
 ├── cmake/                      # Find*.cmake modules: CUDAQ, Catalyst, QDMI, MQT-Core, MQT-QMAP, MQT-QCEC, etc.
 ├── docs/                       # Sphinx documentation source (this page included)
 ├── include/
@@ -350,7 +353,8 @@ Ensure the sequence of commands is followed.</p></li>
 │   │   └── CMakeLists.txt
 │   ├── Translation/
 │   │   ├── MLIRToTarget.h      # MLIR -&gt; OpenQASM / IQM JSON / QIR / LLVM IR translations
-│   │   └── QASM2ToQuake.h      # OpenQASM 2 -&gt; Quake translation
+│   │   ├── QASM2ToQuake.h      # OpenQASM 2 -&gt; Quake translation
+│   │   └── QuakeToIQMJSON.h    # Quake -&gt; IQM JSON pass (used by --mlir-to-iqm-json)
 │   ├── Utils/
 │   │   ├── BasisConversionUtils.h
 │   │   ├── CodegenUtils.h
@@ -376,10 +380,8 @@ Ensure the sequence of commands is followed.</p></li>
 │   │   │   ├── GlobalizeArrayValuesPass.cpp
 │   │   │   ├── LLVMDialectToLLVMIRPass.cpp
 │   │   │   ├── MLIRToQASMPass.cpp
-│   │   │   ├── QuakeToQASM2Pass.cpp
 │   │   │   ├── QuantumToLLVMDialectPass.cpp
-│   │   │   ├── StaticAllocas.cpp
-│   │   │   └── TranslateToIQMJSON.cpp
+│   │   │   └── StaticAllocas.cpp
 │   │   ├── Pipelines/
 │   │   │   ├── CMakeLists.txt
 │   │   │   └── Pipeline.cpp
@@ -400,7 +402,8 @@ Ensure the sequence of commands is followed.</p></li>
 │   ├── Translation/
 │   │   ├── CMakeLists.txt
 │   │   ├── MLIRToTarget.cpp
-│   │   └── QASM2ToQuake.cpp
+│   │   ├── QASM2ToQuake.cpp
+│   │   └── TranslateToIQMJSON.cpp
 │   └── CMakeLists.txt
 ├── scripts/                    # build.sh, mqss-cc wrapper, front-end toolchain download scripts
 ├── tests/                      # tests/dialects (lit + FileCheck), tests/unittests (GoogleTest), tests/code (reference)
@@ -418,8 +421,9 @@ in <code class="docutils literal notranslate"><span class="pre">lib/Passes/Pipel
 lives in <code class="docutils literal notranslate"><span class="pre">lib/Passes/Verification</span></code> — see <a class="reference internal" href="verification.html"><span class="std std-doc">Verification Infrastructure</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lib/Translation</span></code> holds the <code class="docutils literal notranslate"><span class="pre">mqss-translate</span></code> translations (namespace <code class="docutils literal notranslate"><span class="pre">mqss::mqssci::translation</span></code>):
 the OpenQASM 2 importer (<code class="docutils literal notranslate"><span class="pre">QASM2ToQuake.cpp</span></code>) and the exporters (<code class="docutils literal notranslate"><span class="pre">MLIRToTarget.cpp</span></code>), which run a
-pipeline from <code class="docutils literal notranslate"><span class="pre">lib/Passes/Pipelines</span></code> and stream its text output. See
-<a class="reference internal" href="../user_guide/mqss-translate.html"><span class="std std-doc">Translating Circuits with mqss-translate</span></a>.</p></li>
+pipeline from <code class="docutils literal notranslate"><span class="pre">lib/Passes/Pipelines</span></code> and stream its text output. It also holds the Quake → IQM
+JSON pass (<code class="docutils literal notranslate"><span class="pre">TranslateToIQMJSON.cpp</span></code>), a printing-only pass that is not registered with <code class="docutils literal notranslate"><span class="pre">mqss-opt</span></code>.
+See <a class="reference internal" href="../user_guide/mqss-translate.html"><span class="std std-doc">Translating Circuits with mqss-translate</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lib/MQSSCIInterfaces</span></code> wraps the pass library behind a single-call <code class="docutils literal notranslate"><span class="pre">MQSSCompiler</span></code> API for
 consumers who don’t need direct <code class="docutils literal notranslate"><span class="pre">mlir::OpPassManager</span></code> access — see
 <a class="reference internal" href="integrate.html"><span class="std std-doc">Integrating the MQSS Quantum Compilation Suite</span></a>.</p></li>
