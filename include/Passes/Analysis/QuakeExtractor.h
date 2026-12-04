@@ -341,6 +341,13 @@ private:
       measurements.push_back({qofr, nextClassicalBit++});
       return 1;
     }
+    // Bare `quake.alloca !quake.ref`: the kernel's only allocation, so qubit 0.
+    if (mlir::isa<quake::RefType>(operand.getType()) &&
+        isa<quake::AllocaOp>(operand.getDefiningOp())) {
+      auto qofr = mlir::getAsIndexOpFoldResult(operand.getContext(), 0);
+      measurements.push_back({qofr, nextClassicalBit++});
+      return 1;
+    }
 
     mlir::Type measuredTy = operand.getType();
     if (auto veqTy = dyn_cast<quake::VeqType>(measuredTy)) {
@@ -360,11 +367,11 @@ private:
 
   int64_t getAllocatedQubits(quake::AllocaOp alloc) {
     mlir::Type ty = alloc.getResult().getType();
+    if (mlir::isa<quake::RefType>(ty))
+      return 1;
     if (auto veqTy = mlir::dyn_cast<quake::VeqType>(ty))
-      if (veqTy.hasSpecifiedSize()) {
-        int n = veqTy.getSize();
-        return n;
-      }
+      if (veqTy.hasSpecifiedSize())
+        return static_cast<int64_t>(veqTy.getSize());
     return 0;
   }
 };
