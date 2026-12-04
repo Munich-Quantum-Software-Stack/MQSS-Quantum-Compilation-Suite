@@ -415,7 +415,12 @@ static bool loadGateOpsIntoQC(mlir::Operation *gateOp,
   }
 
   if (targetQubitVector.size() == 2) {
-    targetQubit2Idx = targetQubitVector[1].index;
+    if (!resolveIdx(targetQubitVector[1], targetQubit2Idx)) {
+      mlir::emitError(
+          gateOp->getLoc(),
+          "Mapping: Could not resolve the Index of Target Qubit 2!");
+      return false;
+    }
   }
 
   if (!resolveIdx(targetQubitVector[0], targetQubit1Idx)) {
@@ -424,22 +429,10 @@ static bool loadGateOpsIntoQC(mlir::Operation *gateOp,
     return false;
   }
 
-  if (qview.GateTy == Gate::SWAP) {
-    if (targetQubitVector.size() != 2) {
-      mlir::emitError(gateOp->getLoc(),
-                      "Mapping: SWAP gate requires exactly 2 target Qubits!");
-      return false;
-    }
-    if (!targetQubit2Idx) {
-      // Gate operation in Catalyst (value semantics)
-      // Qubit in Catalyst
-      if (!resolveIdx(targetQubitVector[1], targetQubit2Idx)) {
-        mlir::emitError(
-            gateOp->getLoc(),
-            "Mapping: Could not resolve the Index of Target Qubit!");
-        return false;
-      }
-    }
+  if (qview.GateTy == Gate::SWAP && targetQubitVector.size() != 2) {
+    mlir::emitError(gateOp->getLoc(),
+                    "Mapping: SWAP gate requires exactly 2 target Qubits!");
+    return false;
   }
   return loadGates(gateOp, qc, qview.GateTy, qview.params, controlQubitIdx,
                    targetQubit1Idx, targetQubit2Idx, qview.isAdjoint);

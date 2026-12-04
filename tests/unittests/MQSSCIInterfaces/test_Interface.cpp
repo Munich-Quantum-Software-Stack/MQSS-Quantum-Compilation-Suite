@@ -22,7 +22,6 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 #include "Passes/Verification/Instrumentation.h"
 #include "Translation/MLIRToTarget.h"
 
-#include <cudaq/Optimizer/Dialect/Quake/QuakeOps.h>
 #include <filesystem>
 #include <fstream>
 #include <gtest/gtest.h>
@@ -70,6 +69,14 @@ std::filesystem::path kMultiRotationCircuit =
 const std::vector<std::string> kIqmNativeGates{"prx", "cz"};
 const std::vector<std::string> kPlanqcNativeGates{"rx", "cz", "rz"};
 const std::vector<std::string> kWmiNativeGates{"cz", "x", "y", "rz", "sx"};
+
+// The 5-qubit ring device of tests/input/qmap.json (0-1-2-3-4-0), with both
+// directions of every edge listed as in that file. MQSSCompiler skips qubit
+// mapping when no connectivity is given, so tests that check the mapped
+// (widened to 5 qubits) register pass this explicitly.
+const std::vector<std::pair<std::uint32_t, std::uint32_t>> kFiveQubitRing{
+    {0, 1}, {1, 0}, {1, 2}, {2, 1}, {2, 3},
+    {3, 2}, {3, 4}, {4, 3}, {4, 0}, {0, 4}};
 
 // Returns the contents of a fixture file, or an empty string if it can't be
 // opened.
@@ -851,7 +858,8 @@ TEST(MQSSCIInterfacesTest, QASM2InputRejectsOtherQASMVersions) {
                    .has_value());
 }
 
-// Compiles `source` for `nativeGates` to OpenQASM 3.
+// Compiles `source` for `nativeGates` to OpenQASM 3, mapped onto the 5-qubit
+// ring device.
 std::optional<std::string>
 compileToQASM3(const std::string &source,
                const std::vector<std::string> &nativeGates) {
@@ -861,7 +869,7 @@ compileToQASM3(const std::string &source,
   opts.optimization_level = mqss::mqssci::OptLevel::O1;
   opts.result_format = mqss::mqssci::ResultFormat::OPENQASM3;
 
-  return compiler.compileSource(source, nativeGates, opts);
+  return compiler.compileSource(source, "", nativeGates, kFiveQubitRing, opts);
 }
 
 // Returns the gate statements of an OpenQASM program, one entry per line:
@@ -984,8 +992,9 @@ TEST(MQSSCIInterfacesTest, OpenQASM2AndOpenQASM3HaveSameGateSequence) {
     opts2.optimization_level = mqss::mqssci::OptLevel::O1;
     opts2.result_format = mqss::mqssci::ResultFormat::OPENQASM2;
 
+    // Same device as compileToQASM3, so both formats see the same mapping.
     std::optional<std::string> qasm2 =
-        compiler.compileSource(source, nativeGates, opts2);
+        compiler.compileSource(source, "", nativeGates, kFiveQubitRing, opts2);
     std::optional<std::string> qasm3 = compileToQASM3(source, nativeGates);
     ASSERT_TRUE(qasm2.has_value());
     ASSERT_TRUE(qasm3.has_value());
@@ -1048,8 +1057,8 @@ TEST(MQSSCIInterfacesTest, OpenQASM3WholeRegisterMeasurementIsPerQubit) {
 }
 
 // Compiles `source` (a circuit in the Catalyst quantum dialect) to `format`
-// for `nativeGates`. Catalyst-quantum input can only be translated to
-// OpenQASM.
+// for `nativeGates`, mapped onto the 5-qubit ring device. Catalyst-quantum
+// input can only be translated to OpenQASM.
 std::optional<std::string>
 compileCatalyst(const std::string &source, mqss::mqssci::ResultFormat format,
                 const std::vector<std::string> &nativeGates) {
@@ -1059,7 +1068,7 @@ compileCatalyst(const std::string &source, mqss::mqssci::ResultFormat format,
   opts.optimization_level = mqss::mqssci::OptLevel::O1;
   opts.result_format = format;
 
-  return compiler.compileSource(source, nativeGates, opts);
+  return compiler.compileSource(source, "", nativeGates, kFiveQubitRing, opts);
 }
 
 TEST(MQSSCIInterfacesTest, CompilesCatalystQuantumToOpenQASM2ForPlanqcBackend) {
@@ -1167,7 +1176,7 @@ TEST(MQSSCIInterfacesTest, TranslatesCatalystQuantumToQIRRuntimeCalls) {
   EXPECT_NE(qir->find("ret { i1, i1, i1 }"), std::string::npos);
 
   // Qubits come from the Catalyst runtime, not the Quake QIR one. The mapper
-  // widens the register to the 5-qubit default device.
+  // widens the register to the 5-qubit ring device (kFiveQubitRing).
   EXPECT_NE(qir->find("call ptr @__catalyst__rt__qubit_allocate_array(i64 5)"),
             std::string::npos);
   EXPECT_EQ(qir->find("__quantum__"), std::string::npos)

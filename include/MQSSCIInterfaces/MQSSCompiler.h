@@ -61,7 +61,7 @@ enum ResultFormat {
   IQMJSON
 };
 
-enum OptLevel { O1, O2, O3 };
+enum OptLevel { O1, O2, O3, NONE };
 
 inline std::string resulttype_tostring(ResultFormat result_format) {
 

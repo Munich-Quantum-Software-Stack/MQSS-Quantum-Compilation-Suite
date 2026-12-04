@@ -298,9 +298,9 @@ std::optional<std::string> compiled =
 If the first token of the input, after whitespace and `//` comments, is `OPENQASM`, the text is
 translated to Quake first. Anything else is parsed as MLIR. The file extension is not consulted, so
 `compile` and `compileSource` behave the same way. From there the circuit goes through the normal
-pipeline: optimization, qubit mapping, native-gate decomposition and lowering to `result_format`.
-The `backend_name`, native-gate set and `qubit_connectivity` arguments work as described in
-[Using MQSSCI as a Library](library.md).
+pipeline: optimization, qubit mapping (only when a `qubit_connectivity` is given), native-gate
+decomposition and lowering to `result_format`. The `backend_name`, native-gate set and
+`qubit_connectivity` arguments work as described in [Using MQSSCI as a Library](library.md).
 
 Which input can go to which output:
 

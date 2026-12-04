@@ -150,7 +150,7 @@ static CommutRetTy performCommutation(MyModuleAnalysis &analysis,
       auto Op1TargetQubits = Op1QView.getQubits(QubitRole::Target);
 
       while (Op2) {
-        auto nextOpView = QView[Op2];
+        auto nextOpView = QView.lookup(Op2);
 
         auto Op2CtrlQubits = nextOpView.getQubits(QubitRole::Control);
         auto Op2TargetQubits = nextOpView.getQubits(QubitRole::Target);
@@ -393,7 +393,7 @@ performCancellation(MapVector<Operation *, QuantumOpView> OpQuantumView,
 
     while (NextOp) {
 
-      auto nextOpView = OpQuantumView[NextOp];
+      auto nextOpView = OpQuantumView.lookup(NextOp); // 396 and 512
       auto nextGateCtrlQubits = nextOpView.getQubits(QubitRole::Control);
       auto nextGateTargetQubits = nextOpView.getQubits(QubitRole::Target);
       // TODO: Should the "touchesAny" check be there?
@@ -509,7 +509,7 @@ performReduction(MyModuleAnalysis &analysis, const ReductionPassInfoty PassInfo,
               SecondPatternOpQView.getQubits(QubitRole::Target);
 
           while (NextOp != SecondPatternOp) {
-            auto nextOpView = OpQuantumView[NextOp];
+            auto nextOpView = OpQuantumView.lookup(NextOp);
             if (nextOpView.hasSideEffects) {
               if (touchesAny(NextOp, FirstGateCtrlQubits.ids, OpQuantumView) ||
                   touchesAny(NextOp, FirstGateTargetQubits.ids,
