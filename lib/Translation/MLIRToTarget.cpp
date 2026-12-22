@@ -18,6 +18,9 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 */
 
 #include "Translation/MLIRToTarget.h"
+#ifdef MQSS_ENABLE_PULSE
+#include "Translation/PulseTranslation.h"
+#endif
 
 #include "Translation/QuakeToIQMJSON.h"
 
@@ -114,6 +117,9 @@ void registerDialects(DialectRegistry &registry) {
 // Note: the name and description passed to TranslateFromMLIRRegistration must
 // outlive the registration, so they are string literals.
 void mqss::mqssci::translation::registerMLIRToTargetTranslations() {
+#ifdef MQSS_ENABLE_PULSE
+  registerPulseTranslations();
+#endif
 
   static TranslateFromMLIRRegistration llvmIR(
       "llvm-dialect-to-llvm-ir", "Translate an LLVM-dialect module to LLVM IR",

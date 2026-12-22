@@ -300,6 +300,15 @@ std::optional<std::string> mqss::mqssci::MQSSCompiler::compile(
         &qubit_connectivity,
     const CompilerOptions &opts) {
 
+  if (opts.result_format == QIRPULSE) {
+    if (!native_gates.empty() || !qubit_connectivity.empty())
+      return std::nullopt;
+    auto buffer = llvm::MemoryBuffer::getFile(input_circuit_path.string());
+    if (!buffer)
+      return std::nullopt;
+    return compilePulseSource((*buffer)->getBuffer().str(), opts);
+  }
+
   // 1. Get the shared dialect registry and use it to create a fresh
   // MLIRContext for this compilation. The context is deliberately not
   // cached/reused across calls, so each compilation is isolated and one
@@ -329,6 +338,12 @@ std::optional<std::string> mqss::mqssci::MQSSCompiler::compileSource(
     const std::vector<std::pair<std::uint32_t, std::uint32_t>>
         &qubit_connectivity,
     const CompilerOptions &opts) {
+
+  if (opts.result_format == QIRPULSE) {
+    if (!native_gates.empty() || !qubit_connectivity.empty())
+      return std::nullopt;
+    return compilePulseSource(input_circuit, opts);
+  }
 
   // 1. Get the shared dialect registry and use it to create a fresh
   // MLIRContext for this compilation. The context is deliberately not

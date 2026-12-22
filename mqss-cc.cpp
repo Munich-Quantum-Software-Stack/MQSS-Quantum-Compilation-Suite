@@ -1,3 +1,7 @@
+#ifdef MQSS_ENABLE_PULSE
+#include "Passes/CodeGen/PulseCodeGen.h"
+#include "Passes/Transforms/PulseTransforms.h"
+#endif
 /* This code and any associated documentation is provided "as is"
 
 Copyright 2024 Munich Quantum Software Stack Project
@@ -56,6 +60,10 @@ int main(int argc, char **argv) {
   // CLI flags (per-pass flags and pipeline names).
   registerMQSSTransformsPasses();
   registerBasisConversionPass();
+#ifdef MQSS_ENABLE_PULSE
+  mqss::mqssci::opt::registerMQSSPulseTransformsPasses();
+  mqss::mqssci::codegen::registerMQSSPulseCodeGenPasses();
+#endif
 
   mlir::registerPass([]() -> std::unique_ptr<mlir::Pass> {
     return mlir::createCanonicalizerPass();

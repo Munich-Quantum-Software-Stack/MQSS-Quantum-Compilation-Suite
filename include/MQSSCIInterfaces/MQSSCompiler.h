@@ -20,6 +20,8 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
 #pragma once
 
+#include "Passes/CodeGen/PulseToQIR.h"
+
 #include <array>
 #include <filesystem>
 #include <iostream>
@@ -58,7 +60,8 @@ enum ResultFormat {
   QIRBASE,
   QIRADAPTIVE,
   QIRFULL,
-  IQMJSON
+  IQMJSON,
+  QIRPULSE
 };
 
 enum OptLevel { O1, O2, O3, NONE };
@@ -78,6 +81,8 @@ inline std::string resulttype_tostring(ResultFormat result_format) {
     return "qir-adaptive";
   case QIRFULL:
     return "qir-full";
+  case QIRPULSE:
+    return "qir-pulse";
   case IQMJSON:
     return "iqmJSON";
   default:
@@ -89,11 +94,20 @@ struct CompilerOptions {
   OptLevel optimization_level;
   ResultFormat result_format;
   bool verify = false;
+  std::optional<PulseReadoutContract> pulse_contract =
+      std::nullopt; // required for QIRPULSE
+  std::optional<double> pulse_drive_frequency_hz =
+      std::nullopt; // explicit target policy, optional
 };
 
 class MQSSCompiler {
 public:
   MQSSCompiler() = default;
+
+  // Explicit native pulse route; intentionally outside the gate pipeline.
+  // Does not advertise a new MQSS wire format or imply device support.
+  static std::optional<std::string>
+  compilePulseSource(const std::string &source, const CompilerOptions &opts);
 
   // Invokes the MQSS compiler on an input circuit read from a file.
   // @param input_circuit_path Path to the input circuit to compile.
