@@ -18,6 +18,9 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 */
 
 #include "Passes/Transforms/Dialects.h"
+#ifdef MQSS_ENABLE_PULSE
+#include "Passes/CodeGen/PulseToQIR.h"
+#endif
 
 #include "Quantum/IR/QuantumDialect.h"
 #include "cudaq/Optimizer/Dialect/CC/CCDialect.h"
@@ -43,6 +46,9 @@ void registerMQSSDialects(mlir::DialectRegistry &registry) {
   registry.insert<cudaq::cc::CCDialect, cudaq::quake::QuakeDialect>();
   registry.insert<catalyst::quantum::QuantumDialect>();
 
+#ifdef MQSS_ENABLE_PULSE
+  mqss::mqssci::registerCudaqPulseDialect(registry);
+#endif
   mlir::registerBuiltinDialectTranslation(registry);
   mlir::registerLLVMDialectTranslation(registry);
 }

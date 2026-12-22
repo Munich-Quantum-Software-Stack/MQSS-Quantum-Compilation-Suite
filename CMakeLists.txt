@@ -37,6 +37,12 @@ include_directories(SYSTEM ${LLVM_INCLUDE_DIRS} ${MLIR_INCLUDE_DIRS})
 link_directories(${LLVM_BUILD_LIBRARY_DIR})
 add_definitions(${LLVM_DEFINITIONS} ${MLIR_DEFINITIONS})
 
+option(MQSS_ENABLE_PULSE
+       "Enable native CUDA-Q Pulse to draft QIR Pulse lowering" OFF)
+if(MQSS_ENABLE_PULSE)
+  include(MQSSPulseDialect)
+endif()
+
 # ############### ADDITIONAL LIBRARIES #############################
 
 # Tell where to search for Find<package>.cmake files
@@ -127,6 +133,9 @@ if(NOT INSTALL_DIR)
 endif()
 
 # Ensure it outputs to INSTALL_DIR
+if(MQSS_ENABLE_PULSE)
+  target_link_libraries(mqss-opt PRIVATE MQSSPulseLowering)
+endif()
 set_target_properties(mqss-opt PROPERTIES RUNTIME_OUTPUT_DIRECTORY
                                           "${INSTALL_DIR}")
 
@@ -161,4 +170,36 @@ if(BUILD_BENCHMARKS)
   include(GoogleTest)
   enable_testing()
   add_subdirectory(benchmarks)
+endif()
+
+# Same integration checks as the standalone component harness, using the actual
+# built MQSS executables. Not enabled for ordinary gate-only builds.
+if(MQSS_ENABLE_PULSE)
+  add_dependencies(mqss-opt MQSSPulsePassIncGen)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_executable(mqss-pulse-api-test tests/dialects/pulse/test_api.cpp)
+  target_link_libraries(mqss-pulse-api-test PRIVATE mqss-ci::mqss-ci)
+  enable_testing()
+  add_test(NAME MQSSPulseAPI
+           COMMAND "$<TARGET_FILE:mqss-pulse-api-test>"
+                   "${MQSSCI_ROOT_DIR}/tests/dialects/pulse/single.mlir")
+  add_test(
+    NAME MQSSPulseCLI
+    COMMAND
+      "${Python3_EXECUTABLE}"
+      "${MQSSCI_ROOT_DIR}/tests/dialects/pulse/test_cli.py"
+      "$<TARGET_FILE:mqss-opt>" "$<TARGET_FILE:mqss-translate>"
+      "${MQSSCI_ROOT_DIR}/tests/dialects/pulse/single.mlir")
+  set_tests_properties(MQSSPulseAPI MQSSPulseCLI PROPERTIES LABELS "pulse")
+  add_custom_target(
+    check-mqss-pulse
+    COMMAND "$<TARGET_FILE:mqss-pulse-api-test>"
+            "${MQSSCI_ROOT_DIR}/tests/dialects/pulse/single.mlir"
+    COMMAND
+      "${Python3_EXECUTABLE}"
+      "${MQSSCI_ROOT_DIR}/tests/dialects/pulse/test_cli.py"
+      "$<TARGET_FILE:mqss-opt>" "$<TARGET_FILE:mqss-translate>"
+      "${MQSSCI_ROOT_DIR}/tests/dialects/pulse/single.mlir"
+    DEPENDS mqss-opt mqss-translate mqss-pulse-api-test
+    USES_TERMINAL)
 endif()

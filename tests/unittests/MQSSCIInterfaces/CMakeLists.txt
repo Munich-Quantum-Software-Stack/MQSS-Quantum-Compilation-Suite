@@ -4,7 +4,7 @@ enable_language(CXX)
 # ------------------------------------------------------------------------------
 # Interfaces Tests
 # ------------------------------------------------------------------------------
-set(INPUTS_DIR "${CMAKE_SOURCE_DIR}/tests/unittests/input")
+set(INPUTS_DIR "${MQSSCI_ROOT_DIR}/tests/unittests/input")
 
 # create an executable in which the tests will be stored
 add_executable(MQSSCIInterface_test test_Interface.cpp)
